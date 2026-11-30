@@ -113,6 +113,7 @@ export const de: SeoContent = {
       ],
     },
     instagram: {
+      updated: '2026-11-30',
       title: 'Instagram Unfollowers Checker — Kostenlos, ohne Passwort',
       description:
         'Sieh, wer dir auf Instagram nicht zurückfolgt, und entfolge gesammelt. Läuft in deiner eigenen Browser-Sitzung: kein Passwort, keine App, kein Server.',
@@ -120,6 +121,7 @@ export const de: SeoContent = {
       intro: [
         'Instagram zeigt nicht an, wer dir nicht zurückfolgt. Unfollowers Checker gibt dir ein kleines Skript, das du auf instagram.com in die Browser-Konsole einfügst. Es lädt deine Follower und die Konten, denen du folgst, mit deiner eigenen Sitzung und listet alle auf, die dir nicht zurückfolgen.',
         'Du gibst nie dein Passwort ein, und nichts wird an unsere Server gesendet. Im Panel kannst du suchen, filtern und ausgewählten Konten in Etappen entfolgen – mit vorsichtigen Pausen dazwischen.',
+        'Suchst du das Instagram-Unfollower-Skript auf GitHub? Das ist es: Der Code ist Open Source unter github.com/emreerdendev/Unfollowers-Checker (public/instagram-unfollower.js), und der Button oben kopiert die aktuelle Version – du musst nichts herunterladen oder installieren.',
       ],
       faq: [
         {

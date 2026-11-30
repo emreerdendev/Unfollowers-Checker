@@ -7,6 +7,7 @@ export const tr: Guide[] = [
     description:
       'Instagram seni takipten çıkanları göstermez. Şifreni bir uygulamaya vermeden, seni geri takip etmeyen herkesi ücretsiz listelemenin yolu.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
@@ -39,6 +40,13 @@ export const tr: Guide[] = [
         paragraphs: [
           'Instagram’ın takipçi listeleri için herkese açık bir API’si yok. Bunu vaat eden uygulamalar genelde kullanıcı adını ve şifreni ister ve kendi sunucularında giriş yapar; bu da hesabını riske atar.',
           'instagram.com üzerinde çalıştırdığın bir script, zaten giriş yaptığın oturumu kullanır. Şifren tarayıcından hiç çıkmaz ve üçüncü taraf bir sunucuya hiçbir şey gönderilmez. Script açık kaynaktır; çalıştırmadan önce tam olarak ne yaptığını okuyabilirsin.',
+        ],
+      },
+      {
+        heading: 'Kod GitHub’da',
+        paragraphs: [
+          'Takip etmeyenleri bulan kod açık kaynaktır ve GitHub’da github.com/emreerdendev/Unfollowers-Checker adresinde, public/instagram-unfollower.js dosyasındadır. GitHub hesabına, Node.js’e ya da Python’a ihtiyacın yok; Instagram sayfası güncel sürümü senin için kopyalar.',
+          'Kod, seni şu anda kimin geri takip etmediğini bulur. Birinin seni ne zaman takipten çıktığını söyleyemez.',
         ],
       },
       {

@@ -7,6 +7,7 @@ export const de: Guide[] = [
     description:
       'Instagram zeigt nicht, wer dir entfolgt hat. So listest du kostenlos alle auf, die dir nicht zurückfolgen – ohne einer App dein Passwort zu geben.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
@@ -39,6 +40,13 @@ export const de: Guide[] = [
         paragraphs: [
           'Instagram hat keine öffentliche API für Follower-Listen. Apps, die das versprechen, verlangen meist deinen Benutzernamen und dein Passwort und melden sich auf ihren eigenen Servern an – das bringt dein Konto in Gefahr.',
           'Ein Skript, das du auf instagram.com ausführst, nutzt die Sitzung, mit der du ohnehin angemeldet bist. Dein Passwort verlässt nie deinen Browser, und nichts wird an einen Server von Drittanbietern gesendet. Das Skript ist Open Source, du kannst also genau nachlesen, was es tut, bevor du es ausführst.',
+        ],
+      },
+      {
+        heading: 'Das Skript auf GitHub',
+        paragraphs: [
+          'Das Skript ist Open Source und liegt auf GitHub unter github.com/emreerdendev/Unfollowers-Checker in public/instagram-unfollower.js. Du brauchst weder ein GitHub-Konto noch Node.js oder Python und musst nichts klonen: Die Instagram-Seite kopiert dir die aktuelle Version.',
+          'Es ermittelt, wer dir im Moment nicht zurückfolgt. Wann dir jemand entfolgt ist, kann es nicht sagen.',
         ],
       },
       {

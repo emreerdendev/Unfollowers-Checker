@@ -113,13 +113,15 @@ export const es: SeoContent = {
       ],
     },
     instagram: {
+      updated: '2026-11-30',
       title: 'Unfollowers de Instagram — Gratis y sin contraseña',
       description:
-        'Mira quién no te sigue de vuelta en Instagram y deja de seguirlos en bloque. Funciona en tu propia sesión: sin contraseña, sin app, sin enviar nada a un servidor.',
+        'Mira quién no te sigue en Instagram con un script de código abierto en GitHub. Funciona en tu propia sesión: sin contraseña, sin app y sin servidores.',
       heading: 'Mira quién no te sigue de vuelta en Instagram',
       intro: [
         'Instagram no muestra quién no te sigue de vuelta. Unfollowers Checker te da un pequeño script que pegas en la consola del navegador mientras estás en instagram.com. Carga tus seguidores y las cuentas que sigues con tu propia sesión y muestra a todos los que no te siguen de vuelta.',
         'Nunca escribes tu contraseña y nada se envía a nuestros servidores. Desde el panel puedes buscar, filtrar y dejar de seguir por lotes a las cuentas elegidas, con pausas prudentes entre cada una.',
+        '¿Buscas en GitHub el script para ver quién no te sigue en Instagram? Es este: el código es abierto y está en github.com/emreerdendev/Unfollowers-Checker (public/instagram-unfollower.js). El botón de arriba copia la versión actual, sin descargar ni instalar nada.',
       ],
       faq: [
         {

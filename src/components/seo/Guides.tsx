@@ -95,7 +95,10 @@ export const GuideArticle = ({ lang, slug }: { lang: Lang; slug: string }) => {
             </h2>
           )}
           {section.paragraphs?.map((paragraph) => (
-            <p key={paragraph} className="text-fg-muted leading-relaxed">
+            <p
+              key={paragraph}
+              className="text-fg-muted leading-relaxed wrap-break-word"
+            >
               {paragraph}
             </p>
           ))}

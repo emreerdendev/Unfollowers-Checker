@@ -113,6 +113,7 @@ export const fr: SeoContent = {
       ],
     },
     instagram: {
+      updated: '2026-11-30',
       title: 'Unfollowers Instagram — Gratuit, sans mot de passe',
       description:
         'Voyez qui ne vous suit pas en retour sur Instagram et désabonnez-vous en masse. Fonctionne dans votre propre session : sans mot de passe, sans appli, sans serveur.',
@@ -120,6 +121,7 @@ export const fr: SeoContent = {
       intro: [
         'Instagram n’indique pas qui ne vous suit pas en retour. Unfollowers Checker vous donne un petit script à coller dans la console de votre navigateur sur instagram.com. Il charge vos abonnés et vos abonnements avec votre propre session et liste tous ceux qui ne vous suivent pas en retour.',
         'Vous ne saisissez jamais votre mot de passe et rien n’est envoyé à nos serveurs. Depuis le panneau, vous pouvez rechercher, filtrer et vous désabonner des comptes choisis par lots, avec des pauses prudentes entre chacun.',
+        'Vous cherchez le script Instagram sur GitHub ? Le voici : le code est open source sur github.com/emreerdendev/Unfollowers-Checker (public/instagram-unfollower.js), et le bouton ci-dessus copie la version actuelle, sans rien télécharger ni installer.',
       ],
       faq: [
         {

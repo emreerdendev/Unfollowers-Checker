@@ -7,6 +7,7 @@ export const es: Guide[] = [
     description:
       'Instagram no te dice quién te ha dejado de seguir. Te enseñamos una forma gratuita de ver a todos los que no te siguen de vuelta, sin dar tu contraseña a ninguna app.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
@@ -39,6 +40,13 @@ export const es: Guide[] = [
         paragraphs: [
           'Instagram no tiene una API pública para las listas de seguidores. Las apps que lo prometen suelen pedirte tu usuario y contraseña e iniciar sesión desde sus propios servidores, lo que pone tu cuenta en riesgo.',
           'Un script que ejecutas en instagram.com usa la sesión que ya tienes iniciada. Tu contraseña nunca sale de tu navegador y no se envía nada a servidores de terceros. El script es de código abierto, así que puedes leer exactamente qué hace antes de ejecutarlo.',
+        ],
+      },
+      {
+        heading: 'El script en GitHub',
+        paragraphs: [
+          'El script es de código abierto y está en GitHub, en github.com/emreerdendev/Unfollowers-Checker, en el archivo public/instagram-unfollower.js. No necesitas cuenta de GitHub, Node.js ni Python, y no hay que clonar nada: la página de Instagram copia la versión actual por ti.',
+          'Muestra quién no te sigue de vuelta en este momento. No puede decirte cuándo te dejó de seguir alguien.',
         ],
       },
       {

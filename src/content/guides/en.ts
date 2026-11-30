@@ -7,6 +7,7 @@ export const en: Guide[] = [
     description:
       'Instagram doesn’t show who unfollowed you. Here’s a free way to list everyone who doesn’t follow you back, without giving your password to an app.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
@@ -39,6 +40,13 @@ export const en: Guide[] = [
         paragraphs: [
           'Instagram has no public API for follower lists. Apps that promise this usually ask for your username and password and sign in on their own servers, which puts your account at risk.',
           'A script you run on instagram.com uses the session you’re already signed in with. Your password never leaves your browser, and nothing is sent to a third-party server. The script is open source, so you can read exactly what it does before you run it.',
+        ],
+      },
+      {
+        heading: 'The script on GitHub',
+        paragraphs: [
+          'The script is open source and lives on GitHub at github.com/emreerdendev/Unfollowers-Checker, in public/instagram-unfollower.js. You don’t need a GitHub account, Node.js or Python, and there’s nothing to clone: the Instagram page copies the current version for you.',
+          'It works out who doesn’t follow you back right now. It can’t tell you when someone unfollowed you.',
         ],
       },
       {

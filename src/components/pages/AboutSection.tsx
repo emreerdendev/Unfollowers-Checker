@@ -37,7 +37,7 @@ export const AboutSection = ({ lang, page }: AboutSectionProps) => {
             {copy.intro.map((paragraph) => (
               <p
                 key={paragraph}
-                className="text-fg-muted text-sm leading-relaxed"
+                className="text-fg-muted text-sm leading-relaxed wrap-break-word"
               >
                 {paragraph}
               </p>

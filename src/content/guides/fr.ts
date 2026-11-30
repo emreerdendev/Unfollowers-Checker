@@ -7,6 +7,7 @@ export const fr: Guide[] = [
     description:
       'Instagram n’indique pas qui s’est désabonné de vous. Voici une méthode gratuite pour lister tous ceux qui ne vous suivent pas en retour, sans donner votre mot de passe à une application.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
@@ -40,6 +41,13 @@ export const fr: Guide[] = [
         paragraphs: [
           'Instagram n’a pas d’API publique pour les listes d’abonnés. Les applications qui promettent ce service demandent généralement votre nom d’utilisateur et votre mot de passe, puis se connectent depuis leurs propres serveurs, ce qui met votre compte en danger.',
           'Un script exécuté sur instagram.com utilise la session avec laquelle vous êtes déjà connecté. Votre mot de passe ne quitte jamais votre navigateur, et rien n’est envoyé à un serveur tiers. Le script est open source : vous pouvez lire exactement ce qu’il fait avant de l’exécuter.',
+        ],
+      },
+      {
+        heading: 'Le script sur GitHub',
+        paragraphs: [
+          'Le script est open source et se trouve sur GitHub, à l’adresse github.com/emreerdendev/Unfollowers-Checker, dans public/instagram-unfollower.js. Pas besoin de compte GitHub, de Node.js ni de Python, et rien à cloner : la page Instagram copie la version actuelle pour vous.',
+          'Il détermine qui ne vous suit pas en retour à cet instant. Il ne peut pas dire quand quelqu’un s’est désabonné.',
         ],
       },
       {

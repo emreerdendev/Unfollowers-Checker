@@ -15,6 +15,8 @@ export interface PageCopy {
   /** Answer-first paragraphs shown under the tool. */
   intro: string[]
   faq: Faq[]
+  /** ISO date this page's copy last changed, if later than the language's. */
+  updated?: string
 }
 
 export interface SeoContent {

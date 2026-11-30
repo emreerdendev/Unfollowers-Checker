@@ -113,6 +113,7 @@ export const en: SeoContent = {
       ],
     },
     instagram: {
+      updated: '2026-11-30',
       title: 'Instagram Unfollowers Checker — Free, No Password',
       description:
         'See who doesn’t follow you back on Instagram and unfollow them in bulk. Runs in your own browser session: no password, no app, nothing sent to a server.',
@@ -120,6 +121,7 @@ export const en: SeoContent = {
       intro: [
         'Instagram doesn’t show who doesn’t follow you back. Unfollowers Checker gives you a small script you paste into your browser’s console while you’re on instagram.com. It loads your followers and the accounts you follow using your own session, and lists everyone who doesn’t follow you back.',
         'You never type your password and nothing is sent to our servers. From the panel you can search, filter, and unfollow the accounts you select in batches, with careful delays between each one.',
+        'Looking for the Instagram unfollowers script on GitHub? This is it: the code is open source at github.com/emreerdendev/Unfollowers-Checker (public/instagram-unfollower.js), and the button above copies the current version, so there is nothing to download or install.',
       ],
       faq: [
         {

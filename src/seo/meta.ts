@@ -237,6 +237,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
     title: copy.title,
     description: copy.description,
     heading: copy.heading,
+    lastmod: copy.updated ?? content.updated,
     jsonLd: [
       PERSON,
       {
