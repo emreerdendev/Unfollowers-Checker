@@ -20,5 +20,7 @@ export interface Guide {
   updated?: string
   /** The platform page the guide's call to action links to. */
   platform: SelectorTab
+  /** A pointer for readers who wanted another platform, shown at the top. */
+  seeAlso?: { text: string; platform: SelectorTab; link: string }
   sections: GuideSection[]
 }

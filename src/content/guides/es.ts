@@ -200,7 +200,13 @@ export const es: Guide[] = [
     description:
       'GitHub no muestra quién no te sigue de vuelta. Te enseñamos una forma gratuita de verlo para cualquier usuario, y de dejar de seguirlos en bloque desde tu propia cuenta.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'github',
+    seeAlso: {
+      text: '¿Buscas un script de GitHub para ver quién no te sigue en Instagram?',
+      platform: 'instagram',
+      link: 'Ver el script para Instagram',
+    },
     sections: [
       {
         paragraphs: [

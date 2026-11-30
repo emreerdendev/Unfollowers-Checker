@@ -85,6 +85,18 @@ export const GuideArticle = ({ lang, slug }: { lang: Lang; slug: string }) => {
             {t('seo.published', { date: formatDate(lang, guide.published) })}
           </time>
         </p>
+        {guide.seeAlso && (
+          <p className="text-fg-muted leading-relaxed">
+            {guide.seeAlso.text}{' '}
+            <PageLink
+              lang={lang}
+              page={{ kind: 'platform', tab: guide.seeAlso.platform }}
+              className="text-brand-400 focus-visible:ring-brand-400 rounded-sm font-medium underline-offset-2 outline-none hover:underline focus-visible:ring-2"
+            >
+              {guide.seeAlso.link}
+            </PageLink>
+          </p>
+        )}
       </div>
 
       {guide.sections.map((section, index) => (
