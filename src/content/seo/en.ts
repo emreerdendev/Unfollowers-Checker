@@ -1,6 +1,7 @@
 import type { SeoContent } from './types'
 
 export const en: SeoContent = {
+  updated: '2026-11-13',
   home: {
     title: 'Unfollowers Checker — See Who Doesn’t Follow You Back',
     description:

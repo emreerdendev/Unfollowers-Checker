@@ -114,8 +114,8 @@ for (const page of pages) {
   await writeFile(file, fill(page))
 }
 
-// 3. Sitemap with hreflang alternates.
-const today = new Date().toISOString().slice(0, 10)
+// 3. Sitemap with hreflang alternates and each page's content date (a build
+// date would change on every deploy, so search engines would ignore it).
 const urls = pages
   .filter(({ indexable }) => indexable)
   .map(({ meta }) => {
@@ -125,7 +125,7 @@ const urls = pages
           `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
       )
       .join('\n')
-    return `  <url>\n    <loc>${meta.url}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`
+    return `  <url>\n    <loc>${meta.url}</loc>\n    <lastmod>${meta.lastmod}</lastmod>\n${alternates}\n  </url>`
   })
   .join('\n')
 await writeFile(

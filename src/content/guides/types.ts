@@ -16,6 +16,8 @@ export interface Guide {
   description: string
   /** ISO date. */
   published: string
+  /** ISO date of the last content change, if any since publishing. */
+  updated?: string
   /** The platform page the guide's call to action links to. */
   platform: SelectorTab
   sections: GuideSection[]

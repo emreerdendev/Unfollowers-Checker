@@ -1,5 +1,5 @@
 import { seoFor, type Faq } from '../content/seo'
-import { findGuide } from '../content/guides'
+import { findGuide, guidesFor, type Guide } from '../content/guides'
 import { CHANGELOG } from '../content/changelog'
 import { TAB_META } from '../platforms'
 import {
@@ -23,6 +23,8 @@ export interface PageMeta {
   url: string
   /** Absolute URL of the page's 1200×630 share image. */
   image: string
+  /** ISO date the content last changed, for the sitemap. */
+  lastmod: string
   /** e.g. "noindex" for the 404 page. */
   robots?: string
   alternates: { hreflang: string; href: string }[]
@@ -58,6 +60,9 @@ const absolute = (path: string) => `${SITE_URL}${path}`
  */
 export const ogImageKey = (path: string) =>
   path === '/' ? 'home' : path.slice(1).replaceAll('/', '-')
+
+/** When a guide's content last changed. */
+const guideDate = (guide: Guide) => guide.updated ?? guide.published
 
 export interface FaqSection {
   /** Anchor on the FAQ page: "general" or the platform's URL slug. */
@@ -122,6 +127,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
       heading: content.notFound.title,
       url: absolute('/'),
       image: DEFAULT_IMAGE,
+      lastmod: content.updated,
       robots: 'noindex',
       alternates: [],
       jsonLd: [],
@@ -139,7 +145,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
     hreflang: 'x-default',
     href: absolute(pathFor(DEFAULT_LANG, page)),
   })
-  const base = { lang, url, image, alternates }
+  const base = { lang, url, image, lastmod: content.updated, alternates }
 
   if (page.kind === 'guide') {
     const guide = findGuide(lang, page.slug)
@@ -149,6 +155,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
         title: `${guide.title} — ${SITE_NAME}`,
         description: guide.description,
         heading: guide.title,
+        lastmod: guideDate(guide),
         jsonLd: [
           PERSON,
           {
@@ -157,7 +164,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
             headline: guide.title,
             description: guide.description,
             datePublished: guide.published,
-            dateModified: guide.published,
+            dateModified: guideDate(guide),
             inLanguage: lang,
             author: AUTHOR_REF,
             mainEntityOfPage: url,
@@ -191,6 +198,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
       title: content.guides.title,
       description: content.guides.description,
       heading: content.guides.heading,
+      lastmod: guidesFor(lang).map(guideDate).sort().at(-1)!,
       jsonLd: [
         breadcrumbJsonLd(lang, [
           { name: content.guides.heading, page: { kind: 'guides' } },
@@ -204,6 +212,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
       ...base,
       title: `Changelog — ${SITE_NAME}`,
       heading: 'Changelog',
+      lastmod: CHANGELOG[0]?.date ?? content.updated,
       description:
         'What’s new in Unfollowers Checker: new platforms, fixes and improvements, newest first.',
       jsonLd: [

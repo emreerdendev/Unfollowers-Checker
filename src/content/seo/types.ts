@@ -18,6 +18,8 @@ export interface PageCopy {
 }
 
 export interface SeoContent {
+  /** ISO date this language's copy last changed; bump it with the copy. */
+  updated: string
   home: PageCopy
   platforms: Record<SelectorTab, PageCopy>
   /** Questions that apply everywhere; the FAQ page's "General" section. */
