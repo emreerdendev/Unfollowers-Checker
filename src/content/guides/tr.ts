@@ -228,14 +228,16 @@ export const tr: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: 'Instagram “İşlem Engellendi” Hatası: Anlamı ve Çözümü',
+    title: 'Instagram “İşlem Engellendi” Hatası: Ne Kadar Sürer, Ne Yapmalı?',
     description:
-      'Instagram takip etme ve takipten çıkma gibi işlemleri neden engeller, bu engel genelde ne kadar sürer, ne işe yarar ve takip listeni temizlerken bundan nasıl kaçınırsın?',
+      'Instagram işlem engeli (action blocked) genelde ne kadar sürer, neden olur, ne işe yarar ve takip listeni temizlerken bundan nasıl kaçınırsın?',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
         paragraphs: [
+          'Instagram işlem engellerinin çoğu birkaç saat ile birkaç gün içinde kalkar. Engellenen işlemi bırak, en az bir gün bekle ve tekrar tekrar deneme; bu genelde engeli uzatır.',
           '“İşlem engellendi” (ya da “Daha sonra tekrar dene”), Instagram’ın bir şeyi çok fazla ve çok hızlı yapan hesaplara koyduğu geçici bir kısıtlamadır. Genelde takip etme, takipten çıkma, beğenme veya yorum yapma gibi işlemleri etkiler; uygulamanın geri kalanı çalışmaya devam eder.',
         ],
       },

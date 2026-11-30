@@ -228,14 +228,16 @@ export const en: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: 'Instagram “Action Blocked”: What It Means and What to Do',
+    title: 'Instagram “Action Blocked”: How Long It Lasts and What to Do',
     description:
-      'Why Instagram blocks actions like following and unfollowing, how long it usually lasts, what helps — and how to avoid it when you clean up your following list.',
+      'How long an Instagram action block usually lasts, why it happens, what helps — and how to avoid it when you clean up your following list.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
         paragraphs: [
+          'Most Instagram action blocks lift within a few hours to a few days. Stop the action that was blocked, wait at least a day, and don’t keep retrying: that tends to make the block last longer.',
           '“Action blocked” (or “Try again later”) is a temporary restriction Instagram places on an account that does something too much, too fast. It usually affects actions like following, unfollowing, liking or commenting, while the rest of the app keeps working.',
         ],
       },

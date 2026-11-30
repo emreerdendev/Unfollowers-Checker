@@ -230,14 +230,16 @@ export const fr: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: 'Instagram « Action bloquée » : ce que cela signifie et que faire',
+    title: 'Instagram « Action bloquée » : combien de temps et que faire',
     description:
-      'Pourquoi Instagram bloque des actions comme s’abonner et se désabonner, combien de temps cela dure en général, ce qui aide, et comment l’éviter en faisant le tri dans vos abonnements.',
+      'Combien de temps dure en général un blocage d’action Instagram, pourquoi il arrive, ce qui aide, et comment l’éviter en triant vos abonnements.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
         paragraphs: [
+          'La plupart des blocages d’action sur Instagram sont levés en quelques heures à quelques jours. Arrêtez l’action bloquée, attendez au moins un jour et n’insistez pas : cela tend à prolonger le blocage.',
           '« Action bloquée » (ou « Réessayez plus tard ») est une restriction temporaire qu’Instagram impose à un compte qui en fait trop, trop vite. Elle touche généralement des actions comme s’abonner, se désabonner, aimer ou commenter, tandis que le reste de l’application continue de fonctionner.',
         ],
       },

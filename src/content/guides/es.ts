@@ -229,14 +229,16 @@ export const es: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: '“Acción bloqueada” en Instagram: qué significa y qué hacer',
+    title: '“Acción bloqueada” en Instagram: cuánto dura y qué hacer',
     description:
-      'Por qué Instagram bloquea acciones como seguir y dejar de seguir, cuánto suele durar, qué ayuda y cómo evitarlo cuando limpias tu lista de seguidos.',
+      'Cuánto suele durar un bloqueo de acciones en Instagram, por qué ocurre, qué ayuda y cómo evitarlo cuando limpias tu lista de seguidos.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
         paragraphs: [
+          'La mayoría de los bloqueos de acciones en Instagram se levantan en unas horas o unos pocos días. Deja de hacer la acción bloqueada, espera al menos un día y no sigas reintentándola: eso suele alargar el bloqueo.',
           '“Acción bloqueada” (o “Inténtalo de nuevo más tarde”) es una restricción temporal que Instagram aplica a una cuenta que hace algo demasiado, demasiado rápido. Suele afectar a acciones como seguir, dejar de seguir, dar me gusta o comentar, mientras el resto de la app sigue funcionando.',
         ],
       },

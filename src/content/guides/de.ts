@@ -229,15 +229,16 @@ export const de: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title:
-      'Instagram „Aktion blockiert“: Was es bedeutet und was du tun kannst',
+    title: 'Instagram „Aktion blockiert“: Wie lange es dauert und was hilft',
     description:
-      'Warum Instagram Aktionen wie Folgen und Entfolgen sperrt, wie lange das meist dauert, was hilft – und wie du es beim Aufräumen deiner Following-Liste vermeidest.',
+      'Wie lange eine Aktionssperre auf Instagram meist dauert, warum sie passiert, was hilft – und wie du sie beim Aufräumen deiner Following-Liste vermeidest.',
     published: '2026-11-13',
+    updated: '2026-11-30',
     platform: 'instagram',
     sections: [
       {
         paragraphs: [
+          'Die meisten Aktionssperren auf Instagram werden innerhalb weniger Stunden bis zu ein paar Tagen aufgehoben. Stoppe die blockierte Aktion, warte mindestens einen Tag und versuche es nicht ständig erneut: Das verlängert die Sperre eher.',
           '„Aktion blockiert“ (oder „Versuche es später erneut“) ist eine vorübergehende Einschränkung, die Instagram einem Konto auferlegt, das etwas zu oft und zu schnell tut. Sie betrifft meist Aktionen wie Folgen, Entfolgen, Liken oder Kommentieren, während der Rest der App weiter funktioniert.',
         ],
       },
