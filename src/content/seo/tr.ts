@@ -116,10 +116,10 @@ export const tr: SeoContent = {
       updated: '2026-11-30',
       title: 'Instagram Takip Etmeyenler — Ücretsiz, Şifresiz Kontrol',
       description:
-        'Instagram’da seni geri takip etmeyenleri gör ve toplu takipten çık. Kendi tarayıcı oturumunda çalışır: şifre yok, uygulama yok, sunucuya hiçbir şey gitmez.',
+        'Ücretsiz Instagram takip etmeyenleri bulma kodu: seni geri takip etmeyenleri gör, toplu takipten çık. Şifre yok, uygulama yok, sunucuya veri gitmez.',
       heading: 'Instagram’da seni geri takip etmeyenleri gör',
       intro: [
-        'Instagram seni kimin geri takip etmediğini göstermez. Unfollowers Checker sana, instagram.com açıkken tarayıcı konsoluna yapıştıracağın küçük bir script verir. Script takipçilerini ve takip ettiklerini kendi oturumunla yükler ve seni geri takip etmeyen herkesi listeler.',
+        'Instagram seni kimin geri takip etmediğini göstermez. Unfollowers Checker sana, instagram.com açıkken tarayıcı konsoluna yapıştıracağın küçük bir takip etmeyenleri bulma kodu (script) verir. Script takipçilerini ve takip ettiklerini kendi oturumunla yükler ve seni geri takip etmeyen herkesi listeler.',
         'Şifreni asla yazmazsın ve sunucularımıza hiçbir şey gönderilmez. Açılan panelden arama ve filtreleme yapabilir, seçtiğin hesapları her biri arasında temkinli beklemelerle gruplar halinde takipten çıkabilirsin.',
         'Instagram takip etmeyenleri bulma kodunu GitHub’da mı arıyorsun? Aradığın bu: kod github.com/emreerdendev/Unfollowers-Checker adresinde açık kaynaktır (public/instagram-unfollower.js). Yukarıdaki düğme güncel sürümü kopyalar; indirmen ya da kurman gereken bir şey yok.',
       ],
