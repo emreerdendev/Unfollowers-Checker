@@ -3,8 +3,8 @@ import { initReactI18next } from 'react-i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { en, type Translation } from './locales/en'
 import { loadSeoContent } from '../content/seo'
-import { loadGuides } from '../content/guides'
-import { toLang } from '../lib/routes'
+import { GUIDE_SLUGS, loadGuides } from '../content/guides'
+import { parsePath, toLang } from '../lib/routes'
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English' },
@@ -32,7 +32,8 @@ const lazyLocales: BackendModule = {
     if (!load) return callback(null, {})
     load().then(
       (translation) => callback(null, translation),
-      (error: Error) => callback(error, null),
+      // `true` asks i18next to retry (see maxRetries below).
+      (error: Error) => callback(error, true),
     )
   },
 }
@@ -48,6 +49,7 @@ const i18nReady = i18n
     fallbackLng: 'en',
     supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
     interpolation: { escapeValue: false }, // React already escapes
+    backend: { maxRetries: 2 },
     // Languages are loaded before they're shown (see loadLanguage), so
     // components never need to suspend.
     react: { useSuspense: false },
@@ -68,10 +70,22 @@ const loadContent = (code: string) => {
   return Promise.all([loadSeoContent(lang), loadGuides(lang)])
 }
 
-/** Resolves once the starting language — UI strings, copy, guides — is ready. */
-export const languageReady = i18nReady.then(() =>
-  loadContent(i18n.resolvedLanguage ?? 'en'),
-)
+/**
+ * Resolves once the starting language — UI strings, copy, guides — is ready.
+ * Rejects if the language in the URL couldn't be loaded: i18next would fall
+ * back to English, and the app would then move /fr/… to the English URL and
+ * canonical, which search engines read as a redirect.
+ */
+export const languageReady = i18nReady.then(() => {
+  const { lang, explicitLang } = parsePath(
+    window.location.pathname,
+    GUIDE_SLUGS,
+  )
+  const resolved = toLang(i18n.resolvedLanguage)
+  if (explicitLang && resolved !== lang)
+    throw new Error(`Could not load the "${lang}" translation`)
+  return loadContent(resolved)
+})
 
 /** Switch language after everything it needs has loaded, so nothing flickers. */
 export const loadLanguage = async (code: string) => {

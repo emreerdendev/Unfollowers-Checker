@@ -14,15 +14,18 @@ const queryClient = new QueryClient({
 })
 
 // Mount once the starting language (UI strings, page copy, guides) has
-// loaded; until then the prerendered HTML stays on screen.
-void languageReady.then(() =>
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <App />
-        </ThemeProvider>
-      </QueryClientProvider>
-    </StrictMode>,
-  ),
+// loaded; until then — or if it can't load — the prerendered HTML, already in
+// the right language, stays on screen.
+languageReady.then(
+  () =>
+    createRoot(document.getElementById('root')!).render(
+      <StrictMode>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider>
+            <App />
+          </ThemeProvider>
+        </QueryClientProvider>
+      </StrictMode>,
+    ),
+  (error) => console.error(error),
 )
