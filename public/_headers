@@ -1,0 +1,6 @@
+# Response headers for static files (the Worker's own routes don't use these).
+# scripts/prerender.mjs adds long-lived caching for the built assets.
+
+/*
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=300

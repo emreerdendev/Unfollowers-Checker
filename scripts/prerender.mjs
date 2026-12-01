@@ -1,6 +1,6 @@
 // Post-build step: render every public page (home, platforms, FAQ, guides,
 // changelog × languages) to static HTML in dist/client, plus 404.html, a
-// share image per page and sitemap.xml. Crawlers that don't run
+// share image per page, sitemap.xml and cache headers. Crawlers that don't run
 // JavaScript (and most AI crawlers don't) then see real content and per-page
 // <head> tags; in the browser React replaces the static markup on mount.
 //
@@ -8,7 +8,13 @@
 // tr/instagram.html, which Cloudflare's asset handling serves at the
 // extensionless URL. Unknown paths get 404.html with a 404 status
 // (assets.not_found_handling = "404-page" in wrangler.jsonc).
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import {
+  appendFile,
+  mkdir,
+  readFile,
+  readdir,
+  writeFile,
+} from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
@@ -135,6 +141,20 @@ await writeFile(
 
 // 4. A share image per page.
 const images = await generateOgImages(pages, clientDir, join(root, 'public'))
+
+// 5. Cache the built assets for good: their names carry a content hash. One
+// rule per file rather than /assets/*, which would also match a missing file
+// and have browsers keep its 404 for a year.
+const assets = await readdir(join(clientDir, 'assets'))
+await appendFile(
+  join(clientDir, '_headers'),
+  assets
+    .map(
+      (name) =>
+        `\n/assets/${name}\n  Cache-Control: public, max-age=31536000, immutable\n`,
+    )
+    .join(''),
+)
 
 console.log(
   `prerender: ${pages.length} pages (incl. 404) + ${images} share images + sitemap.xml (${SITE_URL})`,
