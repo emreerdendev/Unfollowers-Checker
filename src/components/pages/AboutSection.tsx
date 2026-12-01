@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
+import { guidesFor } from '../../content/guides'
 import { seoFor } from '../../content/seo'
 import { TAB_META } from '../../platforms'
 import { TAB_SLUGS, type Lang, type Page } from '../../lib/routes'
@@ -12,13 +13,17 @@ interface AboutSectionProps {
 }
 
 /**
- * A collapsed "how it works" under the tool, plus one link to the matching
- * FAQ section. The full FAQ and the guides live on their own pages.
+ * A collapsed "how it works" under the tool, plus links to the matching FAQ
+ * section and the platform's guides. Those live on their own pages.
  */
 export const AboutSection = ({ lang, page }: AboutSectionProps) => {
   const { t } = useTranslation()
   const tab = page.kind === 'platform' ? page.tab : null
   const copy = tab ? seoFor(lang).platforms[tab] : seoFor(lang).home
+  const guides = guidesFor(lang).filter(({ platform }) => platform === tab)
+
+  const linkClass =
+    'text-brand-400 focus-visible:ring-brand-400 inline-flex items-center gap-1.5 rounded-md px-1 text-sm font-medium underline-offset-2 outline-none hover:underline focus-visible:ring-2'
 
   return (
     <section className="mt-16 space-y-3">
@@ -45,15 +50,28 @@ export const AboutSection = ({ lang, page }: AboutSectionProps) => {
           </div>
         </Accordion>
       </div>
-      <PageLink
-        lang={lang}
-        page={{ kind: 'faq' }}
-        hash={tab ? TAB_SLUGS[tab] : 'general'}
-        className="text-brand-400 focus-visible:ring-brand-400 inline-flex items-center gap-1.5 rounded-md px-1 text-sm font-medium underline-offset-2 outline-none hover:underline focus-visible:ring-2"
-      >
-        {t('seo.faqLink')}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </PageLink>
+      <div className="flex flex-col items-start gap-2">
+        <PageLink
+          lang={lang}
+          page={{ kind: 'faq' }}
+          hash={tab ? TAB_SLUGS[tab] : 'general'}
+          className={linkClass}
+        >
+          {t('seo.faqLink')}
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </PageLink>
+        {guides.map((guide) => (
+          <PageLink
+            key={guide.slug}
+            lang={lang}
+            page={{ kind: 'guide', slug: guide.slug }}
+            className={linkClass}
+          >
+            {guide.title}
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </PageLink>
+        ))}
+      </div>
     </section>
   )
 }
