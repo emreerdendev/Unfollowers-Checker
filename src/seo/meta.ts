@@ -254,9 +254,17 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
         author: AUTHOR_REF,
         sameAs: [REPO_URL],
       },
-      ...(page.kind === 'platform'
-        ? [breadcrumbJsonLd(lang, [{ name: TAB_META[page.tab].label, page }])]
-        : []),
+      page.kind === 'platform'
+        ? breadcrumbJsonLd(lang, [{ name: TAB_META[page.tab].label, page }])
+        : {
+            // Tells Google the site's name, so only on the home page.
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            name: SITE_NAME,
+            url: absolute('/'),
+            publisher: AUTHOR_REF,
+          },
     ],
   }
 }

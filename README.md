@@ -54,7 +54,7 @@ Each platform has its own page — [`/github`](https://unfollowerschecker.com/gi
 - **TanStack Query** — data fetching, caching and parallel auth/lookup requests
 - **i18next + react-i18next** — internationalization (EN / TR / DE / FR / ES)
 - **lucide-react + sonner** — icons and toast notifications
-- **Build-time prerendering** — `scripts/prerender.mjs` renders every page (platforms, FAQ, guides, changelog × languages) to static HTML with its own title, description, hreflang and JSON-LD (WebApplication, Person, FAQPage, Article, BreadcrumbList), writes a `404.html` and `sitemap.xml`, and `scripts/og-images.mjs` draws a 1200×630 share image per page (satori + resvg). Crawlers that don't run JavaScript still see the content
+- **Build-time prerendering** — `scripts/prerender.mjs` renders every page (platforms, FAQ, guides, changelog × languages) to static HTML with its own title, description, hreflang and JSON-LD (WebSite, WebApplication, Person, FAQPage, Article, BreadcrumbList), writes a `404.html` and `sitemap.xml`, and `scripts/og-images.mjs` draws a 1200×630 share image per page (satori + resvg). Crawlers that don't run JavaScript still see the content
 - **Code splitting** — English ships with the app; the other languages' UI strings, page copy and guides load on demand
 - **Hono on Cloudflare Workers** — the backend API and OAuth redirect handling; serves the SPA with single-page-application fallback (`@cloudflare/vite-plugin` builds the client into `dist/client`)
 - **AT Protocol OAuth (Bluesky) + GitHub / GitLab / Mastodon OAuth** — sign-in flows; credentials stay server-side so tokens never reach the browser
