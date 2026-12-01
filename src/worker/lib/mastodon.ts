@@ -11,7 +11,12 @@
  * anonymous reads (401/403); we surface a clear error rather than a blank list.
  */
 
-import { ProviderError, type Account, type Provider } from './provider.js'
+import {
+  ProviderError,
+  logFailure,
+  type Account,
+  type Provider,
+} from './provider.js'
 
 const PER_PAGE = 80 // Mastodon caps following/followers page size at 80.
 /** Hard cap so a huge account can't blow the timeout (≈ MAX_PAGES × 80 accounts). */
@@ -59,6 +64,7 @@ const mapErrorResponse = (response: Response): ProviderError => {
       Number.isFinite(retry) ? retry : undefined,
     )
   }
+  logFailure('Mastodon API error', response.status)
   return new ProviderError('UPSTREAM', 'Mastodon API error', 502)
 }
 
@@ -90,7 +96,8 @@ const lookupAccountId = async (
   let response: Response
   try {
     response = await fetch(url, { headers: { Accept: 'application/json' } })
-  } catch {
+  } catch (error) {
+    logFailure('Mastodon unreachable', error)
     throw new ProviderError('UPSTREAM', 'Network error reaching Mastodon', 502)
   }
   if (!response.ok) throw mapErrorResponse(response)
@@ -116,7 +123,8 @@ const listAll = async (
     let response: Response
     try {
       response = await fetch(url, { headers: { Accept: 'application/json' } })
-    } catch {
+    } catch (error) {
+      logFailure('Mastodon unreachable', error)
       throw new ProviderError('UPSTREAM', 'Network error reaching Mastodon', 502)
     }
     if (!response.ok) throw mapErrorResponse(response)

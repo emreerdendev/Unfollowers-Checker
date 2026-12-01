@@ -8,7 +8,12 @@
  * "account too large" error instead of returning a partial (and wrong) list.
  */
 
-import { ProviderError, type Account, type Provider } from './provider.js'
+import {
+  ProviderError,
+  logFailure,
+  type Account,
+  type Provider,
+} from './provider.js'
 
 const APPVIEW = 'https://public.api.bsky.app'
 const PER_PAGE = 100
@@ -60,6 +65,7 @@ const mapErrorResponse = async (response: Response): Promise<ProviderError> => {
     }
   }
 
+  logFailure('Bluesky API error', response.status)
   return new ProviderError('UPSTREAM', 'Bluesky API error', 502)
 }
 
@@ -81,7 +87,8 @@ const listAll = async (
     let response: Response
     try {
       response = await fetch(url)
-    } catch {
+    } catch (error) {
+      logFailure('Bluesky unreachable', error)
       throw new ProviderError('UPSTREAM', 'Network error reaching Bluesky', 502)
     }
     if (!response.ok) throw await mapErrorResponse(response)
@@ -211,7 +218,8 @@ export const unfollow = async (
             rkey,
           })
           return { did, ok: true }
-        } catch {
+        } catch (error) {
+          logFailure('Bluesky unfollow failed', error)
           return { did, ok: false }
         }
       }),

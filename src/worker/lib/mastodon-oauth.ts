@@ -8,7 +8,7 @@
  * therefore carries both the token and the instance host, since every
  * authenticated call is instance-scoped.
  */
-import { ProviderError } from './provider.js'
+import { ProviderError, logFailure } from './provider.js'
 import { getOrigin } from './oauth.js'
 
 /**
@@ -66,13 +66,15 @@ export const getMyHandle = async (
     response = await fetch(`https://${instance}/api/v1/accounts/verify_credentials`, {
       headers: baseHeaders(token),
     })
-  } catch {
+  } catch (error) {
+    logFailure('Mastodon unreachable', error)
     throw new ProviderError('UPSTREAM', 'Network error reaching Mastodon', 502)
   }
   if (!response.ok) {
     if (response.status === 401) {
       throw new ProviderError('UPSTREAM', 'Mastodon session expired', 401)
     }
+    logFailure('Mastodon API error', response.status)
     throw new ProviderError('UPSTREAM', 'Mastodon API error', 502)
   }
   const me = (await response.json()) as { acct: string; username: string }
@@ -93,8 +95,10 @@ const unfollowOne = async (
       `https://${instance}/api/v1/accounts/${encodeURIComponent(id)}/unfollow`,
       { method: 'POST', headers: baseHeaders(token) },
     )
+    if (!response.ok) logFailure('Mastodon unfollow failed', response.status)
     return response.ok
-  } catch {
+  } catch (error) {
+    logFailure('Mastodon unfollow failed', error)
     return false
   }
 }

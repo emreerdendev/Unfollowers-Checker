@@ -23,7 +23,12 @@ import {
   type Platform,
 } from './lib/auth.js'
 import { getProvider } from './lib/registry.js'
-import { ProviderError, normalizeHandle, type PlatformId } from './lib/provider.js'
+import {
+  ProviderError,
+  logFailure,
+  normalizeHandle,
+  type PlatformId,
+} from './lib/provider.js'
 import {
   getMyHandle,
   getMyUnfollowers,
@@ -166,7 +171,8 @@ app.post('/api/unfollow', async (c) => {
     }
     try {
       return c.json(await unfollowForDid(session, dids, c.env, c.req.raw))
-    } catch {
+    } catch (error) {
+      logFailure('Bluesky unfollow failed', error)
       return c.json({ error: 'Could not unfollow on Bluesky', code: 'UPSTREAM' }, 502)
     }
   }
@@ -178,7 +184,8 @@ app.post('/api/unfollow', async (c) => {
     }
     try {
       return c.json(await gitlabUnfollow(session, ids))
-    } catch {
+    } catch (error) {
+      logFailure('GitLab unfollow failed', error)
       return c.json({ error: 'Could not unfollow on GitLab', code: 'UPSTREAM' }, 502)
     }
   }
@@ -194,7 +201,8 @@ app.post('/api/unfollow', async (c) => {
     }
     try {
       return c.json(await mastodonUnfollow(unpacked.token, unpacked.instance, ids))
-    } catch {
+    } catch (error) {
+      logFailure('Mastodon unfollow failed', error)
       return c.json({ error: 'Could not unfollow on Mastodon', code: 'UPSTREAM' }, 502)
     }
   }
@@ -275,13 +283,21 @@ app.get('/api/auth/callback', async (c) => {
         redirect_uri: getRedirectUri(c.req.raw, c.env),
       }),
     })
-  } catch {
+  } catch (error) {
+    logFailure('GitHub sign-in failed', error)
     return fail('network')
   }
-  if (!tokenResponse.ok) return fail('exchange_failed')
+  if (!tokenResponse.ok) {
+    logFailure('GitHub sign-in failed', tokenResponse.status)
+    return fail('exchange_failed')
+  }
 
   const data = (await tokenResponse.json()) as { access_token?: string; error?: string }
-  if (!data.access_token) return fail(data.error ?? 'no_token')
+  if (!data.access_token) {
+    const reason = data.error ?? 'no_token'
+    console.error(`GitHub sign-in failed: ${reason}`)
+    return fail(reason)
+  }
 
   addCookie(c, sessionCookie('github', data.access_token, c.env.AUTH_SECRET))
   return c.redirect(`${origin}/`, 302)
@@ -341,13 +357,21 @@ app.get('/api/auth/gitlab/callback', async (c) => {
         redirect_uri: getGitlabRedirectUri(c.req.raw, c.env),
       }).toString(),
     })
-  } catch {
+  } catch (error) {
+    logFailure('GitLab sign-in failed', error)
     return fail('network')
   }
-  if (!tokenResponse.ok) return fail('exchange_failed')
+  if (!tokenResponse.ok) {
+    logFailure('GitLab sign-in failed', tokenResponse.status)
+    return fail('exchange_failed')
+  }
 
   const data = (await tokenResponse.json()) as { access_token?: string; error?: string }
-  if (!data.access_token) return fail(data.error ?? 'no_token')
+  if (!data.access_token) {
+    const reason = data.error ?? 'no_token'
+    console.error(`GitLab sign-in failed: ${reason}`)
+    return fail(reason)
+  }
 
   addCookie(c, sessionCookie('gitlab', data.access_token, c.env.AUTH_SECRET))
   return c.redirect(`${origin}/`, 302)
@@ -416,13 +440,21 @@ app.get('/api/auth/mastodon/callback', async (c) => {
         scope: MASTODON_OAUTH_SCOPE,
       }).toString(),
     })
-  } catch {
+  } catch (error) {
+    logFailure('Mastodon sign-in failed', error)
     return fail('network')
   }
-  if (!tokenResponse.ok) return fail('exchange_failed')
+  if (!tokenResponse.ok) {
+    logFailure('Mastodon sign-in failed', tokenResponse.status)
+    return fail('exchange_failed')
+  }
 
   const data = (await tokenResponse.json()) as { access_token?: string; error?: string }
-  if (!data.access_token) return fail(data.error ?? 'no_token')
+  if (!data.access_token) {
+    const reason = data.error ?? 'no_token'
+    console.error(`Mastodon sign-in failed: ${reason}`)
+    return fail(reason)
+  }
 
   addCookie(
     c,
@@ -446,6 +478,7 @@ app.get('/api/auth/bluesky/login', async (c) => {
       error instanceof Error && /resolve|handle|did/i.test(error.message)
         ? 'handle_not_found'
         : 'oauth_init_failed'
+    if (reason === 'oauth_init_failed') logFailure('Bluesky sign-in failed', error)
     return c.redirect(`/?auth_error=${encodeURIComponent(reason)}`, 302)
   }
 })
@@ -455,7 +488,8 @@ app.get('/api/auth/bluesky/callback', async (c) => {
     const did = await finishCallback(new URL(c.req.url).searchParams, c.env, c.req.raw)
     addCookie(c, sessionCookie('bluesky', did, c.env.AUTH_SECRET))
     return c.redirect('/', 302)
-  } catch {
+  } catch (error) {
+    logFailure('Bluesky sign-in failed', error)
     return c.redirect(`/?auth_error=${encodeURIComponent('bluesky_exchange_failed')}`, 302)
   }
 })
@@ -555,6 +589,7 @@ function providerErrorResponse(c: Ctx, error: unknown): Response {
       error.status as 400 | 404 | 429 | 500 | 502,
     )
   }
+  logFailure('Unexpected server error', error)
   return c.json({ error: 'Unexpected server error', code: 'UPSTREAM' }, 502)
 }
 
@@ -572,8 +607,10 @@ async function githubUnfollowOne(username: string, token: string): Promise<boole
         },
       },
     )
+    if (response.status !== 204) logFailure('GitHub unfollow failed', response.status)
     return response.status === 204
-  } catch {
+  } catch (error) {
+    logFailure('GitHub unfollow failed', error)
     return false
   }
 }

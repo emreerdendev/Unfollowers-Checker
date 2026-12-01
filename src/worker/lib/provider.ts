@@ -42,6 +42,23 @@ export class ProviderError extends Error {
 }
 
 /**
+ * Log a failed call to a platform with its status code. Never pass handles,
+ * ids or error messages (they can contain a handle): nothing about a visitor
+ * may end up in the logs.
+ */
+export const logFailure = (what: string, cause: unknown): void => {
+  if (typeof cause === 'number') {
+    console.error(`${what}: ${cause}`)
+    return
+  }
+  const name = cause instanceof Error ? cause.name : 'unknown error'
+  const status = (cause as { status?: unknown } | null)?.status
+  console.error(
+    `${what}: ${name}${typeof status === 'number' ? ` ${status}` : ''}`,
+  )
+}
+
+/**
  * Reduce whatever was passed (a profile URL, an @-prefixed handle, a bare name)
  * to a plain identifier. Mirrors the client-side normalizer so direct API hits
  * and legacy links are tolerant too.

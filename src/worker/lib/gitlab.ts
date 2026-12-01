@@ -8,7 +8,7 @@
  * its read function takes the user's token, and "the handle" is always "me".
  */
 
-import { ProviderError, type Account } from './provider.js'
+import { ProviderError, logFailure, type Account } from './provider.js'
 import { GITLAB_API } from './gitlab-oauth.js'
 
 const PER_PAGE = 100
@@ -53,6 +53,7 @@ const mapErrorResponse = (response: Response): ProviderError => {
       Number.isFinite(retry) ? retry : undefined,
     )
   }
+  logFailure('GitLab API error', response.status)
   return new ProviderError('UPSTREAM', 'GitLab API error', 502)
 }
 
@@ -82,7 +83,8 @@ const fetchPage = async (
       `${GITLAB_API}${path}?per_page=${PER_PAGE}&page=${page}`,
       { headers: baseHeaders(token) },
     )
-  } catch {
+  } catch (error) {
+    logFailure('GitLab unreachable', error)
     throw new ProviderError('UPSTREAM', 'Network error reaching GitLab', 502)
   }
   if (!response.ok) throw mapErrorResponse(response)
@@ -103,7 +105,8 @@ const fetchAllPages = async (
     response = await fetch(`${GITLAB_API}${path}?per_page=${PER_PAGE}`, {
       headers: baseHeaders(token),
     })
-  } catch {
+  } catch (error) {
+    logFailure('GitLab unreachable', error)
     throw new ProviderError('UPSTREAM', 'Network error reaching GitLab', 502)
   }
   if (!response.ok) throw mapErrorResponse(response)
@@ -133,7 +136,8 @@ const resolveMe = async (
   let response: Response
   try {
     response = await fetch(`${GITLAB_API}/user`, { headers: baseHeaders(token) })
-  } catch {
+  } catch (error) {
+    logFailure('GitLab unreachable', error)
     throw new ProviderError('UPSTREAM', 'Network error reaching GitLab', 502)
   }
   if (!response.ok) throw mapErrorResponse(response)
@@ -170,8 +174,10 @@ const unfollowOne = async (userId: string, token: string): Promise<boolean> => {
       { method: 'POST', headers: baseHeaders(token) },
     )
     // 200/201 on success; 404 if already not following.
+    if (!response.ok) logFailure('GitLab unfollow failed', response.status)
     return response.ok
-  } catch {
+  } catch (error) {
+    logFailure('GitLab unfollow failed', error)
     return false
   }
 }
