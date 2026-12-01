@@ -16,6 +16,44 @@ export const GUIDE_SLUGS = [
   'mastodon-who-doesnt-follow-you-back',
 ] as const
 
+type GuideSlug = (typeof GUIDE_SLUGS)[number]
+
+/** Guides to suggest at the end of each guide. */
+const RELATED: Record<GuideSlug, GuideSlug[]> = {
+  'see-who-unfollowed-you-on-instagram': [
+    'instagram-action-blocked',
+    'are-instagram-unfollower-apps-safe',
+  ],
+  'are-instagram-unfollower-apps-safe': [
+    'see-who-unfollowed-you-on-instagram',
+    'instagram-action-blocked',
+  ],
+  'instagram-action-blocked': [
+    'see-who-unfollowed-you-on-instagram',
+    'are-instagram-unfollower-apps-safe',
+  ],
+  'bluesky-who-doesnt-follow-you-back': [
+    'mastodon-who-doesnt-follow-you-back',
+    'download-your-x-twitter-archive',
+  ],
+  'mastodon-who-doesnt-follow-you-back': [
+    'bluesky-who-doesnt-follow-you-back',
+    'github-who-doesnt-follow-you-back',
+  ],
+  'github-who-doesnt-follow-you-back': [
+    'gitlab-who-doesnt-follow-you-back',
+    'bluesky-who-doesnt-follow-you-back',
+  ],
+  'gitlab-who-doesnt-follow-you-back': [
+    'github-who-doesnt-follow-you-back',
+    'mastodon-who-doesnt-follow-you-back',
+  ],
+  'download-your-x-twitter-archive': [
+    'see-who-unfollowed-you-on-instagram',
+    'bluesky-who-doesnt-follow-you-back',
+  ],
+}
+
 /** English ships with the app; other languages load on demand (own chunk). */
 const loaders: Record<Exclude<Lang, 'en'>, () => Promise<Guide[]>> = {
   tr: () => import('./tr').then((m) => m.tr),
@@ -37,3 +75,8 @@ export const guidesFor = (lang: Lang): Guide[] => loaded[lang] ?? en
 
 export const findGuide = (lang: Lang, slug: string): Guide | undefined =>
   guidesFor(lang).find((guide) => guide.slug === slug)
+
+export const relatedGuides = (lang: Lang, slug: string): Guide[] =>
+  (RELATED[slug as GuideSlug] ?? []).flatMap(
+    (related) => findGuide(lang, related) ?? [],
+  )

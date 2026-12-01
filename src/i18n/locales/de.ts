@@ -178,6 +178,7 @@ export const de: Translation = {
     published: 'Veröffentlicht am {{date}}',
     updated: 'Aktualisiert am {{date}}',
     author: 'Von {{name}}',
+    related: 'Weitere Anleitungen',
   },
 
   cta: {

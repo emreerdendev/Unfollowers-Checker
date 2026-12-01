@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 import { seoFor } from '../../content/seo'
-import { findGuide, guidesFor } from '../../content/guides'
+import { findGuide, guidesFor, relatedGuides } from '../../content/guides'
 import { PERSON } from '../../seo/meta'
 import { TAB_META } from '../../platforms'
 import type { Lang } from '../../lib/routes'
+import { ArrowLink } from './ArrowLink'
 import { PageLink } from './PageLink'
 import { Breadcrumbs } from '../pages/Breadcrumbs'
 
@@ -153,6 +154,26 @@ export const GuideArticle = ({ lang, slug }: { lang: Lang; slug: string }) => {
         <p className="text-fg text-sm">{guide.description}</p>
         {toolLink}
       </div>
+
+      <nav aria-labelledby="related-guides" className="space-y-3">
+        <h2
+          id="related-guides"
+          className="text-fg text-lg font-semibold tracking-tight"
+        >
+          {t('seo.related')}
+        </h2>
+        <div className="flex flex-col items-start gap-2">
+          {relatedGuides(lang, slug).map((related) => (
+            <ArrowLink
+              key={related.slug}
+              lang={lang}
+              page={{ kind: 'guide', slug: related.slug }}
+            >
+              {related.title}
+            </ArrowLink>
+          ))}
+        </div>
+      </nav>
     </article>
   )
 }

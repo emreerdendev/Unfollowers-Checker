@@ -177,6 +177,7 @@ export const es: Translation = {
     published: 'Publicado el {{date}}',
     updated: 'Actualizado el {{date}}',
     author: 'Por {{name}}',
+    related: 'Guías relacionadas',
   },
 
   cta: {

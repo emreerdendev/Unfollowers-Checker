@@ -177,6 +177,7 @@ export const tr: Translation = {
     published: 'Yayınlanma: {{date}}',
     updated: 'Güncelleme: {{date}}',
     author: 'Yazan: {{name}}',
+    related: 'İlgili rehberler',
   },
 
   cta: {

@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { ArrowRight } from 'lucide-react'
 import { guidesFor } from '../../content/guides'
 import { seoFor } from '../../content/seo'
 import { TAB_META } from '../../platforms'
 import { TAB_SLUGS, type Lang, type Page } from '../../lib/routes'
-import { PageLink } from '../seo/PageLink'
+import { ArrowLink } from '../seo/ArrowLink'
 import { Accordion } from '../ui/Accordion'
 
 interface AboutSectionProps {
@@ -21,9 +20,6 @@ export const AboutSection = ({ lang, page }: AboutSectionProps) => {
   const tab = page.kind === 'platform' ? page.tab : null
   const copy = tab ? seoFor(lang).platforms[tab] : seoFor(lang).home
   const guides = guidesFor(lang).filter(({ platform }) => platform === tab)
-
-  const linkClass =
-    'text-brand-400 focus-visible:ring-brand-400 inline-flex items-center gap-1.5 rounded-md px-1 text-sm font-medium underline-offset-2 outline-none hover:underline focus-visible:ring-2'
 
   return (
     <section className="mt-16 space-y-3">
@@ -51,25 +47,21 @@ export const AboutSection = ({ lang, page }: AboutSectionProps) => {
         </Accordion>
       </div>
       <div className="flex flex-col items-start gap-2">
-        <PageLink
+        <ArrowLink
           lang={lang}
           page={{ kind: 'faq' }}
           hash={tab ? TAB_SLUGS[tab] : 'general'}
-          className={linkClass}
         >
           {t('seo.faqLink')}
-          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </PageLink>
+        </ArrowLink>
         {guides.map((guide) => (
-          <PageLink
+          <ArrowLink
             key={guide.slug}
             lang={lang}
             page={{ kind: 'guide', slug: guide.slug }}
-            className={linkClass}
           >
             {guide.title}
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </PageLink>
+          </ArrowLink>
         ))}
       </div>
     </section>

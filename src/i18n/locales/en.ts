@@ -175,6 +175,7 @@ export const en = {
     published: 'Published {{date}}',
     updated: 'Updated {{date}}',
     author: 'By {{name}}',
+    related: 'Related guides',
   },
 
   cta: {
