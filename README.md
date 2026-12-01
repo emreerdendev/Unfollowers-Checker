@@ -84,6 +84,10 @@ This is a free, personal utility and is **not affiliated with, endorsed by, or c
 
 This is a free, ad-free utility maintained in spare time. If it saved you some, you can [**❤️ Sponsor the project**](https://github.com/sponsors/emreerdendev) on GitHub Sponsors or [**☕ buy me a coffee**](https://www.buymeacoffee.com/emreerdendev) — any support helps keep it running and improving.
 
+## License
+
+[MIT](LICENSE)
+
 ## Credits
 
 Inspired by the workflows from [cobanov/instagram](https://github.com/cobanov/instagram) and [davidarroyo1234/InstagramUnfollowers](https://github.com/davidarroyo1234/InstagramUnfollowers).
