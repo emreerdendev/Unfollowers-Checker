@@ -152,7 +152,8 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
     if (guide) {
       return {
         ...base,
-        title: `${guide.title} — ${SITE_NAME}`,
+        // No site name: guide titles are long, and search results show it anyway.
+        title: guide.title,
         description: guide.description,
         heading: guide.title,
         lastmod: guideDate(guide),

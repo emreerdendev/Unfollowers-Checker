@@ -5,7 +5,7 @@ export const fr: Guide[] = [
     slug: 'see-who-unfollowed-you-on-instagram',
     title: 'Comment voir qui ne vous suit pas en retour sur Instagram',
     description:
-      'Instagram n’indique pas qui s’est désabonné de vous. Voici une méthode gratuite pour lister tous ceux qui ne vous suivent pas en retour, sans donner votre mot de passe à une application.',
+      'Instagram n’indique pas qui s’est désabonné de vous. Listez gratuitement ceux qui ne vous suivent pas en retour, sans donner votre mot de passe.',
     published: '2026-11-13',
     updated: '2026-11-30',
     platform: 'instagram',
@@ -62,10 +62,9 @@ export const fr: Guide[] = [
   },
   {
     slug: 'are-instagram-unfollower-apps-safe',
-    title:
-      'Les applis de désabonnés Instagram sont-elles sûres ? À vérifier d’abord',
+    title: 'Les applis de désabonnés Instagram sont-elles sûres ?',
     description:
-      'Beaucoup d’applis « qui s’est désabonné de moi » demandent votre mot de passe Instagram. Voici comment distinguer un outil risqué d’un outil sûr, et limiter le risque de blocage d’action.',
+      'Beaucoup d’applis de désabonnés demandent votre mot de passe Instagram. Comment reconnaître un outil risqué et limiter le risque de blocage.',
     published: '2026-11-13',
     platform: 'instagram',
     sections: [
@@ -114,7 +113,7 @@ export const fr: Guide[] = [
     slug: 'bluesky-who-doesnt-follow-you-back',
     title: 'Comment trouver qui ne vous suit pas en retour sur Bluesky',
     description:
-      'Une méthode rapide et gratuite pour lister les comptes Bluesky que vous suivez et qui ne vous suivent pas en retour, puis vous en désabonner en masse avec la connexion officielle de Bluesky.',
+      'Listez gratuitement les comptes Bluesky qui ne vous suivent pas en retour, puis désabonnez-vous en masse avec la connexion officielle de Bluesky.',
     published: '2026-11-13',
     platform: 'bluesky',
     sections: [
@@ -147,7 +146,7 @@ export const fr: Guide[] = [
     slug: 'download-your-x-twitter-archive',
     title: 'Comment télécharger l’archive de vos données X (Twitter)',
     description:
-      'Étape par étape : demandez l’archive de vos données X, trouvez following.js et follower.js à l’intérieur, et voyez qui ne vous suit pas en retour, sans API X.',
+      'Étape par étape : demandez votre archive X, trouvez-y following.js et follower.js, et voyez qui ne vous suit pas en retour, sans API X.',
     published: '2026-11-13',
     platform: 'twitter',
     sections: [
@@ -199,7 +198,7 @@ export const fr: Guide[] = [
     slug: 'github-who-doesnt-follow-you-back',
     title: 'Comment voir qui ne vous suit pas en retour sur GitHub',
     description:
-      'GitHub n’indique pas qui ne vous suit pas en retour. Voici une méthode gratuite pour les lister pour n’importe quel nom d’utilisateur, et vous en désabonner en masse depuis votre compte.',
+      'GitHub n’indique pas qui ne vous suit pas en retour. Listez-les gratuitement pour n’importe quel compte et désabonnez-vous en masse depuis le vôtre.',
     published: '2026-11-13',
     platform: 'github',
     sections: [

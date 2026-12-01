@@ -61,8 +61,7 @@ export const de: Guide[] = [
   },
   {
     slug: 'are-instagram-unfollower-apps-safe',
-    title:
-      'Sind Instagram-Unfollower-Apps sicher? Das solltest du zuerst prüfen',
+    title: 'Sind Instagram-Unfollower-Apps sicher? So prüfst du es',
     description:
       'Viele „Wer hat mir entfolgt“-Apps verlangen dein Instagram-Passwort. So erkennst du riskante von sicheren Tools und senkst das Risiko einer Aktionssperre.',
     published: '2026-11-13',

@@ -5,7 +5,7 @@ export const es: Guide[] = [
     slug: 'see-who-unfollowed-you-on-instagram',
     title: 'Cómo ver quién no te sigue de vuelta en Instagram',
     description:
-      'Instagram no te dice quién te ha dejado de seguir. Te enseñamos una forma gratuita de ver a todos los que no te siguen de vuelta, sin dar tu contraseña a ninguna app.',
+      'Instagram no te dice quién te ha dejado de seguir. Así ves gratis a todos los que no te siguen de vuelta, sin dar tu contraseña a ninguna app.',
     published: '2026-11-13',
     updated: '2026-11-30',
     platform: 'instagram',
@@ -61,10 +61,9 @@ export const es: Guide[] = [
   },
   {
     slug: 'are-instagram-unfollower-apps-safe',
-    title:
-      '¿Son seguras las apps de unfollowers de Instagram? Qué revisar primero',
+    title: '¿Son seguras las apps de unfollowers de Instagram?',
     description:
-      'Muchas apps de “quién me dejó de seguir” piden tu contraseña de Instagram. Así distingues una herramienta arriesgada de una segura, y así reduces el riesgo de un bloqueo de acciones.',
+      'Muchas apps de unfollowers piden tu contraseña de Instagram. Así distingues una herramienta arriesgada de una segura y reduces el riesgo de bloqueo.',
     published: '2026-11-13',
     platform: 'instagram',
     sections: [
@@ -113,7 +112,7 @@ export const es: Guide[] = [
     slug: 'bluesky-who-doesnt-follow-you-back',
     title: 'Cómo ver quién no te sigue de vuelta en Bluesky',
     description:
-      'Una forma rápida y gratuita de ver las cuentas de Bluesky que sigues y no te siguen de vuelta, y dejar de seguirlas en bloque con el inicio de sesión oficial de Bluesky.',
+      'Mira gratis qué cuentas de Bluesky sigues y no te siguen de vuelta, y deja de seguirlas en bloque con el inicio de sesión oficial de Bluesky.',
     published: '2026-11-13',
     platform: 'bluesky',
     sections: [
@@ -198,7 +197,7 @@ export const es: Guide[] = [
     slug: 'github-who-doesnt-follow-you-back',
     title: 'Cómo ver quién no te sigue de vuelta en GitHub',
     description:
-      'GitHub no muestra quién no te sigue de vuelta. Te enseñamos una forma gratuita de verlo para cualquier usuario, y de dejar de seguirlos en bloque desde tu propia cuenta.',
+      'GitHub no muestra quién no te sigue de vuelta. Míralo gratis para cualquier usuario y deja de seguirlos en bloque desde tu propia cuenta.',
     published: '2026-11-13',
     updated: '2026-11-30',
     platform: 'github',
