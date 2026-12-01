@@ -3,9 +3,9 @@
  *
  * Replaces the old Vercel `api/*.ts` serverless functions: one Worker with a
  * Hono router handles every `/api/*` route (plus the two OAuth metadata docs).
- * Anything the router doesn't match falls through to the static SPA, which
- * Cloudflare serves directly via the `assets` binding (not_found_handling:
- * single-page-application), so no fallback code is needed here.
+ * Other paths never reach the Worker: Cloudflare serves them as static files via
+ * the `assets` binding (not_found_handling: 404-page). The notFound handler at
+ * the bottom covers the few Worker-first paths the router doesn't match.
  *
  * Env (bindings + secrets) is per-request via `c.env` — never module scope.
  */
