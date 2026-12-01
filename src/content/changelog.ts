@@ -8,6 +8,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-02',
+    title: 'GitLab and Mastodon guides',
+    items: [
+      'Two new guides, in all five languages: finding who doesn’t follow you back on GitLab and on Mastodon.',
+      'Platform pages link to their guides, and each guide links to related ones.',
+      'Guides show their author and when they were last updated.',
+    ],
+  },
+  {
     date: '2026-11-13',
     title: 'New interface, platform pages and guides',
     items: [
