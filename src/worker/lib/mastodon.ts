@@ -36,6 +36,8 @@ interface MastodonAccount {
   display_name?: string
   avatar?: string
   url: string
+  /** The account hides its follow lists. */
+  hide_collections?: boolean | null
 }
 
 /** Split `user@instance` into its parts. */
@@ -86,13 +88,12 @@ const parseNextMaxId = (linkHeader: string | null): string | null => {
   return null
 }
 
-/** Resolve a `user@instance` handle to its numeric account id on that instance. */
-const lookupAccountId = async (
+/** Resolve a `user@instance` handle to its account on that instance. */
+const lookupAccount = async (
   user: string,
   instance: string,
-): Promise<string> => {
-  const url =
-    `https://${instance}/api/v1/accounts/lookup?acct=${encodeURIComponent(user)}`
+): Promise<MastodonAccount> => {
+  const url = `https://${instance}/api/v1/accounts/lookup?acct=${encodeURIComponent(user)}`
   let response: Response
   try {
     response = await fetch(url, { headers: { Accept: 'application/json' } })
@@ -101,8 +102,7 @@ const lookupAccountId = async (
     throw new ProviderError('UPSTREAM', 'Network error reaching Mastodon', 502)
   }
   if (!response.ok) throw mapErrorResponse(response)
-  const account = (await response.json()) as MastodonAccount
-  return account.id
+  return (await response.json()) as MastodonAccount
 }
 
 /** Walk every page of an account's following/followers list (max_id cursor). */
@@ -125,7 +125,11 @@ const listAll = async (
       response = await fetch(url, { headers: { Accept: 'application/json' } })
     } catch (error) {
       logFailure('Mastodon unreachable', error)
-      throw new ProviderError('UPSTREAM', 'Network error reaching Mastodon', 502)
+      throw new ProviderError(
+        'UPSTREAM',
+        'Network error reaching Mastodon',
+        502,
+      )
     }
     if (!response.ok) throw mapErrorResponse(response)
 
@@ -146,7 +150,19 @@ const listAll = async (
  */
 export const getUnfollowers = async (handle: string): Promise<Account[]> => {
   const { user, instance } = parseHandle(handle)
-  const accountId = await lookupAccountId(user, instance)
+  const { id: accountId, hide_collections: hidden } = await lookupAccount(
+    user,
+    instance,
+  )
+  // Hidden lists come back empty rather than as an error, which would read as
+  // "everyone follows back".
+  if (hidden) {
+    throw new ProviderError(
+      'HIDDEN',
+      'This account hides its follow lists',
+      403,
+    )
+  }
 
   const following = await listAll('following', accountId, instance)
   if (following.length === 0) return []

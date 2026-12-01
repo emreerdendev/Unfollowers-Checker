@@ -358,9 +358,9 @@ export const de: Guide[] = [
         ],
       },
       {
-        heading: 'Wenn das Ergebnis leer ist',
+        heading: 'Wenn deine Listen verborgen sind',
         paragraphs: [
-          'Mastodon lässt dich deine Follower und die Konten, denen du folgst, im Profil verbergen. Dann liefert der Server leere Listen. Ein leeres Ergebnis heißt also nicht, dass dir alle zurückfolgen. Zeige die Listen im Profil an, führe die Prüfung durch und verbirg sie danach wieder, wenn du möchtest.',
+          'Mastodon lässt dich deine Follower und die Konten, denen du folgst, im Profil verbergen. Dann lassen sie sich nicht vergleichen, und die Seite weist dich statt eines Ergebnisses darauf hin. Zeige die Listen im Profil an, führe die Prüfung durch und verbirg sie danach wieder, wenn du möchtest.',
         ],
       },
       {

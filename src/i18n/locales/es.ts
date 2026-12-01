@@ -98,6 +98,9 @@ export const es: Translation = {
       'Introduce un identificador de {{platform}} arriba para ver quién no le sigue de vuelta.',
     zeroTitle: '¡Todos te siguen de vuelta!',
     zeroBody: 'Aquí no hay nadie que no te siga de vuelta. Todo en orden.',
+    hiddenTitle: 'Esta cuenta oculta sus listas de seguimiento',
+    hiddenBody:
+      'Mastodon no se las muestra a nadie más, así que no podemos ver quién no sigue de vuelta. Si es tu cuenta, muestra tus seguidos y seguidores en tu perfil de Mastodon y vuelve a comprobar.',
     errorTitle: 'Algo salió mal',
     errorBody: 'No pudimos completar esa comprobación. Inténtalo de nuevo.',
     largeAccountNote:

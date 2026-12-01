@@ -19,7 +19,7 @@ export interface Account {
   profileUrl: string
 }
 
-export type ProviderErrorCode = 'NOT_FOUND' | 'RATE_LIMIT' | 'UPSTREAM'
+export type ProviderErrorCode = 'NOT_FOUND' | 'RATE_LIMIT' | 'HIDDEN' | 'UPSTREAM'
 
 /** Thrown by a provider's fetch layer and mapped to an HTTP response by the route. */
 export class ProviderError extends Error {

@@ -129,6 +129,7 @@ export const Unfollowers = () => {
             handle={searchedHandle}
             isPending={mutation.isPending}
             isError={mutation.isError}
+            errorCode={mutation.error?.code}
             errorMessage={mutation.error?.message}
             data={mutation.data}
             isAuthed={isAuthed}

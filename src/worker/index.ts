@@ -586,7 +586,7 @@ function providerErrorResponse(c: Ctx, error: unknown): Response {
         code: error.code,
         ...(error.retryAfter !== undefined && { retryAfter: error.retryAfter }),
       },
-      error.status as 400 | 404 | 429 | 500 | 502,
+      error.status as 400 | 403 | 404 | 429 | 500 | 502,
     )
   }
   logFailure('Unexpected server error', error)

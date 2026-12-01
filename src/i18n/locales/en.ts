@@ -95,6 +95,9 @@ export const en = {
       "Enter a {{platform}} handle above to see who doesn't follow them back.",
     zeroTitle: 'Everyone follows back!',
     zeroBody: "There's no one here that isn't following back. Nice and tidy.",
+    hiddenTitle: 'This account hides its follow lists',
+    hiddenBody:
+      'Mastodon doesn’t show them to anyone else, so we can’t tell who doesn’t follow back. If it’s your account, show your follows and followers on your Mastodon profile and check again.',
     errorTitle: 'Something went wrong',
     errorBody:
       "We couldn't complete that check. Please try again.",

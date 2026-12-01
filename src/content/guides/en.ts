@@ -358,9 +358,9 @@ export const en: Guide[] = [
         ],
       },
       {
-        heading: 'If the result is empty',
+        heading: 'If your lists are hidden',
         paragraphs: [
-          'Mastodon lets you hide your follows and followers on your profile. When they’re hidden, the server sends empty lists, so an empty result doesn’t mean everyone follows you back. Show them on your profile, run the check, and hide them again if you like.',
+          'Mastodon lets you hide your follows and followers on your profile. When they’re hidden, the lists can’t be compared, and the page tells you so instead of showing a result. Show them on your profile, run the check, and hide them again if you like.',
         ],
       },
       {

@@ -98,6 +98,9 @@ export const tr: Translation = {
       'Kimlerin geri takip etmediğini görmek için yukarıya bir {{platform}} handle gir.',
     zeroTitle: 'Herkes geri takip ediyor!',
     zeroBody: 'Burada seni geri takip etmeyen kimse yok. Tertemiz.',
+    hiddenTitle: 'Bu hesap takip listelerini gizliyor',
+    hiddenBody:
+      'Mastodon bu listeleri başkasına göstermediği için kimin geri takip etmediğini göremiyoruz. Hesap seninse Mastodon profilinde takip ettiklerini ve takipçilerini görünür yapıp tekrar kontrol et.',
     errorTitle: 'Bir şeyler ters gitti',
     errorBody: 'Bu kontrolü tamamlayamadık. Lütfen tekrar dene.',
     largeAccountNote:

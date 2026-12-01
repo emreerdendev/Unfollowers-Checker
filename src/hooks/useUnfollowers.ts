@@ -26,6 +26,7 @@ export const useUnfollowers = () =>
       track('scan_completed', { platform, result_count: data.count }),
     onError: (error, { platform }) => {
       track('scan_failed', { platform, code: error.code })
-      toast.error(error.message)
+      // Not a failure: the results area explains it.
+      if (error.code !== 'HIDDEN') toast.error(error.message)
     },
   })

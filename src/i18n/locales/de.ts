@@ -98,6 +98,9 @@ export const de: Translation = {
       'Gib oben ein {{platform}}-Handle ein, um zu sehen, wer nicht zurückfolgt.',
     zeroTitle: 'Alle folgen zurück!',
     zeroBody: 'Hier folgt dir niemand nicht zurück. Schön aufgeräumt.',
+    hiddenTitle: 'Dieses Konto verbirgt seine Follow-Listen',
+    hiddenBody:
+      'Mastodon zeigt sie niemand anderem, daher können wir nicht sehen, wer nicht zurückfolgt. Ist es dein Konto, zeige deine Follower und wem du folgst in deinem Mastodon-Profil an und prüfe erneut.',
     errorTitle: 'Etwas ist schiefgelaufen',
     errorBody:
       'Wir konnten diese Prüfung nicht abschließen. Bitte versuch es erneut.',

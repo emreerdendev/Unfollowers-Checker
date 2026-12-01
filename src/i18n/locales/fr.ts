@@ -98,6 +98,9 @@ export const fr: Translation = {
       'Saisissez un identifiant {{platform}} ci-dessus pour voir qui ne le suit pas en retour.',
     zeroTitle: 'Tout le monde vous suit en retour !',
     zeroBody: 'Personne ici ne manque de vous suivre en retour. Tout est en ordre.',
+    hiddenTitle: 'Ce compte masque ses listes d’abonnements',
+    hiddenBody:
+      'Mastodon ne les montre à personne d’autre : impossible de savoir qui ne suit pas en retour. Si c’est votre compte, affichez vos abonnements et vos abonnés sur votre profil Mastodon, puis relancez la vérification.',
     errorTitle: 'Une erreur est survenue',
     errorBody: 'Nous n’avons pas pu terminer cette vérification. Veuillez réessayer.',
     largeAccountNote:

@@ -364,9 +364,9 @@ export const es: Guide[] = [
         ],
       },
       {
-        heading: 'Si el resultado sale vacío',
+        heading: 'Si tus listas están ocultas',
         paragraphs: [
-          'Mastodon permite ocultar tus seguidos y seguidores en tu perfil. Cuando están ocultos, el servidor envía listas vacías, así que un resultado vacío no significa que todos te sigan de vuelta. Muéstralos en tu perfil, haz la comprobación y vuelve a ocultarlos si quieres.',
+          'Mastodon permite ocultar tus seguidos y seguidores en tu perfil. Cuando están ocultos, las listas no se pueden comparar, y la página te lo indica en lugar de mostrar un resultado. Muéstralos en tu perfil, haz la comprobación y vuelve a ocultarlos si quieres.',
         ],
       },
       {

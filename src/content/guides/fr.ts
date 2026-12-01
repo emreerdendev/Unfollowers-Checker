@@ -359,9 +359,9 @@ export const fr: Guide[] = [
         ],
       },
       {
-        heading: 'Si le résultat est vide',
+        heading: 'Si vos listes sont masquées',
         paragraphs: [
-          'Mastodon permet de masquer vos abonnements et vos abonnés sur votre profil. Dans ce cas, le serveur renvoie des listes vides : un résultat vide ne veut donc pas dire que tout le monde vous suit en retour. Affichez-les sur votre profil, lancez la vérification, puis masquez-les à nouveau si vous le souhaitez.',
+          'Mastodon permet de masquer vos abonnements et vos abonnés sur votre profil. Dans ce cas, elles ne peuvent pas être comparées, et la page vous le signale au lieu d’afficher un résultat. Affichez-les sur votre profil, lancez la vérification, puis masquez-les à nouveau si vous le souhaitez.',
         ],
       },
       {

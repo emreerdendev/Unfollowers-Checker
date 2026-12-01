@@ -358,9 +358,9 @@ export const tr: Guide[] = [
         ],
       },
       {
-        heading: 'Sonuç boş çıkarsa',
+        heading: 'Listelerin gizliyse',
         paragraphs: [
-          'Mastodon, takip ettiklerini ve takipçilerini profilinde gizlemene izin verir. Gizliyken sunucu boş liste gönderir; yani boş sonuç herkesin seni geri takip ettiği anlamına gelmez. Listeleri profilinde göster, kontrolü yap, istersen sonra yeniden gizle.',
+          'Mastodon, takip ettiklerini ve takipçilerini profilinde gizlemene izin verir. Gizliyken listeler karşılaştırılamaz ve sayfa sonuç yerine bunu söyler. Listeleri profilinde göster, kontrolü yap, istersen sonra yeniden gizle.',
         ],
       },
       {

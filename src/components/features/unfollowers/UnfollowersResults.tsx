@@ -3,6 +3,7 @@ import {
   UserSearch,
   PartyPopper,
   AlertCircle,
+  EyeOff,
   ArrowUpRight,
   Copy,
   Check,
@@ -21,13 +22,19 @@ import { login, loginBluesky, loginMastodon } from '../../../api/client'
 import { PLATFORMS, normalizeHandle } from '../../../platforms'
 import { ResultsCta } from '../../seo/ResultsCta'
 import { ResultSummary } from '../../ui/ResultSummary'
-import type { Account, PlatformId, UnfollowersResponse } from '../../../types/platform'
+import type {
+  Account,
+  ApiErrorCode,
+  PlatformId,
+  UnfollowersResponse,
+} from '../../../types/platform'
 
 interface UnfollowersResultsProps {
   platform: PlatformId
   handle: string
   isPending: boolean
   isError: boolean
+  errorCode?: ApiErrorCode
   /** The localized error message to show in the error state, if any. */
   errorMessage?: string
   data: UnfollowersResponse | undefined
@@ -53,6 +60,7 @@ export const UnfollowersResults = ({
   handle,
   isPending,
   isError,
+  errorCode,
   errorMessage,
   data,
   isAuthed,
@@ -63,6 +71,8 @@ export const UnfollowersResults = ({
     <section aria-live="polite" aria-busy={isPending}>
       {isPending ? (
         <LoadingState />
+      ) : errorCode === 'HIDDEN' ? (
+        <HiddenState />
       ) : isError ? (
         <ErrorState message={errorMessage} />
       ) : !data ? (
@@ -750,6 +760,18 @@ const ZeroState = () => {
       icon={<PartyPopper className="h-6 w-6" aria-hidden="true" />}
       title={t('results.zeroTitle')}
       description={t('results.zeroBody')}
+    />
+  )
+}
+
+/** The account hides its follow lists, so there's nothing to compare. */
+const HiddenState = () => {
+  const { t } = useTranslation()
+  return (
+    <CenteredState
+      icon={<EyeOff className="h-6 w-6" aria-hidden="true" />}
+      title={t('results.hiddenTitle')}
+      description={t('results.hiddenBody')}
     />
   )
 }

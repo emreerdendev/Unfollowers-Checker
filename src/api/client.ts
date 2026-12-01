@@ -47,6 +47,8 @@ const localizeError = (body: ApiErrorBody): ApiErrorBody => {
   switch (body.code) {
     case 'RATE_LIMIT':
       return { ...body, error: i18n.t('errors.rateLimit') }
+    case 'HIDDEN':
+      return { ...body, error: i18n.t('results.hiddenBody') }
     case 'NOT_FOUND':
       return { ...body, error: i18n.t('errors.notFound') }
     default:

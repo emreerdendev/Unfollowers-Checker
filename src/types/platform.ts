@@ -20,6 +20,7 @@ export interface UnfollowersResponse {
 export type ApiErrorCode =
   | 'NOT_FOUND'
   | 'RATE_LIMIT'
+  | 'HIDDEN'
   | 'UPSTREAM'
   | 'BAD_REQUEST'
   | 'CONFIG'
