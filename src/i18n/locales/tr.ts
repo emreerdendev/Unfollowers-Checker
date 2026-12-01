@@ -175,6 +175,8 @@ export const tr: Translation = {
     aboutPlatform: '{{platform}} kontrolü nasıl çalışır?',
     openTool: '{{platform}} kontrolünü aç',
     published: 'Yayınlanma: {{date}}',
+    updated: 'Güncelleme: {{date}}',
+    author: 'Yazan: {{name}}',
   },
 
   cta: {

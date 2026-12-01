@@ -175,6 +175,8 @@ export const fr: Translation = {
     aboutPlatform: 'Comment fonctionne la vérification {{platform}}',
     openTool: 'Ouvrir la vérification {{platform}}',
     published: 'Publié le {{date}}',
+    updated: 'Mis à jour le {{date}}',
+    author: 'Par {{name}}',
   },
 
   cta: {

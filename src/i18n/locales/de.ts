@@ -176,6 +176,8 @@ export const de: Translation = {
     aboutPlatform: 'So funktioniert der {{platform}}-Check',
     openTool: '{{platform}}-Check öffnen',
     published: 'Veröffentlicht am {{date}}',
+    updated: 'Aktualisiert am {{date}}',
+    author: 'Von {{name}}',
   },
 
   cta: {

@@ -175,6 +175,8 @@ export const es: Translation = {
     aboutPlatform: 'Cómo funciona la comprobación de {{platform}}',
     openTool: 'Abrir la comprobación de {{platform}}',
     published: 'Publicado el {{date}}',
+    updated: 'Actualizado el {{date}}',
+    author: 'Por {{name}}',
   },
 
   cta: {

@@ -173,6 +173,8 @@ export const en = {
     aboutPlatform: 'How the {{platform}} check works',
     openTool: 'Open the {{platform}} checker',
     published: 'Published {{date}}',
+    updated: 'Updated {{date}}',
+    author: 'By {{name}}',
   },
 
   cta: {

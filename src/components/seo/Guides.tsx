@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 import { seoFor } from '../../content/seo'
 import { findGuide, guidesFor } from '../../content/guides'
+import { PERSON } from '../../seo/meta'
 import { TAB_META } from '../../platforms'
 import type { Lang } from '../../lib/routes'
 import { PageLink } from './PageLink'
@@ -81,9 +82,26 @@ export const GuideArticle = ({ lang, slug }: { lang: Lang; slug: string }) => {
           {guide.title}
         </h1>
         <p className="text-fg-muted text-sm">
+          <a
+            href={PERSON.url}
+            target="_blank"
+            rel="author noopener noreferrer"
+            className="hover:text-fg focus-visible:ring-brand-400 rounded-sm underline-offset-2 outline-none hover:underline focus-visible:ring-2"
+          >
+            {t('seo.author', { name: PERSON.name })}
+          </a>
+          {' · '}
           <time dateTime={guide.published}>
             {t('seo.published', { date: formatDate(lang, guide.published) })}
           </time>
+          {guide.updated && (
+            <>
+              {' · '}
+              <time dateTime={guide.updated}>
+                {t('seo.updated', { date: formatDate(lang, guide.updated) })}
+              </time>
+            </>
+          )}
         </p>
         {guide.seeAlso && (
           <p className="text-fg-muted leading-relaxed">

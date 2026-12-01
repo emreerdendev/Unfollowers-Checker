@@ -37,7 +37,7 @@ const DEFAULT_IMAGE = `${SITE_URL}/og-v3.png`
 
 /** The author, defined once per page and referenced by @id elsewhere. */
 const PERSON_ID = `${SITE_URL}/#emre-erden`
-const PERSON = {
+export const PERSON = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': PERSON_ID,
