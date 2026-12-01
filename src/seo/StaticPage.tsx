@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Footer } from '../components/layout/Footer'
 import { Header } from '../components/layout/Header'
 import { HomeView } from '../components/pages/HomeView'
 import { PlatformHero } from '../components/pages/PlatformHero'
@@ -72,6 +73,7 @@ export const StaticPage = ({ lang, page }: { lang: Lang; page: Page }) => {
           </>
         )}
       </main>
+      <Footer />
     </div>
   )
 }
