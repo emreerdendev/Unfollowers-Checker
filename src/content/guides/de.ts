@@ -282,4 +282,96 @@ export const de: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'gitlab-who-doesnt-follow-you-back',
+    title: 'GitLab: So siehst du, wer dir nicht zurückfolgt',
+    description:
+      'GitLab listet deine Follower und wem du folgst, vergleicht sie aber nicht. So siehst du kostenlos, wer dir auf gitlab.com nicht zurückfolgt.',
+    published: '2026-12-02',
+    platform: 'gitlab',
+    sections: [
+      {
+        paragraphs: [
+          'Ein GitLab-Profil hat die Tabs „Followers“ und „Following“, zeigt aber nicht, wer in der einen Liste steht und in der anderen fehlt. Die GitLab-API gibt diese Listen nur an angemeldete Nutzer heraus. Deshalb meldest du dich mit GitLab an und prüfst dein eigenes Konto.',
+        ],
+      },
+      {
+        heading: 'Schritt für Schritt',
+        steps: [
+          'Öffne die GitLab-Seite von Unfollowers Checker.',
+          'Klicke auf „Mit GitLab anmelden“. Die Anmeldung nutzt das offizielle OAuth von GitLab, du gibst dein Passwort also nie auf dieser Seite ein.',
+          'Bestätige den Zugriff auf gitlab.com. Deine eigene Liste wird geladen: alle Konten, denen du folgst, die dir aber nicht zurückfolgen.',
+          'Wähle die gewünschten Konten aus und klicke auf „Ausgewählte entfolgen“. Bevor sich etwas ändert, wirst du um Bestätigung gebeten.',
+        ],
+      },
+      {
+        heading: 'Was du bei der Anmeldung erlaubst',
+        paragraphs: [
+          'Zum Entfolgen ist die GitLab-Berechtigung „api“ nötig. Sie ist weit gefasst, aber GitLab bietet dafür keine engere an. Unfollowers Checker nutzt sie nur, um deine beiden Listen zu lesen und den ausgewählten Konten zu entfolgen.',
+          'Du kannst den Zugriff jederzeit zurücknehmen: Öffne in deinen GitLab-Benutzereinstellungen „Applications“ und widerrufe Unfollowers Checker unter „Authorized applications“ (Revoke).',
+        ],
+      },
+      {
+        heading: 'Von Hand entfolgen',
+        paragraphs: [
+          'Für ein oder zwei Konten brauchst du kein Tool: Öffne das GitLab-Profil der Person oder fahre mit der Maus über ihren Namen und klicke auf „Unfollow“.',
+        ],
+      },
+      {
+        heading: 'Gut zu wissen',
+        bullets: [
+          'Es funktioniert mit gitlab.com-Konten, auch mit kostenlosen. Selbst gehostetes GitLab wird noch nicht unterstützt.',
+          'GitLab begrenzt, wie vielen Personen ein Konto folgen kann. Alte Follows aufzuräumen schafft also auch Platz für neue.',
+          '„Enable follow users“ in den GitLab-Einstellungen abzuschalten ist kein Weg, die Liste zu verbergen: GitLab löscht dann alle deine bisherigen Follower und Follows.',
+          'Nichts wird gespeichert: Die Listen werden für diese eine Anfrage abgerufen, verglichen und zurückgegeben.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mastodon-who-doesnt-follow-you-back',
+    title: 'Mastodon: So siehst du, wer dir nicht zurückfolgt',
+    description:
+      'Mastodon zeigt gegenseitige Follows, aber nicht, wer dir nicht zurückfolgt. So listest du sie auf jeder Instanz kostenlos auf und entfolgst ihnen.',
+    published: '2026-12-02',
+    platform: 'mastodon',
+    sections: [
+      {
+        paragraphs: [
+          'Mastodon hat in den Einstellungen die Seite „Follower und Folge ich“. Sie kann Follower, gefolgte oder gegenseitig folgende Konten anzeigen, hat aber keinen Filter für Konten, die dir nicht zurückfolgen. Sind deine Listen öffentlich, lassen sie sich ohne Anmeldung vergleichen.',
+        ],
+      },
+      {
+        heading: 'Schritt für Schritt',
+        steps: [
+          'Öffne die Mastodon-Seite von Unfollowers Checker.',
+          'Gib dein vollständiges Handle im Format user@instanz ein, zum Beispiel name@mastodon.social. Die Instanz gehört dazu, weil es denselben Benutzernamen auf vielen Servern geben kann.',
+          'Klicke auf „Prüfen“. Du siehst alle Konten, denen du folgst, die dir aber nicht zurückfolgen.',
+          'Zum Entfolgen klicke auf „Mit Mastodon anmelden“. Die Anmeldung nutzt das offizielle OAuth von Mastodon und funktioniert derzeit für Konten auf mastodon.social.',
+          'Wähle die gewünschten Konten aus und klicke auf „Ausgewählte entfolgen“.',
+        ],
+      },
+      {
+        heading: 'Wenn du auf einer anderen Instanz bist',
+        paragraphs: [
+          'Dein Konto kannst du trotzdem prüfen, nur die Anmeldung ist auf mastodon.social beschränkt. Zum Entfolgen öffne in den Einstellungen deiner Instanz „Follower und Folge ich“, markiere die Konten aus der Liste und wähle „Ausgewählten Profilen entfolgen“.',
+        ],
+      },
+      {
+        heading: 'Wenn das Ergebnis leer ist',
+        paragraphs: [
+          'Mastodon lässt dich deine Follower und die Konten, denen du folgst, im Profil verbergen. Dann liefert der Server leere Listen. Ein leeres Ergebnis heißt also nicht, dass dir alle zurückfolgen. Zeige die Listen im Profil an, führe die Prüfung durch und verbirg sie danach wieder, wenn du möchtest.',
+        ],
+      },
+      {
+        heading: 'Gut zu wissen',
+        bullets: [
+          'Du kannst jedes Konto mit öffentlichen Listen prüfen, nicht nur dein eigenes. Entfolgen betrifft immer nur dein eigenes Konto.',
+          'Manche Server lehnen anonyme Anfragen ab. Dann zeigt die Seite statt einer Liste einen Fehler.',
+          'Sehr große Konten werden bis zu einer Grenze verglichen, ihre Ergebnisse können daher unvollständig sein.',
+          'Nichts wird gespeichert: Die Listen werden für diese eine Anfrage abgerufen, verglichen und zurückgegeben.',
+        ],
+      },
+    ],
+  },
 ]

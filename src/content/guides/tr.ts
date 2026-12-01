@@ -282,4 +282,96 @@ export const tr: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'gitlab-who-doesnt-follow-you-back',
+    title: 'GitLab’de Seni Geri Takip Etmeyenleri Görme Yolu',
+    description:
+      'GitLab takipçilerini ve takip ettiklerini listeler ama karşılaştırmaz. gitlab.com’da seni geri takip etmeyenleri ücretsiz görmenin yolu.',
+    published: '2026-12-02',
+    platform: 'gitlab',
+    sections: [
+      {
+        paragraphs: [
+          'GitLab profilinde takipçiler (Followers) ve takip edilenler (Following) sekmeleri vardır ama hangi hesabın birinde olup diğerinde olmadığı gösterilmez. GitLab’ın API’si bu listeleri yalnızca giriş yapmış kullanıcılara verir; bu yüzden GitLab ile giriş yapıp kendi hesabını kontrol edersin.',
+        ],
+      },
+      {
+        heading: 'Adım adım',
+        steps: [
+          'Unfollowers Checker’ın GitLab sayfasını aç.',
+          '“GitLab ile giriş yap”a bas. Giriş GitLab’ın resmi OAuth’uyla yapılır; bu sitede şifreni hiç yazmazsın.',
+          'gitlab.com’da erişimi onayla. Kendi listen yüklenir: takip ettiğin ama seni geri takip etmeyen her hesap.',
+          'İstediğin hesapları seç ve “Seçilenleri bırak”a bas. Herhangi bir şey değişmeden önce onayın istenir.',
+        ],
+      },
+      {
+        heading: 'Giriş yaparken neye izin veriyorsun?',
+        paragraphs: [
+          'Takipten çıkmak için GitLab’ın “api” izni gerekir. Bu geniş bir izindir; GitLab’da bunun için daha dar bir izin yok. Unfollowers Checker bunu yalnızca iki listeni okumak ve seçtiğin hesapları takipten çıkarmak için kullanır.',
+          'Erişimi istediğin zaman geri alabilirsin: GitLab kullanıcı ayarlarında Applications bölümünü aç ve Authorized applications altında Unfollowers Checker’ın erişimini iptal et (Revoke).',
+        ],
+      },
+      {
+        heading: 'Elle takipten çıkma',
+        paragraphs: [
+          'Bir iki hesap için araca ihtiyacın yok: kişinin GitLab profilini aç ya da adının üzerine gel ve Unfollow’a bas.',
+        ],
+      },
+      {
+        heading: 'Bilmekte fayda var',
+        bullets: [
+          'Ücretsiz hesaplar dahil gitlab.com hesaplarıyla çalışır. Kendi sunucunda barındırılan (self-hosted) GitLab henüz desteklenmiyor.',
+          'GitLab bir hesabın takip edebileceği kişi sayısını sınırlar; eski takipleri temizlemek yenilerine de yer açar.',
+          'GitLab tercihlerindeki “Enable follow users” seçeneğini kapatmak listeni gizlemenin yolu değildir: GitLab o zaman mevcut tüm takipçilerini ve takiplerini siler.',
+          'Hiçbir şey saklanmaz: listeler o tek istek için çekilir, karşılaştırılır ve döndürülür.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mastodon-who-doesnt-follow-you-back',
+    title: 'Mastodon’da Seni Geri Takip Etmeyenleri Görme Yolu',
+    description:
+      'Mastodon karşılıklı takipleri gösterir ama seni geri takip etmeyenleri göstermez. Onları her sunucuda ücretsiz listelemenin ve takipten çıkmanın yolu.',
+    published: '2026-12-02',
+    platform: 'mastodon',
+    sections: [
+      {
+        paragraphs: [
+          'Mastodon’un tercihlerinde “Takip edilenler ve takipçiler” sayfası vardır. Burada takipçileri, takip edilenleri ya da karşılıklı takipleri görebilirsin ama seni geri takip etmeyenler için bir filtre yoktur. Listelerin herkese açıksa giriş yapmadan karşılaştırılabilir.',
+        ],
+      },
+      {
+        heading: 'Adım adım',
+        steps: [
+          'Unfollowers Checker’ın Mastodon sayfasını aç.',
+          'Kullanıcı adını sunucusuyla birlikte kullanici@sunucu biçiminde gir; örneğin isim@mastodon.social. Aynı kullanıcı adı birçok sunucuda bulunabildiği için sunucu adı gereklidir.',
+          'Kontrol et’e bas. Takip ettiğin ama seni geri takip etmeyen her hesabı görürsün.',
+          'Takipten çıkmak için “Mastodon ile giriş yap”a bas. Giriş Mastodon’un resmi OAuth’uyla yapılır ve şu an mastodon.social hesaplarında çalışır.',
+          'İstediğin hesapları seç ve “Seçilenleri bırak”a bas.',
+        ],
+      },
+      {
+        heading: 'Başka bir sunucudaysan',
+        paragraphs: [
+          'Hesabını yine kontrol edebilirsin; yalnızca giriş mastodon.social ile sınırlı. Takipten çıkmak için kendi sunucunun tercihlerinde “Takip edilenler ve takipçiler” sayfasını aç, listedeki hesapları işaretle ve “Seçili kullanıcıları takip etmeyi bırak”ı seç.',
+        ],
+      },
+      {
+        heading: 'Sonuç boş çıkarsa',
+        paragraphs: [
+          'Mastodon, takip ettiklerini ve takipçilerini profilinde gizlemene izin verir. Gizliyken sunucu boş liste gönderir; yani boş sonuç herkesin seni geri takip ettiği anlamına gelmez. Listeleri profilinde göster, kontrolü yap, istersen sonra yeniden gizle.',
+        ],
+      },
+      {
+        heading: 'Bilmekte fayda var',
+        bullets: [
+          'Sadece kendi hesabını değil, listeleri herkese açık olan her hesabı kontrol edebilirsin. Takipten çıkma ise yalnızca kendi hesabını etkiler.',
+          'Bazı sunucular giriş yapılmadan gelen istekleri reddeder. Bu durumda sayfa liste yerine hata gösterir.',
+          'Çok büyük hesaplar belirli bir sınıra kadar karşılaştırılır, bu yüzden sonuçları kısmi olabilir.',
+          'Hiçbir şey saklanmaz: listeler o tek istek için çekilir, karşılaştırılır ve döndürülür.',
+        ],
+      },
+    ],
+  },
 ]

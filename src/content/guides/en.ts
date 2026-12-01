@@ -282,4 +282,96 @@ export const en: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'gitlab-who-doesnt-follow-you-back',
+    title: 'How to See Who Doesn’t Follow You Back on GitLab',
+    description:
+      'GitLab lists your followers and who you follow, but never compares them. Here’s a free way to see who doesn’t follow you back on gitlab.com.',
+    published: '2026-12-02',
+    platform: 'gitlab',
+    sections: [
+      {
+        paragraphs: [
+          'A GitLab profile has a Followers tab and a Following tab, but nothing shows who is in one and missing from the other. GitLab’s API only gives these lists to signed-in users, so you sign in with GitLab and check your own account.',
+        ],
+      },
+      {
+        heading: 'Step by step',
+        steps: [
+          'Open the GitLab page on Unfollowers Checker.',
+          'Press “Sign in with GitLab”. Sign-in uses GitLab’s official OAuth, so you never type your password on this site.',
+          'Approve the access on gitlab.com. Your own list loads: every account you follow that doesn’t follow you back.',
+          'Select the accounts you want and press “Unfollow selected”. You’re asked to confirm before anything changes.',
+        ],
+      },
+      {
+        heading: 'What you allow when you sign in',
+        paragraphs: [
+          'Unfollowing needs GitLab’s “api” permission, which is broad: GitLab has no narrower one for it. Unfollowers Checker uses it only to read your two lists and to unfollow the accounts you select.',
+          'You can take the access back at any time: in your GitLab user settings, open Applications and revoke Unfollowers Checker under Authorized applications.',
+        ],
+      },
+      {
+        heading: 'Unfollowing by hand',
+        paragraphs: [
+          'For one or two accounts you don’t need a tool: open the person’s GitLab profile, or hover over their name, and press Unfollow.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        bullets: [
+          'It works with gitlab.com accounts, including free ones. Self-hosted GitLab isn’t supported yet.',
+          'GitLab limits how many people one account can follow, so clearing out old follows also makes room for new ones.',
+          'Turning off “Enable follow users” in your GitLab preferences isn’t a way to hide your list: GitLab then deletes all your current followers and follows.',
+          'Nothing is stored: the lists are fetched, compared and returned for that one request.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mastodon-who-doesnt-follow-you-back',
+    title: 'How to See Who Doesn’t Follow You Back on Mastodon',
+    description:
+      'Mastodon can show your mutuals, but not who doesn’t follow you back. Here’s a free way to list them on any instance, and how to unfollow them.',
+    published: '2026-12-02',
+    platform: 'mastodon',
+    sections: [
+      {
+        paragraphs: [
+          'Mastodon has a “Follows and followers” page in its preferences. It can show followers, following or mutual accounts, but has no filter for accounts that don’t follow you back. If your lists are public, they can be compared without signing in.',
+        ],
+      },
+      {
+        heading: 'Step by step',
+        steps: [
+          'Open the Mastodon page on Unfollowers Checker.',
+          'Enter your full handle in the user@instance form, for example name@mastodon.social. The instance matters, because the same username can exist on many servers.',
+          'Press Check. You’ll see every account you follow that doesn’t follow you back.',
+          'To unfollow, press “Sign in with Mastodon”. Sign-in uses Mastodon’s official OAuth and currently works for mastodon.social accounts.',
+          'Select the accounts you want and press “Unfollow selected”.',
+        ],
+      },
+      {
+        heading: 'If you’re on another instance',
+        paragraphs: [
+          'You can still check your account; only signing in is limited to mastodon.social. To unfollow, open “Follows and followers” in your own instance’s preferences, tick the accounts from the list and choose “Unfollow selected users”.',
+        ],
+      },
+      {
+        heading: 'If the result is empty',
+        paragraphs: [
+          'Mastodon lets you hide your follows and followers on your profile. When they’re hidden, the server sends empty lists, so an empty result doesn’t mean everyone follows you back. Show them on your profile, run the check, and hide them again if you like.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        bullets: [
+          'You can check any account whose lists are public, not just your own. Unfollowing only ever affects your own account.',
+          'Some servers refuse anonymous requests. In that case the page shows an error instead of a list.',
+          'Very large accounts are compared up to a limit, so their results may be partial.',
+          'Nothing is stored: the lists are fetched, compared and returned for that one request.',
+        ],
+      },
+    ],
+  },
 ]

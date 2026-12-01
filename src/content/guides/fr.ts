@@ -283,4 +283,96 @@ export const fr: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'gitlab-who-doesnt-follow-you-back',
+    title: 'Comment voir qui ne vous suit pas en retour sur GitLab',
+    description:
+      'GitLab liste vos abonnés et vos abonnements sans les comparer. Voici comment voir gratuitement qui ne vous suit pas en retour sur gitlab.com.',
+    published: '2026-12-02',
+    platform: 'gitlab',
+    sections: [
+      {
+        paragraphs: [
+          'Un profil GitLab a un onglet « Followers » et un onglet « Following », mais rien n’indique qui figure dans l’un et manque dans l’autre. L’API de GitLab ne fournit ces listes qu’aux utilisateurs connectés : vous vous connectez donc avec GitLab et vérifiez votre propre compte.',
+        ],
+      },
+      {
+        heading: 'Étape par étape',
+        steps: [
+          'Ouvrez la page GitLab d’Unfollowers Checker.',
+          'Appuyez sur « Se connecter avec GitLab ». La connexion passe par l’OAuth officiel de GitLab : vous ne saisissez jamais votre mot de passe sur ce site.',
+          'Autorisez l’accès sur gitlab.com. Votre liste se charge : tous les comptes que vous suivez et qui ne vous suivent pas en retour.',
+          'Sélectionnez les comptes voulus et appuyez sur « Ne plus suivre la sélection ». Une confirmation vous est demandée avant tout changement.',
+        ],
+      },
+      {
+        heading: 'Ce que vous autorisez en vous connectant',
+        paragraphs: [
+          'Le désabonnement exige l’autorisation « api » de GitLab. Elle est large, mais GitLab n’en propose pas de plus restreinte pour cela. Unfollowers Checker s’en sert uniquement pour lire vos deux listes et vous désabonner des comptes que vous sélectionnez.',
+          'Vous pouvez retirer cet accès à tout moment : dans vos paramètres utilisateur GitLab, ouvrez « Applications » et révoquez Unfollowers Checker sous « Authorized applications » (Revoke).',
+        ],
+      },
+      {
+        heading: 'Se désabonner à la main',
+        paragraphs: [
+          'Pour un ou deux comptes, aucun outil n’est nécessaire : ouvrez le profil GitLab de la personne, ou survolez son nom, et appuyez sur « Unfollow ».',
+        ],
+      },
+      {
+        heading: 'Bon à savoir',
+        bullets: [
+          'Cela fonctionne avec les comptes gitlab.com, y compris gratuits. GitLab auto-hébergé n’est pas encore pris en charge.',
+          'GitLab limite le nombre de personnes qu’un compte peut suivre : faire le tri libère donc aussi de la place pour de nouveaux abonnements.',
+          'Désactiver « Enable follow users » dans vos préférences GitLab n’est pas un moyen de masquer votre liste : GitLab supprime alors tous vos abonnés et abonnements actuels.',
+          'Rien n’est stocké : les listes sont récupérées, comparées et renvoyées pour cette seule requête.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mastodon-who-doesnt-follow-you-back',
+    title: 'Comment voir qui ne vous suit pas en retour sur Mastodon',
+    description:
+      'Mastodon affiche les abonnements mutuels, mais pas qui ne vous suit pas en retour. Voici comment les lister gratuitement sur toute instance.',
+    published: '2026-12-02',
+    platform: 'mastodon',
+    sections: [
+      {
+        paragraphs: [
+          'Mastodon propose dans ses préférences une page « Abonnements et abonné·e·s ». Elle peut afficher vos abonnés, vos abonnements ou les comptes mutuels, mais n’a pas de filtre pour ceux qui ne vous suivent pas en retour. Si vos listes sont publiques, elles peuvent être comparées sans connexion.',
+        ],
+      },
+      {
+        heading: 'Étape par étape',
+        steps: [
+          'Ouvrez la page Mastodon d’Unfollowers Checker.',
+          'Saisissez votre identifiant complet au format user@instance, par exemple nom@mastodon.social. L’instance compte, car le même nom d’utilisateur peut exister sur de nombreux serveurs.',
+          'Appuyez sur Vérifier. Vous verrez tous les comptes que vous suivez et qui ne vous suivent pas en retour.',
+          'Pour vous désabonner, appuyez sur « Se connecter avec Mastodon ». La connexion passe par l’OAuth officiel de Mastodon et fonctionne actuellement pour les comptes mastodon.social.',
+          'Sélectionnez les comptes voulus et appuyez sur « Ne plus suivre la sélection ».',
+        ],
+      },
+      {
+        heading: 'Si vous êtes sur une autre instance',
+        paragraphs: [
+          'Vous pouvez tout de même vérifier votre compte : seule la connexion est limitée à mastodon.social. Pour vous désabonner, ouvrez « Abonnements et abonné·e·s » dans les préférences de votre instance, cochez les comptes de la liste et choisissez « Ne plus suivre les comptes sélectionnés ».',
+        ],
+      },
+      {
+        heading: 'Si le résultat est vide',
+        paragraphs: [
+          'Mastodon permet de masquer vos abonnements et vos abonnés sur votre profil. Dans ce cas, le serveur renvoie des listes vides : un résultat vide ne veut donc pas dire que tout le monde vous suit en retour. Affichez-les sur votre profil, lancez la vérification, puis masquez-les à nouveau si vous le souhaitez.',
+        ],
+      },
+      {
+        heading: 'Bon à savoir',
+        bullets: [
+          'Vous pouvez vérifier tout compte dont les listes sont publiques, pas seulement le vôtre. Le désabonnement ne concerne jamais que votre propre compte.',
+          'Certains serveurs refusent les requêtes anonymes. La page affiche alors une erreur au lieu d’une liste.',
+          'Les très gros comptes sont comparés jusqu’à une certaine limite ; leurs résultats peuvent donc être partiels.',
+          'Rien n’est stocké : les listes sont récupérées, comparées et renvoyées pour cette seule requête.',
+        ],
+      },
+    ],
+  },
 ]

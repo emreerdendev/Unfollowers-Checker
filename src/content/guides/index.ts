@@ -12,6 +12,8 @@ export const GUIDE_SLUGS = [
   'download-your-x-twitter-archive',
   'github-who-doesnt-follow-you-back',
   'instagram-action-blocked',
+  'gitlab-who-doesnt-follow-you-back',
+  'mastodon-who-doesnt-follow-you-back',
 ] as const
 
 /** English ships with the app; other languages load on demand (own chunk). */

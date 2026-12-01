@@ -30,6 +30,8 @@ Available in English, Turkish, German, French and Spanish (e.g. /tr/guides/…).
 - [Instagram "Action Blocked": How Long It Lasts and What to Do](https://unfollowerschecker.com/guides/instagram-action-blocked)
 - [How to Find Who Doesn't Follow You Back on Bluesky](https://unfollowerschecker.com/guides/bluesky-who-doesnt-follow-you-back)
 - [How to See Who Doesn't Follow You Back on GitHub](https://unfollowerschecker.com/guides/github-who-doesnt-follow-you-back)
+- [How to See Who Doesn't Follow You Back on GitLab](https://unfollowerschecker.com/guides/gitlab-who-doesnt-follow-you-back)
+- [How to See Who Doesn't Follow You Back on Mastodon](https://unfollowerschecker.com/guides/mastodon-who-doesnt-follow-you-back)
 - [How to Download Your X (Twitter) Data Archive](https://unfollowerschecker.com/guides/download-your-x-twitter-archive)
 
 ## Changelog

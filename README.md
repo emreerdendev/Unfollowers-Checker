@@ -45,7 +45,7 @@ The pasted script injects a small, self-contained panel into instagram.com. It c
 
 ## Pages & guides
 
-Each platform has its own page — [`/github`](https://unfollowerschecker.com/github), [`/bluesky`](https://unfollowerschecker.com/bluesky), [`/gitlab`](https://unfollowerschecker.com/gitlab), [`/mastodon`](https://unfollowerschecker.com/mastodon), [`/instagram`](https://unfollowerschecker.com/instagram), [`/x-twitter`](https://unfollowerschecker.com/x-twitter) — in every language (`/tr/instagram`, `/de/github`, …). All questions live on one [FAQ](https://unfollowerschecker.com/faq) page, with a section per platform. Six step-by-step [guides](https://unfollowerschecker.com/guides) are available in all five languages, and the [changelog](https://unfollowerschecker.com/changelog) lists what's new.
+Each platform has its own page — [`/github`](https://unfollowerschecker.com/github), [`/bluesky`](https://unfollowerschecker.com/bluesky), [`/gitlab`](https://unfollowerschecker.com/gitlab), [`/mastodon`](https://unfollowerschecker.com/mastodon), [`/instagram`](https://unfollowerschecker.com/instagram), [`/x-twitter`](https://unfollowerschecker.com/x-twitter) — in every language (`/tr/instagram`, `/de/github`, …). All questions live on one [FAQ](https://unfollowerschecker.com/faq) page, with a section per platform. Eight step-by-step [guides](https://unfollowerschecker.com/guides) are available in all five languages, and the [changelog](https://unfollowerschecker.com/changelog) lists what's new.
 
 ## Tech stack
 

@@ -288,4 +288,96 @@ export const es: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'gitlab-who-doesnt-follow-you-back',
+    title: 'Cómo ver quién no te sigue de vuelta en GitLab',
+    description:
+      'GitLab muestra tus seguidores y a quién sigues, pero no los compara. Así ves gratis quién no te sigue de vuelta en gitlab.com.',
+    published: '2026-12-02',
+    platform: 'gitlab',
+    sections: [
+      {
+        paragraphs: [
+          'Un perfil de GitLab tiene las pestañas “Followers” y “Following”, pero no muestra quién está en una y falta en la otra. La API de GitLab solo da esas listas a usuarios con sesión iniciada, así que inicias sesión con GitLab y revisas tu propia cuenta.',
+        ],
+      },
+      {
+        heading: 'Paso a paso',
+        steps: [
+          'Abre la página de GitLab en Unfollowers Checker.',
+          'Pulsa “Iniciar sesión con GitLab”. El inicio de sesión usa el OAuth oficial de GitLab, así que nunca escribes tu contraseña en este sitio.',
+          'Autoriza el acceso en gitlab.com. Se carga tu propia lista: todas las cuentas que sigues y que no te siguen de vuelta.',
+          'Selecciona las cuentas que quieras y pulsa “Dejar de seguir a los seleccionados”. Se te pide confirmación antes de cambiar nada.',
+        ],
+      },
+      {
+        heading: 'Qué autorizas al iniciar sesión',
+        paragraphs: [
+          'Para dejar de seguir hace falta el permiso “api” de GitLab. Es amplio, pero GitLab no ofrece uno más limitado para esto. Unfollowers Checker lo usa solo para leer tus dos listas y dejar de seguir las cuentas que selecciones.',
+          'Puedes retirar el acceso cuando quieras: en los ajustes de usuario de GitLab, abre “Applications” y revoca Unfollowers Checker en “Authorized applications” (Revoke).',
+        ],
+      },
+      {
+        heading: 'Dejar de seguir a mano',
+        paragraphs: [
+          'Para una o dos cuentas no necesitas ninguna herramienta: abre el perfil de GitLab de esa persona, o pasa el cursor sobre su nombre, y pulsa “Unfollow”.',
+        ],
+      },
+      {
+        heading: 'Conviene saber',
+        bullets: [
+          'Funciona con cuentas de gitlab.com, también gratuitas. GitLab autoalojado todavía no es compatible.',
+          'GitLab limita a cuántas personas puede seguir una cuenta, así que limpiar seguidos antiguos también deja sitio para otros nuevos.',
+          'Desactivar “Enable follow users” en tus preferencias de GitLab no sirve para ocultar tu lista: GitLab borra entonces todos tus seguidores y seguidos actuales.',
+          'No se guarda nada: las listas se obtienen, se comparan y se devuelven solo para esa petición.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mastodon-who-doesnt-follow-you-back',
+    title: 'Cómo ver quién no te sigue de vuelta en Mastodon',
+    description:
+      'Mastodon muestra los seguimientos mutuos, pero no quién no te sigue de vuelta. Así los ves gratis en cualquier instancia y dejas de seguirlos.',
+    published: '2026-12-02',
+    platform: 'mastodon',
+    sections: [
+      {
+        paragraphs: [
+          'Mastodon tiene en sus preferencias la página “Siguiendo y seguidores”. Puede mostrar seguidores, seguidos o cuentas mutuas, pero no tiene un filtro para las que no te siguen de vuelta. Si tus listas son públicas, se pueden comparar sin iniciar sesión.',
+        ],
+      },
+      {
+        heading: 'Paso a paso',
+        steps: [
+          'Abre la página de Mastodon en Unfollowers Checker.',
+          'Escribe tu usuario completo con el formato user@instancia, por ejemplo nombre@mastodon.social. La instancia importa, porque el mismo nombre de usuario puede existir en muchos servidores.',
+          'Pulsa Comprobar. Verás todas las cuentas que sigues y que no te siguen de vuelta.',
+          'Para dejar de seguir, pulsa “Iniciar sesión con Mastodon”. El inicio de sesión usa el OAuth oficial de Mastodon y por ahora funciona con cuentas de mastodon.social.',
+          'Selecciona las cuentas que quieras y pulsa “Dejar de seguir a los seleccionados”.',
+        ],
+      },
+      {
+        heading: 'Si estás en otra instancia',
+        paragraphs: [
+          'Puedes revisar tu cuenta igualmente: solo el inicio de sesión está limitado a mastodon.social. Para dejar de seguir, abre “Siguiendo y seguidores” en las preferencias de tu instancia, marca las cuentas de la lista y elige “Dejar de seguir a los usuarios seleccionados”.',
+        ],
+      },
+      {
+        heading: 'Si el resultado sale vacío',
+        paragraphs: [
+          'Mastodon permite ocultar tus seguidos y seguidores en tu perfil. Cuando están ocultos, el servidor envía listas vacías, así que un resultado vacío no significa que todos te sigan de vuelta. Muéstralos en tu perfil, haz la comprobación y vuelve a ocultarlos si quieres.',
+        ],
+      },
+      {
+        heading: 'Conviene saber',
+        bullets: [
+          'Puedes revisar cualquier cuenta con listas públicas, no solo la tuya. Dejar de seguir solo afecta a tu propia cuenta.',
+          'Algunos servidores rechazan las peticiones anónimas. En ese caso la página muestra un error en lugar de una lista.',
+          'Las cuentas muy grandes se comparan hasta un límite, por lo que sus resultados pueden ser parciales.',
+          'No se guarda nada: las listas se obtienen, se comparan y se devuelven solo para esa petición.',
+        ],
+      },
+    ],
+  },
 ]
