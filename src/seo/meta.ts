@@ -64,6 +64,10 @@ export const ogImageKey = (path: string) =>
 /** When a guide's content last changed. */
 const guideDate = (guide: Guide) => guide.updated ?? guide.published
 
+/** Google wants a time zone on structured-data dates; noon UTC is the same
+ * calendar day almost everywhere. */
+const dateTime = (date: string) => `${date}T12:00:00+00:00`
+
 export interface FaqSection {
   /** Anchor on the FAQ page: "general" or the platform's URL slug. */
   id: string
@@ -164,8 +168,8 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
             '@type': 'Article',
             headline: guide.title,
             description: guide.description,
-            datePublished: guide.published,
-            dateModified: guideDate(guide),
+            datePublished: dateTime(guide.published),
+            dateModified: dateTime(guideDate(guide)),
             inLanguage: lang,
             author: AUTHOR_REF,
             mainEntityOfPage: url,
@@ -222,7 +226,7 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
           '@type': 'WebPage',
           name: 'Changelog',
           url,
-          dateModified: CHANGELOG[0]?.date,
+          dateModified: CHANGELOG[0] && dateTime(CHANGELOG[0].date),
           author: AUTHOR_REF,
         },
         PERSON,
