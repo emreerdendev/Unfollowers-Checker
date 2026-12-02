@@ -3,9 +3,22 @@
 /* Toggle dark mode via a `.dark` class on <html> (set by the theme script). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Shown until Inter has loaded: a system font scaled to about Inter's width,
+   so text keeps its size when the real font swaps in. Otherwise the swap makes
+   the main text a little larger and LCP waits for it. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Roboto');
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 108.5%;
+}
+
 @theme {
   --radius-card: 0.75rem;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
 
   /* "Pop" feedback for the copy confirmation icon */
   --animate-pop: pop 0.35s ease-out;
