@@ -31,8 +31,8 @@ const TOKEN_PATTERN = new RegExp(
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-/** Highlight `code` into one HTML string per line (tokens may span lines). */
-const highlightLines = (code: string): string[] => {
+/** Highlight `code` into HTML, one <span> per line (tokens may span lines). */
+const highlight = (code: string): string => {
   const lines: string[] = ['']
   const push = (text: string, kind?: TokenKind) => {
     text.split('\n').forEach((part, index) => {
@@ -57,7 +57,7 @@ const highlightLines = (code: string): string[] => {
     last = index + match[0].length
   }
   if (last < code.length) push(code.slice(last))
-  return lines
+  return lines.map((line) => `<span>${line || ' '}</span>`).join('')
 }
 
 interface CodeViewerProps {
@@ -86,7 +86,9 @@ export const CodeViewer = ({
   actions,
   maxHeightClass = 'max-h-48',
 }: CodeViewerProps) => {
-  const lines = useMemo(() => (code ? highlightLines(code) : null), [code])
+  // One HTML string rather than an element per line and token: far quicker to
+  // put on the page, and always the whole source, so a manual copy is complete.
+  const html = useMemo(() => (code ? highlight(code) : null), [code])
 
   return (
     <figure className="border-border bg-bg overflow-hidden rounded-lg border">
@@ -103,23 +105,11 @@ export const CodeViewer = ({
         className={`${maxHeightClass} overflow-auto py-2 font-mono text-xs leading-relaxed`}
         tabIndex={0}
       >
-        {lines ? (
-          <code className="block">
-            {lines.map((html, index) => (
-              <span key={index} className="flex">
-                <span
-                  aria-hidden="true"
-                  className="text-fg-muted/50 w-12 shrink-0 pr-4 text-right select-none"
-                >
-                  {index + 1}
-                </span>
-                <span
-                  className="text-fg min-w-0 flex-1 pr-3 break-all whitespace-pre-wrap"
-                  dangerouslySetInnerHTML={{ __html: html || ' ' }}
-                />
-              </span>
-            ))}
-          </code>
+        {html ? (
+          <code
+            className="code-lines block"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
         ) : (
           <code className="text-fg-muted block px-3">{placeholder}</code>
         )}

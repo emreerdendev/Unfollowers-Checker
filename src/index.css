@@ -143,3 +143,21 @@
     @apply bg-bg text-fg min-h-screen font-sans antialiased;
   }
 }
+
+@layer components {
+  /* One span per line. The numbers are generated rather than extra elements:
+     the script has thousands of lines, and they must not end up in a copy. */
+  .code-lines {
+    counter-reset: line;
+  }
+
+  .code-lines > span {
+    @apply text-fg relative block pr-3 pl-12 break-all whitespace-pre-wrap;
+    counter-increment: line;
+  }
+
+  .code-lines > span::before {
+    @apply text-fg-muted/50 absolute left-0 w-12 pr-4 text-right;
+    content: counter(line);
+  }
+}
