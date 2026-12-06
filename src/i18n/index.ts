@@ -1,10 +1,13 @@
 import i18n, { type BackendModule } from 'i18next'
 import { initReactI18next } from 'react-i18next'
-import LanguageDetector from 'i18next-browser-languagedetector'
+import LanguageDetector, {
+  type CustomDetector,
+} from 'i18next-browser-languagedetector'
 import { en, type Translation } from './locales/en'
 import { loadSeoContent } from '../content/seo'
 import { GUIDE_SLUGS, loadGuides } from '../content/guides'
 import { parsePath, toLang } from '../lib/routes'
+import { readPendingAuth } from '../lib/pendingAuth'
 
 import { SUPPORTED_LANGUAGES } from './languages'
 
@@ -32,9 +35,32 @@ const lazyLocales: BackendModule = {
   },
 }
 
+/**
+ * On "/" right after a sign-in, the language the sign-in started in: OAuth
+ * providers redirect back to "/", which is otherwise English.
+ */
+const signInReturn: CustomDetector = {
+  name: 'signInReturn',
+  lookup: () =>
+    window.location.pathname === '/'
+      ? (readPendingAuth()?.lang ?? undefined)
+      : undefined,
+}
+
+// The language used to be remembered in storage; drop what earlier visits
+// saved.
+try {
+  localStorage.removeItem('lang')
+} catch {
+  // storage unavailable — nothing to drop
+}
+
+const detector = new LanguageDetector()
+detector.addDetector(signInReturn)
+
 const i18nReady = i18n
   .use(lazyLocales)
-  .use(LanguageDetector)
+  .use(detector)
   .use(initReactI18next)
   .init({
     resources: { en: { translation: en } },
@@ -48,13 +74,14 @@ const i18nReady = i18n
     // components never need to suspend.
     react: { useSuspense: false },
     detection: {
-      // A language prefix in the URL (/tr/...) wins; otherwise an explicit
-      // choice, then the browser language. Unprefixed URLs are English, so
-      // the app moves the URL to the detected language's prefix.
-      order: ['path', 'localStorage', 'navigator'],
+      // The URL alone decides: /tr/... is Turkish, an unprefixed URL is
+      // English. No switching by browser language or an earlier choice, which
+      // would send someone who followed an English link (from search, or one
+      // opened in a new tab) to another language's page; Google also advises
+      // against it. The one exception is the return from a sign-in.
+      order: ['path', 'signInReturn'],
       lookupFromPathIndex: 0,
-      lookupLocalStorage: 'lang',
-      caches: ['localStorage'],
+      caches: [],
     },
   })
 

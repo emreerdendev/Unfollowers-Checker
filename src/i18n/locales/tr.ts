@@ -223,7 +223,7 @@ export const tr: Translation = {
       'Takip Etmeyenler; GitHub, Bluesky, GitLab, Mastodon, X (Twitter) ve Instagram’da takip ettiğin ama seni geri takip etmeyen hesapları bulmana yardım eder. Ücretsiz, kişisel bir araçtır ve bu platformların hiçbiriyle bağlantılı, onaylı ya da ilişkili değildir.',
     storeTitle: 'Neyi saklıyoruz',
     storeBody:
-      'Sunucularımızda hiçbir şey. Veritabanı çalıştırmıyoruz ve verilerini saklamıyoruz. Takipçi ve takip listeleri yalnızca o tek istek için alınır, karşılaştırılır ve döndürülür — asla kaydedilmez veya loglanmaz. Tercihlerin (tema, dil ve Instagram panelinin ayarları/yerleşimi) yalnızca kendi tarayıcının yerel deposunda tutulur ve hiçbir yere gönderilmez.',
+      'Sunucularımızda hiçbir şey. Veritabanı çalıştırmıyoruz ve verilerini saklamıyoruz. Takipçi ve takip listeleri yalnızca o tek istek için alınır, karşılaştırılır ve döndürülür — asla kaydedilmez veya loglanmaz. Tercihlerin (tema ve Instagram panelinin ayarları/yerleşimi) yalnızca kendi tarayıcının yerel deposunda tutulur ve hiçbir yere gönderilmez.',
     howTitle: 'Her platform nasıl çalışır',
     howGithubLabel: 'GitHub, Bluesky, GitLab ve Mastodon:',
     howGithubBody:

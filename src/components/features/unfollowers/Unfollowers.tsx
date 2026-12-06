@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useUnfollowers } from '../../../hooks/useUnfollowers'
 import { useAuth } from '../../../hooks/useAuth'
 import { useActiveTab } from '../../../hooks/activeTab'
-import { PENDING_AUTH_KEY } from '../../../api/client'
+import { clearPendingAuth } from '../../../lib/pendingAuth'
 import { UnfollowersSearch } from './UnfollowersSearch'
 import { UnfollowersResults } from './UnfollowersResults'
 import { InstagramGuide } from '../instagram/InstagramGuide'
@@ -48,11 +48,7 @@ export const Unfollowers = () => {
   useEffect(() => {
     if (tabInitialized.current || authLoading) return
     tabInitialized.current = true
-    try {
-      localStorage.removeItem(PENDING_AUTH_KEY)
-    } catch {
-      // storage unavailable — nothing to clear
-    }
+    clearPendingAuth()
   }, [authLoading])
 
   // Reset the search state and (re)load whenever the active tab changes — no

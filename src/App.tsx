@@ -13,8 +13,8 @@ import { HeaderAuth, HeaderToggles } from './components/layout/HeaderActions'
 import { HomeView } from './components/pages/HomeView'
 import { PlatformHero } from './components/pages/PlatformHero'
 import { PlatformSelector } from './components/features/PlatformSelector'
-import { PENDING_AUTH_KEY } from './api/client'
-import { loadLanguage } from './i18n'
+import { readPendingAuth } from './lib/pendingAuth'
+import i18n, { loadLanguage } from './i18n'
 import { useTheme } from './hooks/useTheme'
 import { ActiveTabContext, type SetTabOptions } from './hooks/activeTab'
 import { RouteContext, type NavigateOptions } from './hooks/route'
@@ -47,21 +47,15 @@ const SIGN_IN_PLATFORMS: readonly string[] = [
 const readInitialRoute = (): Route => {
   const route = readRoute()
   if (route.page.kind !== 'home') return route
-  let pending: string | null = null
-  try {
-    pending = localStorage.getItem(PENDING_AUTH_KEY)
-  } catch {
-    // storage unavailable
-  }
-  if (!pending || !SIGN_IN_PLATFORMS.includes(pending)) return route
-  const page: Page = { kind: 'platform', tab: pending as SelectorTab }
+  const pending = readPendingAuth()
+  if (!pending || !SIGN_IN_PLATFORMS.includes(pending.platform)) return route
+  // The URL's language, or on "/" the one the sign-in started in (i18n
+  // picks it up from the marker, see i18n/index.ts).
+  const lang = toLang(i18n.resolvedLanguage)
+  const page: Page = { kind: 'platform', tab: pending.platform as SelectorTab }
   const { search, hash } = window.location
-  window.history.replaceState(
-    null,
-    '',
-    pathFor(route.lang, page) + search + hash,
-  )
-  return { ...route, page }
+  window.history.replaceState(null, '', pathFor(lang, page) + search + hash)
+  return { ...route, lang, page }
 }
 
 const setMeta = (selector: string, attr: string, value: string) => {
@@ -125,9 +119,9 @@ function App() {
   const { page } = route
   const current = useMemo<Route>(() => ({ ...route, lang }), [route, lang])
 
-  // Keep the URL's language prefix in step with the chosen language: on load
-  // (an unprefixed URL for a visitor who prefers another language) and on
-  // every language switch.
+  // Keep the URL's language prefix in step with the chosen language on every
+  // language switch. On load they already agree: the language comes from the
+  // URL (an unprefixed URL is English, whatever the browser's language).
   // A 404 keeps the URL that was asked for.
   useEffect(() => {
     const path = pathFor(lang, page)
