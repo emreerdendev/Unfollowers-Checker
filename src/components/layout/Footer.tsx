@@ -85,7 +85,7 @@ const LanguageLinks = ({ lang, page }: { lang: Lang; page: Page }) => {
             </span>
           )}
           {code === lang ? (
-            <span aria-current="true" lang={code} className="text-fg px-1.5">
+            <span aria-current="page" lang={code} className="text-fg px-1.5">
               {label}
             </span>
           ) : (
