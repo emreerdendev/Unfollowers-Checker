@@ -190,7 +190,7 @@ export const fr: SeoContent = {
   guides: {
     title: 'Guides — Unfollowers Checker',
     description:
-      'Guides pas à pas pour trouver qui ne vous suit pas en retour.',
+      'Guides pas à pas pour trouver qui ne vous suit pas en retour sur Instagram, Bluesky et ailleurs, et trier vos abonnements sans risque pour votre compte.',
     heading: 'Guides',
     intro: 'Des guides pratiques, pas à pas.',
   },

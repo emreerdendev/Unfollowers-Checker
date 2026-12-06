@@ -190,7 +190,7 @@ export const es: SeoContent = {
   guides: {
     title: 'Guías — Unfollowers Checker',
     description:
-      'Guías paso a paso para descubrir quién no te sigue de vuelta.',
+      'Guías paso a paso para descubrir quién no te sigue de vuelta en Instagram, Bluesky y más, y para limpiar tu lista de seguidos sin poner en riesgo tu cuenta.',
     heading: 'Guías',
     intro: 'Guías prácticas, paso a paso.',
   },

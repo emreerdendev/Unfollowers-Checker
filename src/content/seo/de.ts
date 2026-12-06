@@ -190,7 +190,7 @@ export const de: SeoContent = {
   guides: {
     title: 'Anleitungen — Unfollowers Checker',
     description:
-      'Schritt-für-Schritt-Anleitungen rund um Follower, die nicht zurückfolgen.',
+      'Schritt-für-Schritt-Anleitungen: So findest du auf Instagram, Bluesky und anderen Plattformen, wer dir nicht zurückfolgt, und räumst deine Liste sicher auf.',
     heading: 'Anleitungen',
     intro: 'Praktische Schritt-für-Schritt-Anleitungen.',
   },
