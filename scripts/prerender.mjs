@@ -1,6 +1,6 @@
 // Post-build step: render every public page (home, platforms, FAQ, guides,
 // changelog × languages) to static HTML in dist/client, plus 404.html, a
-// share image per page, sitemap.xml and cache headers. Crawlers that don't run
+// share image per page, sitemaps and cache headers. Crawlers that don't run
 // JavaScript (and most AI crawlers don't) then see real content and per-page
 // <head> tags; in the browser React replaces the static markup on mount.
 //
@@ -148,23 +148,54 @@ for (const page of pages) {
   await writeFile(file, fill(page))
 }
 
-// 3. Sitemap with hreflang alternates and each page's content date (a build
-// date would change on every deploy, so search engines would ignore it).
-const urls = pages
-  .filter(({ indexable }) => indexable)
-  .map(({ meta }) => {
-    const alternates = meta.alternates
-      .map(
-        ({ hreflang, href }) =>
-          `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
-      )
-      .join('\n')
-    return `  <url>\n    <loc>${meta.url}</loc>\n    <lastmod>${meta.lastmod}</lastmod>\n${alternates}\n  </url>`
-  })
-  .join('\n')
+// 3. Sitemaps, one per template (platform tools, guides, other pages) so
+// Search Console shows indexing per template, under a sitemap index at
+// /sitemap.xml. Each URL has its hreflang alternates and the page's content
+// date (a build date would change on every deploy, so search engines would
+// ignore it).
+const SITEMAPS = [
+  { name: 'platforms', kinds: ['platform'] },
+  { name: 'guides', kinds: ['guide'] },
+  { name: 'pages', kinds: ['home', 'faq', 'guides', 'changelog'] },
+]
+const indexable = pages.filter(({ indexable }) => indexable)
+const unsorted = indexable.filter(
+  ({ kind }) => !SITEMAPS.some(({ kinds }) => kinds.includes(kind)),
+)
+if (unsorted.length)
+  throw new Error(
+    `prerender: pages missing from every sitemap: ${unsorted.map(({ path }) => path).join(', ')}`,
+  )
+
+const urlEntry = ({ meta }) => {
+  const alternates = meta.alternates
+    .map(
+      ({ hreflang, href }) =>
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
+    )
+    .join('\n')
+  return `  <url>\n    <loc>${meta.url}</loc>\n    <lastmod>${meta.lastmod}</lastmod>\n${alternates}\n  </url>`
+}
+
+const sitemapEntries = []
+for (const { name, kinds } of SITEMAPS) {
+  const group = indexable.filter(({ kind }) => kinds.includes(kind))
+  const file = `sitemap-${name}.xml`
+  await writeFile(
+    join(clientDir, file),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${group.map(urlEntry).join('\n')}\n</urlset>\n`,
+  )
+  const lastmod = group
+    .map(({ meta }) => meta.lastmod)
+    .sort()
+    .at(-1)
+  sitemapEntries.push(
+    `  <sitemap>\n    <loc>${SITE_URL}/${file}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`,
+  )
+}
 await writeFile(
   join(clientDir, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</sitemapindex>\n`,
 )
 
 // 4. Cache the built assets for good: their names carry a content hash. One
@@ -182,5 +213,5 @@ await appendFile(
 )
 
 console.log(
-  `prerender: ${pages.length} pages (incl. 404) + ${versions.size} share images + sitemap.xml (${SITE_URL})`,
+  `prerender: ${pages.length} pages (incl. 404) + ${versions.size} share images + sitemap.xml with ${SITEMAPS.length} sitemaps (${SITE_URL})`,
 )

@@ -31,6 +31,8 @@ const RESOURCES = { en, tr, de, fr, es }
 export interface RenderedPage {
   /** URL path; "/404" for the not-found page (written as 404.html). */
   path: string
+  /** The page's template, for splitting the sitemap. */
+  kind: Page['kind']
   markup: string
   meta: PageMeta
   /** Whether the page belongs in the sitemap. */
@@ -78,6 +80,7 @@ export const renderAll = async (): Promise<RenderedPage[]> => {
   const pages: RenderedPage[] = ALL_PAGES.flatMap((page) =>
     langsFor(page).map((lang) => ({
       path: pathFor(lang, page),
+      kind: page.kind,
       markup: markupFor(lang, page),
       meta: getPageMeta(lang, page),
       indexable: true,
@@ -87,6 +90,7 @@ export const renderAll = async (): Promise<RenderedPage[]> => {
   const notFound: Page = { kind: 'notFound' }
   pages.push({
     path: '/404',
+    kind: notFound.kind,
     markup: markupFor(DEFAULT_LANG, notFound),
     meta: getPageMeta(DEFAULT_LANG, notFound),
     indexable: false,
