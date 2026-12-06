@@ -37,21 +37,28 @@ export const es: Translation = {
     handleAriaLabel: 'Usuario de {{platform}}',
     placeholderGithub: 'Introduce un usuario de GitHub',
     placeholderGithubAuthed: 'Buscar otro usuario…',
-    placeholderBluesky: 'Introduce un identificador de Bluesky (nombre.bsky.social)',
+    placeholderBluesky:
+      'Introduce un identificador de Bluesky (nombre.bsky.social)',
     placeholderBlueskyAuthed: 'Buscar otro identificador…',
     invalidGithub: 'Introduce un usuario de GitHub válido',
-    invalidBluesky: 'Introduce un identificador de Bluesky válido (p. ej. nombre.bsky.social)',
+    invalidBluesky:
+      'Introduce un identificador de Bluesky válido (p. ej. nombre.bsky.social)',
     placeholderGitlabAuthed: 'Tu lista de GitLab',
     invalidGitlab: 'Introduce un usuario de GitLab válido',
-    placeholderMastodon: 'Introduce un identificador de Mastodon (usuario@instancia.social)',
+    placeholderMastodon:
+      'Introduce un identificador de Mastodon (usuario@instancia.social)',
     placeholderMastodonAuthed: 'Buscar otro identificador…',
-    invalidMastodon: 'Introduce un identificador de Mastodon válido (p. ej. usuario@mastodon.social)',
+    invalidMastodon:
+      'Introduce un identificador de Mastodon válido (p. ej. usuario@mastodon.social)',
   },
 
   results: {
-    ownSummary_one: '<0>{{count}} usuario</0> no te sigue de vuelta — selecciona para quitar.',
-    ownSummary_other: '<0>{{count}} usuarios</0> no te siguen de vuelta — selecciona para quitar.',
-    otherSummary: 'A <0>@{{handle}}</0> no le devuelven el seguimiento <1>{{label}}</1>',
+    ownSummary_one:
+      '<0>{{count}} usuario</0> no te sigue de vuelta — selecciona para quitar.',
+    ownSummary_other:
+      '<0>{{count}} usuarios</0> no te siguen de vuelta — selecciona para quitar.',
+    otherSummary:
+      'A <0>@{{handle}}</0> no le devuelven el seguimiento <1>{{label}}</1>',
     countLabel_one: '{{count}} usuario',
     countLabel_other: '{{count}} usuarios',
     onlyOwnAccount: 'Solo puedes quitar personas de tu propia cuenta.',
@@ -137,7 +144,8 @@ export const es: Translation = {
     unfollowGeneric: 'No se pudo dejar de seguir. Inténtalo de nuevo.',
     rateLimit:
       'Has alcanzado el límite de solicitudes de la plataforma. Espera unos minutos e inténtalo de nuevo.',
-    notFound: 'Cuenta no encontrada. Revisa el identificador e inténtalo de nuevo.',
+    notFound:
+      'Cuenta no encontrada. Revisa el identificador e inténtalo de nuevo.',
   },
 
   nav: {
@@ -159,9 +167,11 @@ export const es: Translation = {
     step1Title: 'Elige una plataforma',
     step1Body: 'Elige la cuenta que quieres revisar.',
     step2Title: 'Haz la comprobación',
-    step2Body: 'Según la plataforma: escribe un usuario, pega el script o sube tu archivo.',
+    step2Body:
+      'Según la plataforma: escribe un usuario, pega el script o sube tu archivo.',
     step3Title: 'Revisa y limpia',
-    step3Body: 'Mira a todos los que no te siguen de vuelta y deja de seguir a los que elijas.',
+    step3Body:
+      'Mira a todos los que no te siguen de vuelta y deja de seguir a los que elijas.',
     method: {
       github: 'Escribe cualquier usuario',
       bluesky: 'Escribe cualquier usuario',
@@ -181,12 +191,14 @@ export const es: Translation = {
     updated: 'Actualizado el {{date}}',
     author: 'Por {{name}}',
     related: 'Guías relacionadas',
+    sources: 'Fuentes',
   },
 
   cta: {
     title: '¿Te ha sido útil?',
     share: 'Compartir',
-    shareText: 'Acabo de encontrar {{count}} cuentas que no me siguen de vuelta en {{platform}} 👀 Revisa las tuyas, gratis y sin contraseña:',
+    shareText:
+      'Acabo de encontrar {{count}} cuentas que no me siguen de vuelta en {{platform}} 👀 Revisa las tuyas, gratis y sin contraseña:',
     linkCopied: 'Enlace copiado al portapapeles',
     star: 'Estrella en GitHub',
     dismiss: 'Cerrar',
@@ -251,7 +263,8 @@ export const es: Translation = {
     step1: 'Copia el script con el botón de abajo.',
     step2_pre: 'Abre',
     step2_post: 'en este navegador y asegúrate de haber iniciado sesión.',
-    step3_pre: 'Abre la consola de desarrollador y luego haz clic en la pestaña',
+    step3_pre:
+      'Abre la consola de desarrollador y luego haz clic en la pestaña',
     step3_consoleWord: 'Console',
     step3_tab: ':',
     step3_winLabel: 'Windows / Linux:',
@@ -278,12 +291,18 @@ export const es: Translation = {
     featuresTitle: 'Lo que puede hacer el panel',
     features: {
       scan: 'Primero carga tus seguidores y luego compara con ellos a cada persona que sigues. Si Instagram lo interrumpe, el progreso se guarda para reanudar en lugar de empezar de nuevo — y tu último resultado se puede abrir sin volver a analizar.',
-      manage: 'Busca y filtra por verificado / privado / sin foto de perfil, con atajos para “seleccionar todos los verificados / privados / sin foto”.',
-      unfollow: 'Selecciona cuentas y deja de seguir en masa, con una barra de progreso en vivo y un reintento con un clic para las que fallen.',
-      summary: 'Al terminar, muestra exactamente a quién dejaste de seguir — cada acción se verifica con Instagram — y por qué falló alguna, para que revises el resultado.',
-      safety: 'Los retrasos y pausas aleatorias lo mantienen humano; ante un límite de uso o un bloqueo de acción se pausa automáticamente en vez de insistir o fallar en silencio.',
-      settings: 'Ajusta cada tiempo (retrasos de análisis/dejar de seguir, pausas) en los ajustes, o restaura los valores prudentes por defecto.',
-      comfort: 'Arrastra el panel a donde quieras, cambia su tamaño desde cualquier borde, minimízalo y cambia el tema (claro/oscuro/sistema) y el idioma — se recuerdan tus elecciones.',
+      manage:
+        'Busca y filtra por verificado / privado / sin foto de perfil, con atajos para “seleccionar todos los verificados / privados / sin foto”.',
+      unfollow:
+        'Selecciona cuentas y deja de seguir en masa, con una barra de progreso en vivo y un reintento con un clic para las que fallen.',
+      summary:
+        'Al terminar, muestra exactamente a quién dejaste de seguir — cada acción se verifica con Instagram — y por qué falló alguna, para que revises el resultado.',
+      safety:
+        'Los retrasos y pausas aleatorias lo mantienen humano; ante un límite de uso o un bloqueo de acción se pausa automáticamente en vez de insistir o fallar en silencio.',
+      settings:
+        'Ajusta cada tiempo (retrasos de análisis/dejar de seguir, pausas) en los ajustes, o restaura los valores prudentes por defecto.',
+      comfort:
+        'Arrastra el panel a donde quieras, cambia su tamaño desde cualquier borde, minimízalo y cambia el tema (claro/oscuro/sistema) y el idioma — se recuerdan tus elecciones.',
     },
     inspiredBy: 'Inspirado en los flujos de trabajo de',
   },
@@ -291,12 +310,14 @@ export const es: Translation = {
   twitter: {
     introBody:
       'X no ofrece una forma gratuita de leer listas de seguidores, así que esto funciona desde tu archivo de datos: sube dos archivos y los compararemos aquí mismo en tu navegador.',
-    introPrivacy: 'No se sube nada — los archivos nunca salen de tu dispositivo.',
+    introPrivacy:
+      'No se sube nada — los archivos nunca salen de tu dispositivo.',
     step1_pre: 'En X, ve a',
     step1_path: 'Configuración → Tu cuenta → Descargar un archivo de tus datos',
     step1_post: ', confirma tu contraseña y solicita el archivo.',
     step1_guide: 'Guía',
-    step2: 'X te envía un correo cuando está listo (puede tardar de horas a un día). Descárgalo y descomprímelo.',
+    step2:
+      'X te envía un correo cuando está listo (puede tardar de horas a un día). Descárgalo y descomprímelo.',
     step3_pre: 'Abre la carpeta',
     step3_dataWord: 'data',
     step3_mid: 'y sube',
@@ -314,8 +335,10 @@ export const es: Translation = {
     readError:
       'No se pudieron leer esos archivos. Asegúrate de que provienen de tu archivo de X.',
     ignoredFiles: 'Se ignoraron {{count}} archivo(s) no relacionado(s).',
-    resultSummary_one: '<0>{{count}} cuenta</0> que sigues no te sigue de vuelta.',
-    resultSummary_other: '<0>{{count}} cuentas</0> que sigues no te siguen de vuelta.',
+    resultSummary_one:
+      '<0>{{count}} cuenta</0> que sigues no te sigue de vuelta.',
+    resultSummary_other:
+      '<0>{{count}} cuentas</0> que sigues no te siguen de vuelta.',
     idLimitNote:
       'Los archivos de X solo contienen ID numéricos de cuenta, así que no se pueden mostrar los identificadores. Cada enlace abre el perfil real en X.',
     viewOnlyNote:

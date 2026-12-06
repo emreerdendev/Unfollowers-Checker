@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 import { seoFor } from '../../content/seo'
 import { findGuide, guidesFor, relatedGuides } from '../../content/guides'
+import { sourcesFor } from '../../content/guides/sources'
 import { PERSON } from '../../seo/meta'
 import { TAB_META } from '../../platforms'
 import type { Lang } from '../../lib/routes'
@@ -54,6 +55,7 @@ export const GuideArticle = ({ lang, slug }: { lang: Lang; slug: string }) => {
   const { t } = useTranslation()
   const guide = findGuide(lang, slug)
   if (!guide) return <GuidesIndex lang={lang} />
+  const sources = sourcesFor(lang, slug)
 
   const toolLink = (
     <PageLink
@@ -149,6 +151,31 @@ export const GuideArticle = ({ lang, slug }: { lang: Lang; slug: string }) => {
           )}
         </section>
       ))}
+
+      {sources.length > 0 && (
+        <section aria-labelledby="guide-sources" className="space-y-3">
+          <h2
+            id="guide-sources"
+            className="text-fg text-lg font-semibold tracking-tight"
+          >
+            {t('seo.sources')}
+          </h2>
+          <ul className="text-fg-muted marker:text-brand-400 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            {sources.map((source) => (
+              <li key={source.url}>
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-fg focus-visible:ring-brand-400 rounded-sm underline underline-offset-2 outline-none focus-visible:ring-2"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="rounded-card border-brand-500/30 bg-brand-500/10 flex flex-col items-start gap-3 border px-4 py-4">
         <p className="text-fg text-sm">{guide.description}</p>

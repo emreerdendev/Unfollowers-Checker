@@ -40,25 +40,33 @@ export const fr: Translation = {
     placeholderBluesky: 'Saisissez un identifiant Bluesky (nom.bsky.social)',
     placeholderBlueskyAuthed: 'Rechercher un autre identifiant…',
     invalidGithub: 'Veuillez saisir un nom d’utilisateur GitHub valide',
-    invalidBluesky: 'Veuillez saisir un identifiant Bluesky valide (ex. nom.bsky.social)',
+    invalidBluesky:
+      'Veuillez saisir un identifiant Bluesky valide (ex. nom.bsky.social)',
     placeholderGitlabAuthed: 'Votre liste GitLab',
     invalidGitlab: 'Veuillez saisir un nom d’utilisateur GitLab valide',
-    placeholderMastodon: 'Saisissez un identifiant Mastodon (utilisateur@instance.social)',
+    placeholderMastodon:
+      'Saisissez un identifiant Mastodon (utilisateur@instance.social)',
     placeholderMastodonAuthed: 'Rechercher un autre identifiant…',
-    invalidMastodon: 'Veuillez saisir un identifiant Mastodon valide (ex. utilisateur@mastodon.social)',
+    invalidMastodon:
+      'Veuillez saisir un identifiant Mastodon valide (ex. utilisateur@mastodon.social)',
   },
 
   results: {
-    ownSummary_one: '<0>{{count}} utilisateur</0> ne vous suit pas en retour — sélectionnez pour retirer.',
-    ownSummary_other: '<0>{{count}} utilisateurs</0> ne vous suivent pas en retour — sélectionnez pour retirer.',
-    otherSummary: '<0>@{{handle}}</0> n’est pas suivi en retour par <1>{{label}}</1>',
+    ownSummary_one:
+      '<0>{{count}} utilisateur</0> ne vous suit pas en retour — sélectionnez pour retirer.',
+    ownSummary_other:
+      '<0>{{count}} utilisateurs</0> ne vous suivent pas en retour — sélectionnez pour retirer.',
+    otherSummary:
+      '<0>@{{handle}}</0> n’est pas suivi en retour par <1>{{label}}</1>',
     countLabel_one: '{{count}} utilisateur',
     countLabel_other: '{{count}} utilisateurs',
-    onlyOwnAccount: 'Vous ne pouvez retirer des personnes que de votre propre compte.',
+    onlyOwnAccount:
+      'Vous ne pouvez retirer des personnes que de votre propre compte.',
     backToMyList: 'Retour à ma liste',
     readOnly:
       'Le retrait sur {{platform}} n’est pas encore disponible — c’est une vue en lecture seule pour l’instant.',
-    signInCta: 'Connectez-vous pour retirer les personnes qui ne vous suivent pas en retour.',
+    signInCta:
+      'Connectez-vous pour retirer les personnes qui ne vous suivent pas en retour.',
     signInNote:
       'La consultation fonctionne sans connexion — vous ne vous connectez que pour vous désabonner.',
     privacyNote:
@@ -89,7 +97,8 @@ export const fr: Translation = {
       'Vous allez vous désabonner de {{count}} utilisateurs. Cet outil ne peut pas les réabonner — vous devrez le faire manuellement.',
     confirmLabel: 'Ne plus suivre',
     idleTitle: 'Prêt quand vous l’êtes',
-    idleAuthed: 'Chargement de votre liste… ou recherchez un autre utilisateur ci-dessus.',
+    idleAuthed:
+      'Chargement de votre liste… ou recherchez un autre utilisateur ci-dessus.',
     idleGuest:
       'Saisissez un identifiant {{platform}} ci-dessus pour voir qui ne le suit pas en retour.',
     idleGuest_github:
@@ -97,12 +106,14 @@ export const fr: Translation = {
     idleGuest_bluesky:
       'Saisissez un identifiant {{platform}} ci-dessus pour voir qui ne le suit pas en retour.',
     zeroTitle: 'Tout le monde vous suit en retour !',
-    zeroBody: 'Personne ici ne manque de vous suivre en retour. Tout est en ordre.',
+    zeroBody:
+      'Personne ici ne manque de vous suivre en retour. Tout est en ordre.',
     hiddenTitle: 'Ce compte masque ses listes d’abonnements',
     hiddenBody:
       'Mastodon ne les montre à personne d’autre : impossible de savoir qui ne suit pas en retour. Si c’est votre compte, affichez vos abonnements et vos abonnés sur votre profil Mastodon, puis relancez la vérification.',
     errorTitle: 'Une erreur est survenue',
-    errorBody: 'Nous n’avons pas pu terminer cette vérification. Veuillez réessayer.',
+    errorBody:
+      'Nous n’avons pas pu terminer cette vérification. Veuillez réessayer.',
     largeAccountNote:
       'Les très grands comptes sont comparés jusqu’à une limite, les résultats peuvent donc être partiels.',
     reportIssue: 'Cela persiste ? Signalez un problème',
@@ -159,9 +170,11 @@ export const fr: Translation = {
     step1Title: 'Choisir une plateforme',
     step1Body: 'Choisissez le compte à vérifier.',
     step2Title: 'Lancer la vérification',
-    step2Body: 'Selon la plateforme : saisissez un nom, collez le script ou importez votre archive.',
+    step2Body:
+      'Selon la plateforme : saisissez un nom, collez le script ou importez votre archive.',
     step3Title: 'Vérifier et faire le tri',
-    step3Body: 'Voyez tous ceux qui ne vous suivent pas en retour, puis désabonnez-vous de ceux que vous choisissez.',
+    step3Body:
+      'Voyez tous ceux qui ne vous suivent pas en retour, puis désabonnez-vous de ceux que vous choisissez.',
     method: {
       github: 'Saisissez un nom d’utilisateur',
       bluesky: 'Saisissez un identifiant',
@@ -181,12 +194,14 @@ export const fr: Translation = {
     updated: 'Mis à jour le {{date}}',
     author: 'Par {{name}}',
     related: 'À lire aussi',
+    sources: 'Sources',
   },
 
   cta: {
     title: 'Cela vous a servi ?',
     share: 'Partager',
-    shareText: 'Je viens de trouver {{count}} comptes qui ne me suivent pas en retour sur {{platform}} 👀 Vérifiez les vôtres, gratuitement et sans mot de passe :',
+    shareText:
+      'Je viens de trouver {{count}} comptes qui ne me suivent pas en retour sur {{platform}} 👀 Vérifiez les vôtres, gratuitement et sans mot de passe :',
     linkCopied: 'Lien copié dans le presse-papiers',
     star: 'Étoile sur GitHub',
     dismiss: 'Fermer',
@@ -278,12 +293,18 @@ export const fr: Translation = {
     featuresTitle: 'Ce que le panneau permet',
     features: {
       scan: 'Charge d’abord vos abonnés, puis compare chaque personne que vous suivez avec eux. Si Instagram interrompt l’analyse, la progression est enregistrée pour reprendre au lieu de recommencer — et votre dernier résultat peut être rouvert sans nouvelle analyse.',
-      manage: 'Recherchez et filtrez par vérifié / privé / sans photo de profil, avec des raccourcis « sélectionner tous les vérifiés / privés / sans photo ».',
-      unfollow: 'Sélectionnez des comptes et désabonnez-vous en masse, avec une barre de progression en direct et une nouvelle tentative en un clic pour les échecs.',
-      summary: 'À la fin, il liste précisément qui a été désabonné — chaque désabonnement est vérifié auprès d’Instagram — et la raison des échecs éventuels, pour que vous puissiez vérifier le résultat.',
-      safety: 'Des délais et pauses aléatoires gardent un comportement humain ; en cas de limitation ou de blocage d’action, l’outil se met en pause automatiquement au lieu d’insister ou d’échouer en silence.',
-      settings: 'Réglez chaque délai (analyse/désabonnement, pauses) dans les paramètres, ou rétablissez les valeurs prudentes par défaut.',
-      comfort: 'Déplacez le panneau où vous voulez, redimensionnez-le depuis n’importe quel bord, réduisez-le et changez de thème (clair/sombre/système) et de langue — vos choix sont mémorisés.',
+      manage:
+        'Recherchez et filtrez par vérifié / privé / sans photo de profil, avec des raccourcis « sélectionner tous les vérifiés / privés / sans photo ».',
+      unfollow:
+        'Sélectionnez des comptes et désabonnez-vous en masse, avec une barre de progression en direct et une nouvelle tentative en un clic pour les échecs.',
+      summary:
+        'À la fin, il liste précisément qui a été désabonné — chaque désabonnement est vérifié auprès d’Instagram — et la raison des échecs éventuels, pour que vous puissiez vérifier le résultat.',
+      safety:
+        'Des délais et pauses aléatoires gardent un comportement humain ; en cas de limitation ou de blocage d’action, l’outil se met en pause automatiquement au lieu d’insister ou d’échouer en silence.',
+      settings:
+        'Réglez chaque délai (analyse/désabonnement, pauses) dans les paramètres, ou rétablissez les valeurs prudentes par défaut.',
+      comfort:
+        'Déplacez le panneau où vous voulez, redimensionnez-le depuis n’importe quel bord, réduisez-le et changez de thème (clair/sombre/système) et de langue — vos choix sont mémorisés.',
     },
     inspiredBy: 'Inspiré des workflows de',
   },
@@ -291,12 +312,15 @@ export const fr: Translation = {
   twitter: {
     introBody:
       'X ne propose pas de moyen gratuit de lire les listes d’abonnés, alors ceci fonctionne à partir de votre archive de données : téléversez-en deux fichiers et nous les comparerons ici même dans votre navigateur.',
-    introPrivacy: 'Rien n’est téléversé — les fichiers ne quittent jamais votre appareil.',
+    introPrivacy:
+      'Rien n’est téléversé — les fichiers ne quittent jamais votre appareil.',
     step1_pre: 'Sur X, allez dans',
-    step1_path: 'Paramètres → Votre compte → Télécharger une archive de vos données',
+    step1_path:
+      'Paramètres → Votre compte → Télécharger une archive de vos données',
     step1_post: ', confirmez votre mot de passe et demandez l’archive.',
     step1_guide: 'Guide',
-    step2: 'X vous envoie un e-mail quand c’est prêt (cela peut prendre de quelques heures à un jour). Téléchargez et décompressez.',
+    step2:
+      'X vous envoie un e-mail quand c’est prêt (cela peut prendre de quelques heures à un jour). Téléchargez et décompressez.',
     step3_pre: 'Ouvrez le dossier',
     step3_dataWord: 'data',
     step3_mid: 'et téléversez',
@@ -314,8 +338,10 @@ export const fr: Translation = {
     readError:
       'Impossible de lire ces fichiers. Assurez-vous qu’ils proviennent de votre archive X.',
     ignoredFiles: '{{count}} fichier(s) non lié(s) ignoré(s).',
-    resultSummary_one: '<0>{{count}} compte</0> que vous suivez ne vous suit pas en retour.',
-    resultSummary_other: '<0>{{count}} comptes</0> que vous suivez ne vous suivent pas en retour.',
+    resultSummary_one:
+      '<0>{{count}} compte</0> que vous suivez ne vous suit pas en retour.',
+    resultSummary_other:
+      '<0>{{count}} comptes</0> que vous suivez ne vous suivent pas en retour.',
     idLimitNote:
       'Les archives X ne contiennent que des ID de compte numériques, donc les identifiants ne peuvent pas être affichés. Chaque lien ouvre le vrai profil sur X.',
     viewOnlyNote:
@@ -328,6 +354,7 @@ export const fr: Translation = {
     copyFailed: 'Impossible de copier dans le presse-papiers',
     startOver: 'Recommencer',
     zeroTitle: 'Tout le monde vous suit en retour !',
-    zeroBody: 'D’après votre archive, tous ceux que vous suivez vous suivent en retour.',
+    zeroBody:
+      'D’après votre archive, tous ceux que vous suivez vous suivent en retour.',
   },
 }

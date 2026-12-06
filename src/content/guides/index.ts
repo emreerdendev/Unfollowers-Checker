@@ -16,7 +16,7 @@ export const GUIDE_SLUGS = [
   'mastodon-who-doesnt-follow-you-back',
 ] as const
 
-type GuideSlug = (typeof GUIDE_SLUGS)[number]
+export type GuideSlug = (typeof GUIDE_SLUGS)[number]
 
 /** Guides to suggest at the end of each guide. */
 const RELATED: Record<GuideSlug, GuideSlug[]> = {

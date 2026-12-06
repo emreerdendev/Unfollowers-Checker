@@ -40,18 +40,23 @@ export const tr: Translation = {
     placeholderBluesky: 'Bir Bluesky handle gir (ad.bsky.social)',
     placeholderBlueskyAuthed: 'Başka bir handle’a bak…',
     invalidGithub: 'Lütfen geçerli bir GitHub kullanıcı adı gir',
-    invalidBluesky: 'Lütfen geçerli bir Bluesky handle gir (ör. ad.bsky.social)',
+    invalidBluesky:
+      'Lütfen geçerli bir Bluesky handle gir (ör. ad.bsky.social)',
     placeholderGitlabAuthed: 'GitLab listen',
     invalidGitlab: 'Lütfen geçerli bir GitLab kullanıcı adı gir',
     placeholderMastodon: 'Bir Mastodon handle gir (kullanıcı@sunucu.social)',
     placeholderMastodonAuthed: 'Başka bir handle’a bak…',
-    invalidMastodon: 'Lütfen geçerli bir Mastodon handle gir (ör. kullanıcı@mastodon.social)',
+    invalidMastodon:
+      'Lütfen geçerli bir Mastodon handle gir (ör. kullanıcı@mastodon.social)',
   },
 
   results: {
-    ownSummary_one: '<0>{{count}} kişi</0> seni geri takip etmiyor — kaldırmak için seç.',
-    ownSummary_other: '<0>{{count}} kişi</0> seni geri takip etmiyor — kaldırmak için seç.',
-    otherSummary: '<0>@{{handle}}</0> şunlar tarafından geri takip edilmiyor: <1>{{label}}</1>',
+    ownSummary_one:
+      '<0>{{count}} kişi</0> seni geri takip etmiyor — kaldırmak için seç.',
+    ownSummary_other:
+      '<0>{{count}} kişi</0> seni geri takip etmiyor — kaldırmak için seç.',
+    otherSummary:
+      '<0>@{{handle}}</0> şunlar tarafından geri takip edilmiyor: <1>{{label}}</1>',
     countLabel_one: '{{count}} kişi',
     countLabel_other: '{{count}} kişi',
     onlyOwnAccount: 'Yalnızca kendi hesabından kişi kaldırabilirsin.',
@@ -159,9 +164,11 @@ export const tr: Translation = {
     step1Title: 'Platformu seç',
     step1Body: 'Kontrol etmek istediğin hesabı seç.',
     step2Title: 'Kontrolü başlat',
-    step2Body: 'Platforma göre kullanıcı adını gir, script’i yapıştır ya da arşivini yükle.',
+    step2Body:
+      'Platforma göre kullanıcı adını gir, script’i yapıştır ya da arşivini yükle.',
     step3Title: 'İncele ve temizle',
-    step3Body: 'Seni geri takip etmeyen herkesi gör, ardından seçtiklerini takipten çık.',
+    step3Body:
+      'Seni geri takip etmeyen herkesi gör, ardından seçtiklerini takipten çık.',
     method: {
       github: 'Herhangi bir kullanıcı adını gir',
       bluesky: 'Herhangi bir kullanıcı adını gir',
@@ -181,12 +188,14 @@ export const tr: Translation = {
     updated: 'Güncelleme: {{date}}',
     author: 'Yazan: {{name}}',
     related: 'İlgili rehberler',
+    sources: 'Kaynaklar',
   },
 
   cta: {
     title: 'İşine yaradı mı?',
     share: 'Paylaş',
-    shareText: '{{platform}} üzerinde beni geri takip etmeyen {{count}} hesap buldum 👀 Sen de ücretsiz ve şifresiz kontrol et:',
+    shareText:
+      '{{platform}} üzerinde beni geri takip etmeyen {{count}} hesap buldum 👀 Sen de ücretsiz ve şifresiz kontrol et:',
     linkCopied: 'Link panoya kopyalandı',
     star: 'GitHub’da yıldız ver',
     dismiss: 'Kapat',
@@ -278,12 +287,18 @@ export const tr: Translation = {
     featuresTitle: 'Panel neler yapabiliyor',
     features: {
       scan: 'Önce takipçilerini yükler, sonra takip ettiğin herkesi onlarla karşılaştırır. Instagram taramayı keserse ilerleme kaydedilir, baştan başlamak yerine devam edebilirsin — son sonucu da yeniden taramadan açabilirsin.',
-      manage: 'Ara ve onaylı / gizli / profil fotoğrafı olmayan filtrele; “tüm onaylıları / gizlileri / fotoğrafsızları seç” kısayollarıyla hızlıca seç.',
-      unfollow: 'Hesapları seçip toplu takip bırak; canlı ilerleme çubuğu ve başarısız olanlar için tek tıkla tekrar deneme.',
-      summary: 'İşlem bitince kimlerin takipten çıkarıldığını tek tek listeler — her işlem Instagram\'dan doğrulanır — ve başarısız olanların nedenini gösterir.',
-      safety: 'Rastgele gecikme ve molalar insansı tutar; kısıtlama ya da işlem engelinde zorlamak veya sessizce başarısız olmak yerine otomatik duraklar.',
-      settings: 'Her zamanlamayı (tarama/bırakma gecikmeleri, molalar) ayarlardan değiştir ya da muhafazakar varsayılanlara dön.',
-      comfort: 'Paneli istediğin yere sürükle, her kenardan boyutlandır, küçült; temayı (açık/koyu/sistem) ve dili değiştir — seçimlerin hatırlanır.',
+      manage:
+        'Ara ve onaylı / gizli / profil fotoğrafı olmayan filtrele; “tüm onaylıları / gizlileri / fotoğrafsızları seç” kısayollarıyla hızlıca seç.',
+      unfollow:
+        'Hesapları seçip toplu takip bırak; canlı ilerleme çubuğu ve başarısız olanlar için tek tıkla tekrar deneme.',
+      summary:
+        "İşlem bitince kimlerin takipten çıkarıldığını tek tek listeler — her işlem Instagram'dan doğrulanır — ve başarısız olanların nedenini gösterir.",
+      safety:
+        'Rastgele gecikme ve molalar insansı tutar; kısıtlama ya da işlem engelinde zorlamak veya sessizce başarısız olmak yerine otomatik duraklar.',
+      settings:
+        'Her zamanlamayı (tarama/bırakma gecikmeleri, molalar) ayarlardan değiştir ya da muhafazakar varsayılanlara dön.',
+      comfort:
+        'Paneli istediğin yere sürükle, her kenardan boyutlandır, küçült; temayı (açık/koyu/sistem) ve dili değiştir — seçimlerin hatırlanır.',
     },
     inspiredBy: 'Şu projelerin akışlarından ilham alındı',
   },
@@ -296,7 +311,8 @@ export const tr: Translation = {
     step1_path: 'Ayarlar → Hesabın → Verilerinin bir arşivini indir',
     step1_post: ', şifreni onayla ve arşivi talep et.',
     step1_guide: 'Kılavuz',
-    step2: 'Hazır olunca X sana e-posta gönderir (saatler sürebilir). İndir ve arşivden çıkar.',
+    step2:
+      'Hazır olunca X sana e-posta gönderir (saatler sürebilir). İndir ve arşivden çıkar.',
     step3_pre: 'Şu klasörü aç:',
     step3_dataWord: 'data',
     step3_mid: 've şunları yükle:',
@@ -311,11 +327,12 @@ export const tr: Translation = {
     chooseFiles: 'Dosya seç',
     bothFilesError:
       'Lütfen iki dosyayı da ekle: following.js ve follower.js (arşivindeki data/ klasöründen).',
-    readError:
-      'Bu dosyalar okunamadı. X arşivinden olduklarından emin ol.',
+    readError: 'Bu dosyalar okunamadı. X arşivinden olduklarından emin ol.',
     ignoredFiles: 'İlgisiz {{count}} dosya yok sayıldı.',
-    resultSummary_one: 'Takip ettiğin <0>{{count}} hesap</0> seni geri takip etmiyor.',
-    resultSummary_other: 'Takip ettiğin <0>{{count}} hesap</0> seni geri takip etmiyor.',
+    resultSummary_one:
+      'Takip ettiğin <0>{{count}} hesap</0> seni geri takip etmiyor.',
+    resultSummary_other:
+      'Takip ettiğin <0>{{count}} hesap</0> seni geri takip etmiyor.',
     idLimitNote:
       'X arşivleri yalnızca sayısal hesap ID’leri içerir, bu yüzden kullanıcı adları gösterilemez. Her bağlantı gerçek profili X’te açar.',
     viewOnlyNote:

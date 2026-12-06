@@ -38,17 +38,21 @@ export const en = {
     placeholderBluesky: 'Enter a Bluesky handle (name.bsky.social)',
     placeholderBlueskyAuthed: 'Look up another handle…',
     invalidGithub: 'Please enter a valid GitHub username',
-    invalidBluesky: 'Please enter a valid Bluesky handle (e.g. name.bsky.social)',
+    invalidBluesky:
+      'Please enter a valid Bluesky handle (e.g. name.bsky.social)',
     placeholderGitlabAuthed: 'Your GitLab list',
     invalidGitlab: 'Please enter a valid GitLab username',
     placeholderMastodon: 'Enter a Mastodon handle (user@instance.social)',
     placeholderMastodonAuthed: 'Look up another handle…',
-    invalidMastodon: 'Please enter a valid Mastodon handle (e.g. user@mastodon.social)',
+    invalidMastodon:
+      'Please enter a valid Mastodon handle (e.g. user@mastodon.social)',
   },
 
   results: {
-    ownSummary_one: "<0>{{count}} user</0> doesn't follow you back — select to remove.",
-    ownSummary_other: "<0>{{count}} users</0> don't follow you back — select to remove.",
+    ownSummary_one:
+      "<0>{{count}} user</0> doesn't follow you back — select to remove.",
+    ownSummary_other:
+      "<0>{{count}} users</0> don't follow you back — select to remove.",
     otherSummary: '<0>@{{handle}}</0> is not followed back by <1>{{label}}</1>',
     countLabel_one: '{{count}} user',
     countLabel_other: '{{count}} users',
@@ -57,7 +61,8 @@ export const en = {
     readOnly:
       "Removing people on {{platform}} isn't available yet — this is a read-only view for now.",
     signInCta: "Sign in to remove the people who don't follow you back.",
-    signInNote: 'Viewing works without signing in — you only sign in to unfollow.',
+    signInNote:
+      'Viewing works without signing in — you only sign in to unfollow.',
     privacyNote:
       'Read through the official API. Nothing is stored; tokens never reach your browser.',
     signInWith: 'Sign in with {{platform}}',
@@ -99,8 +104,7 @@ export const en = {
     hiddenBody:
       'Mastodon doesn’t show them to anyone else, so we can’t tell who doesn’t follow back. If it’s your account, show your follows and followers on your Mastodon profile and check again.',
     errorTitle: 'Something went wrong',
-    errorBody:
-      "We couldn't complete that check. Please try again.",
+    errorBody: "We couldn't complete that check. Please try again.",
     largeAccountNote:
       'Very large accounts are compared up to a limit, so results may be partial.',
     reportIssue: 'Keeps happening? Report an issue',
@@ -157,9 +161,11 @@ export const en = {
     step1Title: 'Pick a platform',
     step1Body: 'Choose the account you want to check.',
     step2Title: 'Run the check',
-    step2Body: 'Enter a username, paste the script or upload your archive, depending on the platform.',
+    step2Body:
+      'Enter a username, paste the script or upload your archive, depending on the platform.',
     step3Title: 'Review and clean up',
-    step3Body: 'See everyone who doesn’t follow you back, then unfollow the ones you choose.',
+    step3Body:
+      'See everyone who doesn’t follow you back, then unfollow the ones you choose.',
     method: {
       github: 'Enter any username',
       bluesky: 'Enter any handle',
@@ -179,12 +185,14 @@ export const en = {
     updated: 'Updated {{date}}',
     author: 'By {{name}}',
     related: 'Related guides',
+    sources: 'Sources',
   },
 
   cta: {
     title: 'Found it useful?',
     share: 'Share',
-    shareText: 'I just found {{count}} accounts that don’t follow me back on {{platform}} 👀 Check yours, free and without a password:',
+    shareText:
+      'I just found {{count}} accounts that don’t follow me back on {{platform}} 👀 Check yours, free and without a password:',
     linkCopied: 'Link copied to clipboard',
     star: 'Star on GitHub',
     dismiss: 'Dismiss',
@@ -276,12 +284,18 @@ export const en = {
     featuresTitle: 'What the panel can do',
     features: {
       scan: 'Loads your followers, then checks everyone you follow against them. If Instagram interrupts, progress is saved so you can resume instead of starting over — and your last result can be reopened without rescanning.',
-      manage: 'Search, and filter by verified / private / no profile picture, with quick “select all verified / private / no-photo” shortcuts.',
-      unfollow: 'Select accounts and bulk-unfollow, with a live progress bar and a one-click retry for any that failed.',
-      summary: 'When it finishes, it lists exactly who was unfollowed — each unfollow is verified with Instagram — and why any failed, so you can review the outcome.',
-      safety: 'Randomized delays and cooldowns keep it human-like; on a rate limit or action block it pauses automatically instead of hammering on or failing silently.',
-      settings: 'Tune every timing (scan/unfollow delays, cooldowns) in settings, or restore the conservative defaults.',
-      comfort: 'Drag the panel anywhere, resize it from any edge, minimize it, and switch theme (light/dark/system) and language — your choices are remembered.',
+      manage:
+        'Search, and filter by verified / private / no profile picture, with quick “select all verified / private / no-photo” shortcuts.',
+      unfollow:
+        'Select accounts and bulk-unfollow, with a live progress bar and a one-click retry for any that failed.',
+      summary:
+        'When it finishes, it lists exactly who was unfollowed — each unfollow is verified with Instagram — and why any failed, so you can review the outcome.',
+      safety:
+        'Randomized delays and cooldowns keep it human-like; on a rate limit or action block it pauses automatically instead of hammering on or failing silently.',
+      settings:
+        'Tune every timing (scan/unfollow delays, cooldowns) in settings, or restore the conservative defaults.',
+      comfort:
+        'Drag the panel anywhere, resize it from any edge, minimize it, and switch theme (light/dark/system) and language — your choices are remembered.',
     },
     inspiredBy: 'Inspired by the workflows from',
   },
@@ -294,13 +308,14 @@ export const en = {
     step1_path: 'Settings → Your account → Download an archive of your data',
     step1_post: ', confirm your password, and request the archive.',
     step1_guide: 'Guide',
-    step2: "X emails you when it's ready (can take hours to a day). Download and unzip it.",
+    step2:
+      "X emails you when it's ready (can take hours to a day). Download and unzip it.",
     step3_pre: 'Open the',
     step3_dataWord: 'data',
     step3_mid: 'folder and upload',
     step3_and: 'and',
     step3_part: 'part',
-    step3_post: "files, add all of them).",
+    step3_post: 'files, add all of them).',
     step3_ifSplit: "(if they're split into",
     dropzone_pre: 'Drag',
     dropzone_and: 'and',
@@ -312,8 +327,10 @@ export const en = {
     readError:
       'Could not read those files. Make sure they are from your X archive.',
     ignoredFiles: 'Ignored {{count}} unrelated file(s).',
-    resultSummary_one: '<0>{{count}} account</0> you follow doesn’t follow you back.',
-    resultSummary_other: '<0>{{count}} accounts</0> you follow don’t follow you back.',
+    resultSummary_one:
+      '<0>{{count}} account</0> you follow doesn’t follow you back.',
+    resultSummary_other:
+      '<0>{{count}} accounts</0> you follow don’t follow you back.',
     idLimitNote:
       "X archives only contain numeric account IDs, so handles can't be shown. Each link opens the real profile on X.",
     viewOnlyNote:

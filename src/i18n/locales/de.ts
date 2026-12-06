@@ -40,25 +40,33 @@ export const de: Translation = {
     placeholderBluesky: 'Bluesky-Handle eingeben (name.bsky.social)',
     placeholderBlueskyAuthed: 'Anderes Handle nachschlagen…',
     invalidGithub: 'Bitte gib einen gültigen GitHub-Benutzernamen ein',
-    invalidBluesky: 'Bitte gib ein gültiges Bluesky-Handle ein (z. B. name.bsky.social)',
+    invalidBluesky:
+      'Bitte gib ein gültiges Bluesky-Handle ein (z. B. name.bsky.social)',
     placeholderGitlabAuthed: 'Deine GitLab-Liste',
     invalidGitlab: 'Bitte gib einen gültigen GitLab-Benutzernamen ein',
-    placeholderMastodon: 'Gib ein Mastodon-Handle ein (benutzer@instanz.social)',
+    placeholderMastodon:
+      'Gib ein Mastodon-Handle ein (benutzer@instanz.social)',
     placeholderMastodonAuthed: 'Anderes Handle nachschlagen…',
-    invalidMastodon: 'Bitte gib ein gültiges Mastodon-Handle ein (z. B. benutzer@mastodon.social)',
+    invalidMastodon:
+      'Bitte gib ein gültiges Mastodon-Handle ein (z. B. benutzer@mastodon.social)',
   },
 
   results: {
-    ownSummary_one: '<0>{{count}} Nutzer</0> folgt dir nicht zurück — zum Entfernen auswählen.',
-    ownSummary_other: '<0>{{count}} Nutzer</0> folgen dir nicht zurück — zum Entfernen auswählen.',
-    otherSummary: '<0>@{{handle}}</0> wird nicht zurückgefolgt von <1>{{label}}</1>',
+    ownSummary_one:
+      '<0>{{count}} Nutzer</0> folgt dir nicht zurück — zum Entfernen auswählen.',
+    ownSummary_other:
+      '<0>{{count}} Nutzer</0> folgen dir nicht zurück — zum Entfernen auswählen.',
+    otherSummary:
+      '<0>@{{handle}}</0> wird nicht zurückgefolgt von <1>{{label}}</1>',
     countLabel_one: '{{count}} Nutzer',
     countLabel_other: '{{count}} Nutzer',
-    onlyOwnAccount: 'Du kannst nur Personen aus deinem eigenen Konto entfernen.',
+    onlyOwnAccount:
+      'Du kannst nur Personen aus deinem eigenen Konto entfernen.',
     backToMyList: 'Zurück zu meiner Liste',
     readOnly:
       'Das Entfernen auf {{platform}} ist noch nicht verfügbar — dies ist vorerst eine reine Ansicht.',
-    signInCta: 'Melde dich an, um Personen zu entfernen, die dir nicht zurückfolgen.',
+    signInCta:
+      'Melde dich an, um Personen zu entfernen, die dir nicht zurückfolgen.',
     signInNote:
       'Ansehen funktioniert ohne Anmeldung — du meldest dich nur zum Entfolgen an.',
     privacyNote:
@@ -89,7 +97,8 @@ export const de: Translation = {
       'Du bist dabei, {{count}} Nutzern zu entfolgen. Dieses Tool kann ihnen nicht wieder folgen — das müsstest du manuell tun.',
     confirmLabel: 'Entfolgen',
     idleTitle: 'Bereit, wenn du es bist',
-    idleAuthed: 'Deine Liste wird geladen… oder suche oben nach einem anderen Nutzer.',
+    idleAuthed:
+      'Deine Liste wird geladen… oder suche oben nach einem anderen Nutzer.',
     idleGuest:
       'Gib oben ein {{platform}}-Handle ein, um zu sehen, wer nicht zurückfolgt.',
     idleGuest_github:
@@ -160,9 +169,11 @@ export const de: Translation = {
     step1Title: 'Plattform wählen',
     step1Body: 'Wähle das Konto, das du prüfen möchtest.',
     step2Title: 'Prüfung starten',
-    step2Body: 'Je nach Plattform: Benutzernamen eingeben, Skript einfügen oder Archiv hochladen.',
+    step2Body:
+      'Je nach Plattform: Benutzernamen eingeben, Skript einfügen oder Archiv hochladen.',
     step3Title: 'Prüfen und aufräumen',
-    step3Body: 'Sieh alle, die dir nicht zurückfolgen, und entfolge den gewählten Konten.',
+    step3Body:
+      'Sieh alle, die dir nicht zurückfolgen, und entfolge den gewählten Konten.',
     method: {
       github: 'Beliebigen Benutzernamen eingeben',
       bluesky: 'Beliebiges Handle eingeben',
@@ -182,12 +193,14 @@ export const de: Translation = {
     updated: 'Aktualisiert am {{date}}',
     author: 'Von {{name}}',
     related: 'Weitere Anleitungen',
+    sources: 'Quellen',
   },
 
   cta: {
     title: 'War es hilfreich?',
     share: 'Teilen',
-    shareText: 'Ich habe gerade {{count}} Konten gefunden, die mir auf {{platform}} nicht zurückfolgen 👀 Prüf deine – kostenlos und ohne Passwort:',
+    shareText:
+      'Ich habe gerade {{count}} Konten gefunden, die mir auf {{platform}} nicht zurückfolgen 👀 Prüf deine – kostenlos und ohne Passwort:',
     linkCopied: 'Link in die Zwischenablage kopiert',
     star: 'Stern auf GitHub',
     dismiss: 'Schließen',
@@ -279,12 +292,18 @@ export const de: Translation = {
     featuresTitle: 'Was das Panel kann',
     features: {
       scan: 'Lädt zuerst deine Follower und gleicht dann jeden, dem du folgst, damit ab. Unterbricht Instagram, bleibt der Fortschritt gespeichert, sodass du fortsetzen statt neu beginnen kannst — und dein letztes Ergebnis lässt sich ohne neuen Scan öffnen.',
-      manage: 'Suche und filtere nach verifiziert / privat / kein Profilbild, mit Schnellbefehlen „alle verifizierten / privaten / ohne Bild auswählen“.',
-      unfollow: 'Konten auswählen und massenhaft entfolgen, mit Live-Fortschrittsbalken und Ein-Klick-Wiederholung für fehlgeschlagene.',
-      summary: 'Am Ende listet es genau auf, wem entfolgt wurde — jedes Entfolgen wird bei Instagram geprüft — und warum etwas fehlschlug, damit du das Ergebnis prüfen kannst.',
-      safety: 'Zufällige Verzögerungen und Pausen wirken menschlich; bei Rate-Limits oder Aktionssperren pausiert es automatisch, statt weiterzumachen oder still zu scheitern.',
-      settings: 'Stelle jedes Timing (Scan-/Entfolgen-Verzögerungen, Pausen) in den Einstellungen ein oder setze die konservativen Standardwerte zurück.',
-      comfort: 'Ziehe das Panel überallhin, ändere die Größe an jeder Kante, minimiere es und wechsle Design (hell/dunkel/System) und Sprache — deine Auswahl wird gespeichert.',
+      manage:
+        'Suche und filtere nach verifiziert / privat / kein Profilbild, mit Schnellbefehlen „alle verifizierten / privaten / ohne Bild auswählen“.',
+      unfollow:
+        'Konten auswählen und massenhaft entfolgen, mit Live-Fortschrittsbalken und Ein-Klick-Wiederholung für fehlgeschlagene.',
+      summary:
+        'Am Ende listet es genau auf, wem entfolgt wurde — jedes Entfolgen wird bei Instagram geprüft — und warum etwas fehlschlug, damit du das Ergebnis prüfen kannst.',
+      safety:
+        'Zufällige Verzögerungen und Pausen wirken menschlich; bei Rate-Limits oder Aktionssperren pausiert es automatisch, statt weiterzumachen oder still zu scheitern.',
+      settings:
+        'Stelle jedes Timing (Scan-/Entfolgen-Verzögerungen, Pausen) in den Einstellungen ein oder setze die konservativen Standardwerte zurück.',
+      comfort:
+        'Ziehe das Panel überallhin, ändere die Größe an jeder Kante, minimiere es und wechsle Design (hell/dunkel/System) und Sprache — deine Auswahl wird gespeichert.',
     },
     inspiredBy: 'Inspiriert von den Workflows von',
   },
@@ -292,12 +311,15 @@ export const de: Translation = {
   twitter: {
     introBody:
       'X bietet keine kostenlose Möglichkeit, Follower-Listen zu lesen, daher funktioniert das über dein Datenarchiv: Lade zwei Dateien daraus hoch und wir vergleichen sie direkt hier in deinem Browser.',
-    introPrivacy: 'Es wird nichts hochgeladen — die Dateien verlassen nie dein Gerät.',
+    introPrivacy:
+      'Es wird nichts hochgeladen — die Dateien verlassen nie dein Gerät.',
     step1_pre: 'Gehe auf X zu',
-    step1_path: 'Einstellungen → Dein Konto → Archiv deiner Daten herunterladen',
+    step1_path:
+      'Einstellungen → Dein Konto → Archiv deiner Daten herunterladen',
     step1_post: ', bestätige dein Passwort und fordere das Archiv an.',
     step1_guide: 'Anleitung',
-    step2: 'X schickt dir eine E-Mail, wenn es bereit ist (kann Stunden bis zu einem Tag dauern). Herunterladen und entpacken.',
+    step2:
+      'X schickt dir eine E-Mail, wenn es bereit ist (kann Stunden bis zu einem Tag dauern). Herunterladen und entpacken.',
     step3_pre: 'Öffne den Ordner',
     step3_dataWord: 'data',
     step3_mid: 'und lade hoch:',
@@ -315,8 +337,10 @@ export const de: Translation = {
     readError:
       'Diese Dateien konnten nicht gelesen werden. Stelle sicher, dass sie aus deinem X-Archiv stammen.',
     ignoredFiles: '{{count}} nicht zugehörige Datei(en) ignoriert.',
-    resultSummary_one: '<0>{{count}} Konto</0>, dem du folgst, folgt dir nicht zurück.',
-    resultSummary_other: '<0>{{count}} Konten</0>, denen du folgst, folgen dir nicht zurück.',
+    resultSummary_one:
+      '<0>{{count}} Konto</0>, dem du folgst, folgt dir nicht zurück.',
+    resultSummary_other:
+      '<0>{{count}} Konten</0>, denen du folgst, folgen dir nicht zurück.',
     idLimitNote:
       'X-Archive enthalten nur numerische Konto-IDs, daher können keine Handles angezeigt werden. Jeder Link öffnet das echte Profil auf X.',
     viewOnlyNote:
