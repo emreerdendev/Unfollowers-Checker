@@ -193,7 +193,7 @@ function App() {
               </>
             )}
           </main>
-          <Footer />
+          <Footer page={page} />
           <Toaster richColors theme={theme} position="bottom-right" />
         </div>
       </ActiveTabContext>

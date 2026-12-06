@@ -73,7 +73,7 @@ export const StaticPage = ({ lang, page }: { lang: Lang; page: Page }) => {
           </>
         )}
       </main>
-      <Footer />
+      <Footer page={page} />
     </div>
   )
 }

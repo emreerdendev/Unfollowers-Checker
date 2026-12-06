@@ -6,15 +6,9 @@ import { loadSeoContent } from '../content/seo'
 import { GUIDE_SLUGS, loadGuides } from '../content/guides'
 import { parsePath, toLang } from '../lib/routes'
 
-export const SUPPORTED_LANGUAGES = [
-  { code: 'en', label: 'English' },
-  { code: 'de', label: 'Deutsch' },
-  { code: 'fr', label: 'Français' },
-  { code: 'es', label: 'Español' },
-  { code: 'tr', label: 'Türkçe' },
-] as const
+import { SUPPORTED_LANGUAGES } from './languages'
 
-export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]['code']
+export { SUPPORTED_LANGUAGES, type LanguageCode } from './languages'
 
 /** English is bundled; the other UI translations load on demand (own chunk). */
 const localeLoaders: Record<string, () => Promise<Translation>> = {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import {
   BookOpen,
   CircleHelp,
@@ -14,7 +14,15 @@ import { PrivacyDialog } from './PrivacyDialog'
 import { DiscordIcon, GithubIcon } from '../ui/BrandIcons'
 import { PageLink } from '../seo/PageLink'
 import { PixelLinkStrip, type StripLink } from '../ui/PixelLinkStrip'
-import { toLang } from '../../lib/routes'
+import { SUPPORTED_LANGUAGES } from '../../i18n/languages'
+import {
+  isLang,
+  langsFor,
+  pathFor,
+  toLang,
+  type Lang,
+  type Page,
+} from '../../lib/routes'
 
 const REPO_URL = 'https://github.com/emreerdendev/Unfollowers-Checker'
 const ISSUES_URL = 'https://github.com/emreerdendev/Unfollowers-Checker/issues'
@@ -36,7 +44,69 @@ const Dot = () => (
   </span>
 )
 
-export const Footer = () => {
+/**
+ * The same page in each language, as plain links. The header's language menu
+ * is buttons only, so without this row crawlers would find the other language
+ * versions through the sitemap alone. A click switches the language in place,
+ * like the menu does; the URL follows.
+ */
+const LanguageLinks = ({ lang, page }: { lang: Lang; page: Page }) => {
+  const { t } = useTranslation()
+  const available = langsFor(page)
+  if (available.length < 2) return null
+
+  const choose = (event: MouseEvent<HTMLAnchorElement>, code: string) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return
+    event.preventDefault()
+    // Loaded lazily: the i18n setup needs the browser, and this footer is
+    // also rendered at build time. In the app it's already loaded.
+    void import('../../i18n').then(({ loadLanguage }) => loadLanguage(code))
+  }
+
+  return (
+    <nav
+      aria-label={t('language.label')}
+      className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:gap-x-1"
+    >
+      {SUPPORTED_LANGUAGES.flatMap(({ code, label }) =>
+        isLang(code) && available.includes(code) ? [{ code, label }] : [],
+      ).map(({ code, label }, index) => (
+        <span key={code} className="inline-flex items-center gap-1">
+          {index > 0 && (
+            <span aria-hidden="true" className="text-border hidden sm:inline">
+              •
+            </span>
+          )}
+          {code === lang ? (
+            <span aria-current="true" lang={code} className="text-fg px-1.5">
+              {label}
+            </span>
+          ) : (
+            <a
+              href={pathFor(code, page) ?? '/'}
+              hrefLang={code}
+              lang={code}
+              onClick={(event) => choose(event, code)}
+              className="hover:text-fg focus-visible:ring-brand-400 rounded-sm px-1.5 transition-colors outline-none focus-visible:ring-2"
+            >
+              {label}
+            </a>
+          )}
+        </span>
+      ))}
+    </nav>
+  )
+}
+
+/** `page` is the page being shown, for the language links. */
+export const Footer = ({ page }: { page: Page }) => {
   const { t, i18n } = useTranslation()
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const lang = toLang(i18n.resolvedLanguage)
@@ -213,6 +283,8 @@ export const Footer = () => {
               </a>
             </div>
           </nav>
+
+          <LanguageLinks lang={lang} page={page} />
         </div>
       </div>
 
