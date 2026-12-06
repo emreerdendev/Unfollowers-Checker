@@ -149,7 +149,7 @@ export const es: SeoContent = {
     twitter: {
       title: 'Unfollowers de X (Twitter) — ¿Quién no te sigue de vuelta?',
       description:
-        'Descubre quién no te sigue de vuelta en X (Twitter) con tu archivo oficial de datos. La comparación se hace en tu navegador y los archivos no salen de tu equipo.',
+        'Descubre quién no te sigue de vuelta en X (Twitter) con tu archivo oficial. La comparación se hace en tu navegador y los archivos no salen de tu equipo.',
       heading: 'Mira quién no te sigue de vuelta en X (Twitter)',
       intro: [
         'X no ofrece una API gratuita para las listas de seguidores, así que Unfollowers Checker usa tu archivo oficial de datos de X. Sube following.js y follower.js desde él y la página muestra todas las cuentas que sigues y no te siguen de vuelta.',

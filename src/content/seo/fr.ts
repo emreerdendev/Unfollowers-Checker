@@ -116,7 +116,7 @@ export const fr: SeoContent = {
       updated: '2026-11-30',
       title: 'Unfollowers Instagram — Gratuit, sans mot de passe',
       description:
-        'Voyez qui ne vous suit pas en retour sur Instagram et désabonnez-vous en masse. Fonctionne dans votre propre session : sans mot de passe, sans appli, sans serveur.',
+        'Voyez qui ne vous suit pas en retour sur Instagram et désabonnez-vous en masse. Fonctionne dans votre session : sans mot de passe, sans appli, sans serveur.',
       heading: 'Voyez qui ne vous suit pas en retour sur Instagram',
       intro: [
         'Instagram n’indique pas qui ne vous suit pas en retour. Unfollowers Checker vous donne un petit script à coller dans la console de votre navigateur sur instagram.com. Il charge vos abonnés et vos abonnements avec votre propre session et liste tous ceux qui ne vous suivent pas en retour.',
@@ -149,7 +149,7 @@ export const fr: SeoContent = {
     twitter: {
       title: 'Unfollowers X (Twitter) — Qui ne vous suit pas en retour ?',
       description:
-        'Trouvez qui ne vous suit pas en retour sur X (Twitter) grâce à votre archive officielle. La comparaison se fait dans le navigateur, les fichiers restent chez vous.',
+        'Trouvez qui ne vous suit pas en retour sur X (Twitter) avec votre archive officielle. La comparaison se fait dans le navigateur, les fichiers restent chez vous.',
       heading: 'Voyez qui ne vous suit pas en retour sur X (Twitter)',
       intro: [
         'X n’offre pas d’API gratuite pour les listes d’abonnés : Unfollowers Checker utilise donc votre archive officielle de données X. Importez-en following.js et follower.js, et la page liste tous les comptes que vous suivez et qui ne vous suivent pas en retour.',

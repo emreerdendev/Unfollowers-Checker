@@ -114,6 +114,20 @@ const fileFor = (path) =>
   path === '/' ? 'index.html' : `${path.slice(1)}.html`
 
 const pages = await renderAll()
+
+// Search results cut descriptions at about 155–160 characters; fail the build
+// rather than ship one that ends mid-sentence.
+const MAX_DESCRIPTION = 160
+const tooLong = pages.filter(
+  ({ meta }) => meta.description.length > MAX_DESCRIPTION,
+)
+if (tooLong.length)
+  throw new Error(
+    `prerender: descriptions over ${MAX_DESCRIPTION} characters:\n${tooLong
+      .map(({ path, meta }) => `  ${path} (${meta.description.length})`)
+      .join('\n')}`,
+  )
+
 for (const page of pages) {
   const file = join(clientDir, fileFor(page.path))
   await mkdir(dirname(file), { recursive: true })
