@@ -23,7 +23,9 @@ export const LanguageToggle = () => {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        aria-label={t('language.label')}
+        // The name includes the visible code (EN, TR…) so voice-control users
+        // can say what they see.
+        aria-label={`${t('language.label')}: ${current.toUpperCase()}`}
         aria-haspopup="menu"
         aria-expanded={open}
         title={t('language.label')}
