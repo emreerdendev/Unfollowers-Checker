@@ -2,6 +2,7 @@
 // prerender.mjs. Each one shows the page's own heading, so links shared to
 // X / LinkedIn / Reddit preview what the page is about. Text is laid out by
 // satori (to SVG paths) and rasterised by resvg — no browser needed.
+import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { createRequire } from 'node:module'
@@ -104,6 +105,9 @@ const card = ({ heading, url }, logo, grid) =>
 /**
  * Render one share image per page into `clientDir`. Each page's
  * `meta.image` is an absolute URL whose path (/og/<key>.png) is the file.
+ * Returns each image's path with a short hash of its bytes, so the page can
+ * link to it as /og/<key>.png?v=<hash>: X, LinkedIn and Facebook cache a
+ * share image by URL, and a changed image needs a new one to show up.
  */
 export const generateOgImages = async (pages, clientDir, publicDir) => {
   const [regular, bold, regularExt, boldExt, logoSvg] = await Promise.all([
@@ -123,10 +127,10 @@ export const generateOgImages = async (pages, clientDir, publicDir) => {
   const logo = `data:image/svg+xml;base64,${logoSvg.toString('base64')}`
   const grid = gridBackground()
 
-  let count = 0
+  const versions = new Map()
   for (const { meta } of pages) {
     const path = new URL(meta.image).pathname
-    if (!path.startsWith('/og/')) continue // e.g. the 404 page uses the default
+    if (!path.startsWith('/og/') || versions.has(path)) continue // e.g. the 404 page uses the default
     const svg = await satori(card(meta, logo, grid), {
       width: WIDTH,
       height: HEIGHT,
@@ -138,7 +142,10 @@ export const generateOgImages = async (pages, clientDir, publicDir) => {
     const file = join(clientDir, path)
     await mkdir(dirname(file), { recursive: true })
     await writeFile(file, png)
-    count++
+    versions.set(
+      path,
+      createHash('sha256').update(png).digest('hex').slice(0, 10),
+    )
   }
-  return count
+  return versions
 }

@@ -128,6 +128,20 @@ if (tooLong.length)
       .join('\n')}`,
   )
 
+// A share image per page, drawn first so each page can link to its image
+// with a content hash (/og/<key>.png?v=<hash>), in og:image, twitter:image
+// and the JSON-LD.
+const versions = await generateOgImages(pages, clientDir, join(root, 'public'))
+for (const { meta } of pages) {
+  const version = versions.get(new URL(meta.image).pathname)
+  if (!version) continue
+  const image = `${meta.image}?v=${version}`
+  meta.jsonLd = JSON.parse(
+    JSON.stringify(meta.jsonLd).replaceAll(`"${meta.image}"`, `"${image}"`),
+  )
+  meta.image = image
+}
+
 for (const page of pages) {
   const file = join(clientDir, fileFor(page.path))
   await mkdir(dirname(file), { recursive: true })
@@ -153,10 +167,7 @@ await writeFile(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
 )
 
-// 4. A share image per page.
-const images = await generateOgImages(pages, clientDir, join(root, 'public'))
-
-// 5. Cache the built assets for good: their names carry a content hash. One
+// 4. Cache the built assets for good: their names carry a content hash. One
 // rule per file rather than /assets/*, which would also match a missing file
 // and have browsers keep its 404 for a year.
 const assets = await readdir(join(clientDir, 'assets'))
@@ -171,5 +182,5 @@ await appendFile(
 )
 
 console.log(
-  `prerender: ${pages.length} pages (incl. 404) + ${images} share images + sitemap.xml (${SITE_URL})`,
+  `prerender: ${pages.length} pages (incl. 404) + ${versions.size} share images + sitemap.xml (${SITE_URL})`,
 )
