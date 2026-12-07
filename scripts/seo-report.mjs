@@ -154,28 +154,30 @@ const google = async () => {
       dataState: 'all',
       ...body,
     })
-  const [totals, queries, pages, countries, longTail] = await Promise.all([
-    search({}),
-    search({ dimensions: ['query'], rowLimit: 25 }),
-    search({ dimensions: ['page'], rowLimit: 25 }),
-    search({ dimensions: ['country'], rowLimit: 8 }),
-    search({
-      dimensions: ['query'],
-      rowLimit: 25,
-      dimensionFilterGroups: [
-        {
-          filters: [
-            {
-              dimension: 'query',
-              operator: 'includingRegex',
-              expression: '^(\\S+\\s){4,}\\S+$',
-            },
-          ],
-        },
-      ],
-    }),
-  ])
-  report.search = { totals, queries, pages, countries, longTail }
+  const [totals, queries, pages, countries, longTail, pairs] =
+    await Promise.all([
+      search({}),
+      search({ dimensions: ['query'], rowLimit: 25 }),
+      search({ dimensions: ['page'], rowLimit: 25 }),
+      search({ dimensions: ['country'], rowLimit: 8 }),
+      search({
+        dimensions: ['query'],
+        rowLimit: 25,
+        dimensionFilterGroups: [
+          {
+            filters: [
+              {
+                dimension: 'query',
+                operator: 'includingRegex',
+                expression: '^(\\S+\\s){4,}\\S+$',
+              },
+            ],
+          },
+        ],
+      }),
+      search({ dimensions: ['page', 'query'], rowLimit: 1000 }),
+    ])
+  report.search = { totals, queries, pages, countries, longTail, pairs }
   const fmt = (r) => ({
     key: r.keys?.[0]?.replace(SITE, '') ?? '',
     clicks: r.clicks,
@@ -205,6 +207,20 @@ const google = async () => {
   table((pages.rows ?? []).map(fmt), cols(48))
   heading('Countries')
   table((countries.rows ?? []).map(fmt), cols(6))
+  // Seen but not clicked: the title/description doesn't match what was
+  // searched, or the page ranks too low to be seen.
+  heading('Seen, not clicked (page ← query)')
+  table(
+    (pairs.rows ?? [])
+      .filter((r) => r.clicks === 0)
+      .sort((a, b) => b.impressions - a.impressions)
+      .slice(0, 30)
+      .map((r) => ({
+        ...fmt(r),
+        key: `${r.keys[0].replace(SITE, '')} ← ${r.keys[1]}`.slice(0, 90),
+      })),
+    cols(90),
+  )
 
   // Index status of every sitemap URL (URL Inspection API: 2,000 a day).
   const index = await fetch(`${SITE}/sitemap.xml`).then((r) => r.text())
