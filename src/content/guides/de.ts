@@ -228,11 +228,11 @@ export const de: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: 'Instagram „Aktion blockiert“: Wie lange es dauert und was hilft',
+    title: 'Instagram Aktion blockiert: Wie lange dauert es?',
     description:
-      'Wie lange eine Aktionssperre auf Instagram meist dauert, warum sie passiert, was hilft – und wie du sie beim Aufräumen deiner Following-Liste vermeidest.',
+      'Wie lange eine Aktionssperre auf Instagram meist dauert, warum sie passiert, ob sie sich früher aufheben lässt und wie du sie beim Entfolgen vermeidest.',
     published: '2026-11-13',
-    updated: '2026-11-30',
+    updated: '2026-12-07',
     platform: 'instagram',
     sections: [
       {
@@ -251,9 +251,25 @@ export const de: Guide[] = [
         ],
       },
       {
+        heading: 'Diese Meldungen kannst du sehen',
+        bullets: [
+          '„Aktion blockiert“ oder „Versuche es später erneut“: Instagram hat eine Art von Aktion, etwa Folgen oder Liken, für eine Weile pausiert. Alles andere funktioniert weiter.',
+          '„Wir schränken bestimmte Aktivitäten ein, um unsere Gemeinschaft zu schützen“: dieselbe Art vorübergehender Grenze, die erscheint, wenn die Aktivität automatisiert oder nach Spam aussah.',
+          'Eine Meldung, dass dein Konto gesperrt oder deaktiviert wurde, ist etwas anderes: Das ist keine Aktionssperre, und Warten hebt sie nicht auf. Folge dann den Schritten in dieser Meldung.',
+        ],
+      },
+      {
         heading: 'Wie lange es dauert',
         paragraphs: [
-          'Instagram veröffentlicht keine genauen Limits oder Zeiträume. Die meisten Sperren werden innerhalb von Stunden bis zu ein paar Tagen aufgehoben. Wer es während der Sperre weiter versucht, verlängert sie eher.',
+          'Instagram veröffentlicht keine genauen Limits oder Zeiträume. Die meisten Sperren werden innerhalb weniger Stunden bis zu ein paar Tagen aufgehoben.',
+          'Wird dasselbe Konto kurz danach erneut gesperrt, kann die nächste Sperre länger dauern. Wer es während der Sperre weiter versucht, verlängert die Wartezeit eher.',
+        ],
+      },
+      {
+        heading: 'Lässt sich die Sperre früher aufheben?',
+        paragraphs: [
+          'Eigentlich nicht: Keine Einstellung und kein Knopf hebt sie auf. Die App neu zu installieren, dich ab- und wieder anzumelden oder das Netzwerk zu wechseln, setzt sie ebenfalls nicht zurück, denn die Grenze gilt für dein Konto, nicht für dein Handy.',
+          'Was hilft: Instagram keinen neuen Grund geben, sie beizubehalten. Stoppe die blockierte Aktion, entferne Apps, die du nicht nutzt, und nutze das Konto ein, zwei Tage ganz normal (scrollen, posten, Nachrichten beantworten), bevor du wieder folgst oder entfolgst.',
         ],
       },
       {
@@ -261,9 +277,17 @@ export const de: Guide[] = [
         steps: [
           'Stoppe die blockierte Aktion und versuche es nicht immer wieder.',
           'Warte – gib dem Ganzen mindestens einen Tag, bevor du es erneut versuchst.',
+          'Öffne Einstellungen und Aktivität → Kontostatus und sieh nach, ob Instagram noch etwas anderes an deinem Konto eingeschränkt hat.',
           'Prüfe Einstellungen → Apps und Websites und entferne jede App, die du nicht kennst oder nicht mehr nutzt.',
           'Wenn du glaubst, dass jemand anderes dein Konto genutzt hat, ändere dein Passwort und aktiviere die Zwei-Faktor-Authentifizierung.',
           'Wenn du meinst, dass es sich um einen Fehler handelt, kannst du das Instagram direkt im Dialog mitteilen.',
+        ],
+      },
+      {
+        heading: 'Wenn es länger als ein paar Tage dauert',
+        paragraphs: [
+          'Such im Kontostatus nach einem Grund und prüfe, dass kein Gerät angemeldet ist, das du nicht kennst: Kontenübersicht → Passwort und Sicherheit → Wo du angemeldet bist.',
+          'Wenn nichts davon es erklärt, melde es über Einstellungen und Aktivität → Hilfe → Ein Problem melden und lass die blockierte Aktion pausiert, bis die Sperre aufgehoben ist.',
         ],
       },
       {

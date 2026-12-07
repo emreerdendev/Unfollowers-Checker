@@ -228,11 +228,11 @@ export const tr: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: 'Instagram “İşlem Engellendi” Hatası: Ne Kadar Sürer, Ne Yapmalı?',
+    title: 'Instagram İşlem Engellendi: Ne Kadar Sürer?',
     description:
-      'Instagram işlem engeli (action blocked) genelde ne kadar sürer, neden olur, ne işe yarar ve takip listeni temizlerken bundan nasıl kaçınırsın?',
+      'Instagram işlem engeli (action blocked) genelde ne kadar sürer, neden olur, daha erken kaldırılabilir mi ve takipten çıkarken bundan nasıl kaçınırsın?',
     published: '2026-11-13',
-    updated: '2026-11-30',
+    updated: '2026-12-07',
     platform: 'instagram',
     sections: [
       {
@@ -251,9 +251,25 @@ export const tr: Guide[] = [
         ],
       },
       {
+        heading: 'Karşına çıkabilecek mesajlar',
+        bullets: [
+          '“İşlem engellendi” ya da “Daha sonra tekrar dene”: Instagram takip etme ya da beğenme gibi tek bir işlemi bir süreliğine durdurmuştur. Geri kalan her şey çalışmaya devam eder.',
+          '“Topluluğumuzu korumak için belirli etkinlikleri kısıtlıyoruz”: aynı türden geçici bir sınırdır; hareketlerin otomatik ya da spam gibi göründüğünde çıkar.',
+          'Hesabının askıya alındığını ya da devre dışı bırakıldığını söyleyen bir bildirim başka bir şeydir: işlem engeli değildir ve beklemek onu kaldırmaz. Bu durumda bildirimdeki adımları izle.',
+        ],
+      },
+      {
         heading: 'Ne kadar sürer?',
         paragraphs: [
-          'Instagram kesin sınırları veya süreleri açıklamaz. Çoğu engel birkaç saat ile birkaç gün içinde kalkar. Engelliyken tekrar denemek genelde süreyi uzatır.',
+          'Instagram kesin sınırları veya süreleri açıklamaz. Çoğu engel birkaç saat ile birkaç gün içinde kalkar.',
+          'Aynı hesap kısa süre sonra yeniden engellenirse sonraki engel daha uzun sürebilir. Engelliyken tekrar denemek de beklemeyi genelde uzatır.',
+        ],
+      },
+      {
+        heading: 'Daha erken kaldırılabilir mi?',
+        paragraphs: [
+          'Pek değil: engeli kaldıran bir ayar ya da düğme yok. Uygulamayı silip yeniden yüklemek, çıkış yapıp yeniden girmek ya da başka bir ağa geçmek de onu sıfırlamaz; çünkü sınır telefonuna değil hesabına konmuştur.',
+          'İşe yarayan, Instagram’a engeli sürdürmesi için yeni bir neden vermemektir: engellenen işlemi bırak, kullanmadığın uygulamaları kaldır ve yeniden takip etmeden ya da takipten çıkmadan önce bir iki gün hesabını normal kullan (gezin, paylaşım yap, mesajlara cevap ver).',
         ],
       },
       {
@@ -261,9 +277,17 @@ export const tr: Guide[] = [
         steps: [
           'Engellenen işlemi bırak ve tekrar tekrar denemeye devam etme.',
           'Bekle; yeniden denemeden önce en az bir gün geçmesine izin ver.',
+          'Ayarlar ve hareketler → Hesap durumu bölümünü aç; Instagram’ın hesabında başka bir şeyi kısıtlayıp kısıtlamadığına bak.',
           'Ayarlar → Uygulamalar ve internet siteleri bölümüne bak; tanımadığın ya da artık kullanmadığın uygulamaları kaldır.',
           'Hesabını başka birinin kullandığını düşünüyorsan şifreni değiştir ve iki faktörlü kimlik doğrulamayı aç.',
           'Mesaj bunun bir hata olduğunu söylüyorsa, bunu Instagram’a aynı pencereden bildirebilirsin.',
+        ],
+      },
+      {
+        heading: 'Birkaç günden uzun sürerse',
+        paragraphs: [
+          'Hesap durumunda bir neden görünüyor mu bak ve tanımadığın bir cihazda oturumun açık olmadığından emin ol: Hesaplar Merkezi → Şifre ve güvenlik → Giriş yaptığın yerler.',
+          'Hiçbiri açıklamıyorsa durumu Ayarlar ve hareketler → Yardım → Bir sorun bildir yoluyla bildir ve engel kalkana kadar engellenen işlemi beklet.',
         ],
       },
       {

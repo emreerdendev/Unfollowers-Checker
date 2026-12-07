@@ -229,11 +229,11 @@ export const fr: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: 'Instagram « Action bloquée » : combien de temps et que faire',
+    title: 'Action bloquée sur Instagram : combien de temps ?',
     description:
-      'Combien de temps dure en général un blocage d’action Instagram, pourquoi il arrive, ce qui aide, et comment l’éviter en triant vos abonnements.',
+      'Combien de temps dure en général un blocage d’action Instagram, pourquoi il arrive, peut-on le lever plus vite et comment l’éviter en vous désabonnant.',
     published: '2026-11-13',
-    updated: '2026-11-30',
+    updated: '2026-12-07',
     platform: 'instagram',
     sections: [
       {
@@ -252,9 +252,25 @@ export const fr: Guide[] = [
         ],
       },
       {
+        heading: 'Les messages que vous pouvez voir',
+        bullets: [
+          '« Action bloquée » ou « Réessayez plus tard » : Instagram a suspendu un type d’action, comme s’abonner ou aimer, pendant un temps. Tout le reste fonctionne normalement.',
+          '« Nous limitons certaines activités pour protéger notre communauté » : le même type de limite temporaire, affiché quand l’activité semblait automatisée ou indésirable.',
+          'Un avis indiquant que votre compte est suspendu ou désactivé est autre chose : ce n’est pas un blocage d’action, et attendre ne le lèvera pas. Suivez alors les étapes indiquées dans cet avis.',
+        ],
+      },
+      {
         heading: 'Combien de temps cela dure',
         paragraphs: [
-          'Instagram ne publie ni limites ni durées exactes. La plupart des blocages sont levés en quelques heures à quelques jours. Réessayer pendant le blocage tend à le prolonger.',
+          'Instagram ne publie ni limites ni durées exactes. La plupart des blocages sont levés en quelques heures à quelques jours.',
+          'Si le même compte est de nouveau bloqué peu après, le blocage suivant peut durer plus longtemps. Réessayer pendant le blocage tend aussi à prolonger l’attente.',
+        ],
+      },
+      {
+        heading: 'Peut-on le lever plus vite ?',
+        paragraphs: [
+          'Pas vraiment : aucun réglage ni bouton ne le supprime. Réinstaller l’application, vous déconnecter puis vous reconnecter ou changer de réseau ne le réinitialise pas non plus, car la limite porte sur votre compte, pas sur votre téléphone.',
+          'Ce qui aide, c’est de ne pas donner à Instagram de nouvelle raison de le maintenir : arrêtez l’action bloquée, supprimez les applications que vous n’utilisez pas et utilisez le compte normalement (faire défiler, publier, répondre aux messages) pendant un ou deux jours avant de vous abonner ou de vous désabonner à nouveau.',
         ],
       },
       {
@@ -262,9 +278,17 @@ export const fr: Guide[] = [
         steps: [
           'Arrêtez l’action qui a été bloquée, et ne continuez pas à la réessayer.',
           'Patientez : laissez passer au moins un jour avant de réessayer.',
+          'Ouvrez Paramètres et activité → Statut du compte pour voir si Instagram a limité autre chose sur votre compte.',
           'Consultez Paramètres → Applications et sites web, et supprimez toute application que vous ne reconnaissez pas ou n’utilisez plus.',
           'Si vous pensez que quelqu’un d’autre a utilisé votre compte, changez votre mot de passe et activez l’authentification à deux facteurs.',
           'Si le message indique qu’il s’agit d’une erreur, vous pouvez le signaler à Instagram depuis la fenêtre affichée.',
+        ],
+      },
+      {
+        heading: 'Si cela dure plus de quelques jours',
+        paragraphs: [
+          'Cherchez une raison dans le Statut du compte et vérifiez qu’aucun appareil inconnu n’est connecté : Espace Comptes → Mot de passe et sécurité → Où vous êtes connecté(e).',
+          'Si rien ne l’explique, signalez-le via Paramètres et activité → Aide → Signaler un problème, et gardez l’action bloquée en pause jusqu’à la levée du blocage.',
         ],
       },
       {

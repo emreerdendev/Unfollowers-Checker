@@ -27,7 +27,7 @@ Available in English, Turkish, German, French and Spanish (e.g. /tr/guides/…).
 
 - [How to See Who Doesn't Follow You Back on Instagram](https://unfollowerschecker.com/guides/see-who-unfollowed-you-on-instagram)
 - [Are Instagram Unfollower Apps Safe? What to Check First](https://unfollowerschecker.com/guides/are-instagram-unfollower-apps-safe)
-- [Instagram "Action Blocked": How Long It Lasts and What to Do](https://unfollowerschecker.com/guides/instagram-action-blocked)
+- [Instagram Action Blocked: How Long It Lasts](https://unfollowerschecker.com/guides/instagram-action-blocked)
 - [How to Find Who Doesn't Follow You Back on Bluesky](https://unfollowerschecker.com/guides/bluesky-who-doesnt-follow-you-back)
 - [How to See Who Doesn't Follow You Back on GitHub](https://unfollowerschecker.com/guides/github-who-doesnt-follow-you-back)
 - [How to See Who Doesn't Follow You Back on GitLab](https://unfollowerschecker.com/guides/gitlab-who-doesnt-follow-you-back)

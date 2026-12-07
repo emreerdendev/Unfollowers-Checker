@@ -228,11 +228,11 @@ export const en: Guide[] = [
   },
   {
     slug: 'instagram-action-blocked',
-    title: 'Instagram “Action Blocked”: How Long It Lasts and What to Do',
+    title: 'Instagram Action Blocked: How Long It Lasts',
     description:
-      'How long an Instagram action block usually lasts, why it happens, what helps — and how to avoid it when you clean up your following list.',
+      'How long an Instagram action block usually lasts, why it happens, whether you can lift it sooner, and how to avoid it when you unfollow.',
     published: '2026-11-13',
-    updated: '2026-11-30',
+    updated: '2026-12-07',
     platform: 'instagram',
     sections: [
       {
@@ -251,9 +251,25 @@ export const en: Guide[] = [
         ],
       },
       {
+        heading: 'The messages you might see',
+        bullets: [
+          '“Action Blocked” or “Try Again Later”: Instagram has paused one kind of action, such as following or liking, for a while. Everything else keeps working.',
+          '“We restrict certain activity to protect our community”: the same kind of temporary limit, shown when the activity looked automated or spammy.',
+          'A notice that your account is suspended or disabled is something else: it isn’t an action block, and waiting won’t lift it. Follow the steps in that notice instead.',
+        ],
+      },
+      {
         heading: 'How long it lasts',
         paragraphs: [
-          'Instagram doesn’t publish exact limits or durations. Most blocks lift within hours to a few days. Retrying while blocked tends to make it last longer.',
+          'Instagram doesn’t publish exact limits or durations. Most blocks lift within a few hours to a few days.',
+          'If the same account is blocked again soon after, the next block can last longer. Retrying while blocked also tends to make the wait longer.',
+        ],
+      },
+      {
+        heading: 'Can you lift it sooner?',
+        paragraphs: [
+          'Not really: no setting or button removes it. Reinstalling the app, signing out and back in, or switching networks doesn’t reset it either, because the limit is on your account, not your phone.',
+          'What helps is giving Instagram no new reason to keep it: stop the blocked action, remove apps you don’t use, and use the account normally (scrolling, posting, replying to messages) for a day or two before you follow or unfollow again.',
         ],
       },
       {
@@ -261,9 +277,17 @@ export const en: Guide[] = [
         steps: [
           'Stop the action that was blocked, and don’t keep retrying it.',
           'Wait — give it at least a day before trying again.',
+          'Open Settings and activity → Account Status to see whether Instagram has limited anything else on your account.',
           'Check Settings → Apps and websites, and remove any app you don’t recognise or no longer use.',
           'If you think someone else used your account, change your password and turn on two-factor authentication.',
           'If the message says it was a mistake, you can tell Instagram from the dialog.',
+        ],
+      },
+      {
+        heading: 'If it lasts more than a few days',
+        paragraphs: [
+          'Look for a reason in Account Status, and make sure no device you don’t recognise is signed in: Accounts Center → Password and security → Where you’re logged in.',
+          'If nothing explains it, report it from Settings and activity → Help → Report a problem, and keep the blocked action paused until the block lifts.',
         ],
       },
       {
