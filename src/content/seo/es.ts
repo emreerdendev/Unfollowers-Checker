@@ -114,7 +114,7 @@ export const es: SeoContent = {
     },
     instagram: {
       updated: '2026-11-30',
-      title: 'Unfollowers de Instagram — Gratis y sin contraseña',
+      title: 'Quién no te sigue en Instagram (script de GitHub)',
       description:
         'Mira quién no te sigue en Instagram con un script de código abierto en GitHub. Funciona en tu propia sesión: sin contraseña, sin app y sin servidores.',
       heading: 'Mira quién no te sigue de vuelta en Instagram',

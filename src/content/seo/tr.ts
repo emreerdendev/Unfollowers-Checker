@@ -114,7 +114,7 @@ export const tr: SeoContent = {
     },
     instagram: {
       updated: '2026-11-30',
-      title: 'Instagram Takip Etmeyenler — Ücretsiz, Şifresiz Kontrol',
+      title: 'Instagram Takip Etmeyenleri Bulma Kodu (Ücretsiz)',
       description:
         'Ücretsiz Instagram takip etmeyenleri bulma kodu: seni geri takip etmeyenleri gör, toplu takipten çık. Şifre yok, uygulama yok, sunucuya veri gitmez.',
       heading: 'Instagram’da seni geri takip etmeyenleri gör',
@@ -147,7 +147,7 @@ export const tr: SeoContent = {
       ],
     },
     twitter: {
-      title: 'X (Twitter) Takip Etmeyenler — Geri Takip Etmeyenleri Bul',
+      title: 'Twitter’da (X) Takip Etmeyenleri Bul — Ücretsiz',
       description:
         'Resmi X veri arşivinle X’te (Twitter) seni geri takip etmeyenleri bul. Karşılaştırma tarayıcında yapılır, dosyaların cihazından hiç çıkmaz.',
       heading: 'X’te (Twitter) seni geri takip etmeyenleri gör',
