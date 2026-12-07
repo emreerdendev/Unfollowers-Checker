@@ -236,7 +236,7 @@ export const InstagramGuide = () => {
             title={t('instagram.bmButton')}
             onClick={(event) => event.preventDefault()}
             draggable
-            className={`inline-flex cursor-grab items-center gap-1.5 rounded-lg border border-brand-500/40 bg-brand-500/10 px-3 py-1.5 text-sm font-medium text-brand-400 select-none active:cursor-grabbing ${
+            className={`inline-flex cursor-grab items-center gap-1.5 rounded-lg border border-brand-500/40 bg-brand-500/10 px-3 py-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 select-none active:cursor-grabbing ${
               code ? '' : 'pointer-events-none opacity-50'
             }`}
           >

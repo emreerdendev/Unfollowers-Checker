@@ -255,7 +255,7 @@ export const Footer = ({ page }: { page: Page }) => {
               </PageLink>
             </div>
 
-            <p className="text-fg-muted/80 max-w-md text-center text-xs">
+            <p className="text-fg-muted max-w-md text-center text-xs">
               {t('footer.disclaimer')}
             </p>
 

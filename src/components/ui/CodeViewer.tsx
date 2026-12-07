@@ -5,9 +5,9 @@ import { useMemo, type ReactNode } from 'react'
  * darker light-theme shade and a brighter dark-theme one.
  */
 const TOKEN_CLASS = {
-  comment: 'text-fg-muted/70 italic',
+  comment: 'text-fg-muted italic',
   string: 'text-emerald-700 dark:text-emerald-400',
-  keyword: 'text-pink-600 dark:text-pink-400',
+  keyword: 'text-pink-700 dark:text-pink-400',
   number: 'text-amber-700 dark:text-amber-400',
 } as const
 type TokenKind = keyof typeof TOKEN_CLASS
