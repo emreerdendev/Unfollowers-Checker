@@ -7,6 +7,7 @@ import type { SelectorTab } from '../platforms'
  *   /instagram             a platform page (English)
  *   /tr, /tr/instagram     the same pages in another language
  *   /faq                   frequently asked questions
+ *   /about                 what the tool is and isn't
  *   /guides, /guides/:slug long-form guides
  *   /changelog             release notes (English only, unprefixed)
  *   anything else          not found (served as 404.html with a 404 status)
@@ -40,6 +41,7 @@ export type Page =
   | { kind: 'home' }
   | { kind: 'platform'; tab: SelectorTab }
   | { kind: 'faq' }
+  | { kind: 'about' }
   | { kind: 'guides' }
   | { kind: 'guide'; slug: string }
   | { kind: 'changelog' }
@@ -83,6 +85,7 @@ export const parsePath = (
   if (third) return route({ kind: 'notFound' })
   if (!first) return route({ kind: 'home' })
   if (first === 'faq' && !second) return route({ kind: 'faq' })
+  if (first === 'about' && !second) return route({ kind: 'about' })
   if (first === 'changelog' && !second && !explicitLang)
     return route({ kind: 'changelog' })
   if (first === 'guides') {
@@ -109,6 +112,8 @@ export function pathFor(lang: Lang, page: Page): string | null {
       return `${prefix}/${TAB_SLUGS[page.tab]}`
     case 'faq':
       return `${prefix}/faq`
+    case 'about':
+      return `${prefix}/about`
     case 'guides':
       return `${prefix}/guides`
     case 'guide':

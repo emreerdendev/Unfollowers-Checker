@@ -6,19 +6,50 @@ import { sourcesFor } from '../../content/guides/sources'
 import { PERSON } from '../../seo/meta'
 import { TAB_META } from '../../platforms'
 import type { Lang } from '../../lib/routes'
+import type { GuideSection } from '../../content/guides/types'
 import { ArrowLink } from './ArrowLink'
 import { PageLink } from './PageLink'
 import { Breadcrumbs } from '../pages/Breadcrumbs'
-
-const formatDate = (lang: Lang, iso: string) =>
-  new Intl.DateTimeFormat(lang, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(iso))
+import { formatDate } from './formatDate'
 
 /** List of every guide in the language. */
+/** Headings, paragraphs, steps and bullets of a guide (or the About page). */
+export const ContentSections = ({ sections }: { sections: GuideSection[] }) => (
+  <>
+    {sections.map((section, index) => (
+      <section key={section.heading ?? index} className="space-y-3">
+        {section.heading && (
+          <h2 className="text-fg text-lg font-semibold tracking-tight">
+            {section.heading}
+          </h2>
+        )}
+        {section.paragraphs?.map((paragraph) => (
+          <p
+            key={paragraph}
+            className="text-fg-muted leading-relaxed wrap-break-word"
+          >
+            {paragraph}
+          </p>
+        ))}
+        {section.steps && (
+          <ol className="text-fg-muted marker:text-brand-400 list-decimal space-y-2 pl-5 leading-relaxed">
+            {section.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        )}
+        {section.bullets && (
+          <ul className="text-fg-muted marker:text-brand-400 list-disc space-y-2 pl-5 leading-relaxed">
+            {section.bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </>
+)
+
 export const GuidesIndex = ({ lang }: { lang: Lang }) => {
   const copy = seoFor(lang).guides
   return (
@@ -120,37 +151,7 @@ export const GuideArticle = ({ lang, slug }: { lang: Lang; slug: string }) => {
         )}
       </div>
 
-      {guide.sections.map((section, index) => (
-        <section key={section.heading ?? index} className="space-y-3">
-          {section.heading && (
-            <h2 className="text-fg text-lg font-semibold tracking-tight">
-              {section.heading}
-            </h2>
-          )}
-          {section.paragraphs?.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-fg-muted leading-relaxed wrap-break-word"
-            >
-              {paragraph}
-            </p>
-          ))}
-          {section.steps && (
-            <ol className="text-fg-muted marker:text-brand-400 list-decimal space-y-2 pl-5 leading-relaxed">
-              {section.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          )}
-          {section.bullets && (
-            <ul className="text-fg-muted marker:text-brand-400 list-disc space-y-2 pl-5 leading-relaxed">
-              {section.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
+      <ContentSections sections={guide.sections} />
 
       {sources.length > 0 && (
         <section aria-labelledby="guide-sources" className="space-y-3">

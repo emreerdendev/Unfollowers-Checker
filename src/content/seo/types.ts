@@ -1,4 +1,5 @@
 import type { SelectorTab } from '../../platforms'
+import type { GuideSection } from '../guides/types'
 
 export interface Faq {
   q: string
@@ -33,6 +34,16 @@ export interface SeoContent {
     heading: string
     intro: string
     general: string
+  }
+  /** The About page: what the tool is, how it works, what it doesn't do. */
+  about: {
+    title: string
+    description: string
+    heading: string
+    intro: string
+    /** ISO date the About copy last changed. */
+    updated: string
+    sections: GuideSection[]
   }
   notFound: { title: string; body: string; backHome: string }
 }

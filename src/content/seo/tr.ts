@@ -206,6 +206,72 @@ export const tr: SeoContent = {
     general: 'Genel',
   },
 
+  about: {
+    title: 'Unfollowers Checker Hakkında: Ne Yapar, Nasıl Çalışır?',
+    description:
+      'Unfollowers Checker nedir, her platformda nasıl çalışır, ne yapmaz ve kim yapıyor? Ücretsiz, açık kaynak, hiçbir şey saklanmaz.',
+    heading: 'Unfollowers Checker hakkında',
+    intro:
+      'Unfollowers Checker; Instagram, X (Twitter), GitHub, Bluesky, GitLab ve Mastodon’da takip ettiğin ama seni geri takip etmeyen hesapları gösteren ücretsiz, açık kaynak bir araçtır.',
+    updated: '2026-12-13',
+    sections: [
+      {
+        heading: 'Kısaca',
+        bullets: [
+          'Ne: Web’de çalışan bir takip etmeyenleri bulma aracı. Yüklenecek bir şey ya da açılacak bir hesap yok.',
+          'Ücret: Ücretsiz; reklam, ücretli plan ya da sınır yok.',
+          'Diller: İngilizce, Türkçe, Almanca, Fransızca ve İspanyolca.',
+          'Kaynak kod: MIT lisansıyla açık kaynak, GitHub’da.',
+          'Bağımsız: Bu platformların hiçbiriyle bağlantılı değil.',
+          'Yapan: Emre Erden.',
+        ],
+      },
+      {
+        heading: 'Her platformda nasıl çalışır?',
+        bullets: [
+          'GitHub: Takipçi listelerini GitHub’ın herkese açık API’sinden okur; bu yüzden herhangi bir kullanıcı adı giriş yapmadan kontrol edilebilir. Kendi hesabından takipten çıkmak için GitHub ile giriş yap.',
+          'Bluesky: Herhangi bir kullanıcı adının herkese açık AT Protocol listelerini okur. Toplu takipten çıkmak için Bluesky’ın resmi OAuth girişini kullan.',
+          'GitLab: gitlab.com takip listelerini yalnızca giriş yapmış kullanıcılara verir; bu yüzden GitLab ile giriş yapıp kendi hesabını kontrol edersin.',
+          'Mastodon: Takip listelerini herkese açık gösteren her sunucudaki kullanici@sunucu adresleri için çalışır. Giriş yapıp takipten çıkmak şu an mastodon.social’da çalışır.',
+          'X (Twitter): X’in takipçi listeleri için ücretsiz bir API’si yok; bu yüzden sayfa, resmi X veri arşivindeki dosyaları tarayıcında karşılaştırır. Dosyalar cihazından hiç çıkmaz.',
+          'Instagram: Instagram’ın herkese açık takipçi API’si yok; bu yüzden açık kaynak bir kod, zaten giriş yapmış olduğun Instagram sekmesinde çalışır. Şifre yok, uygulama yok ve listeler sunucularımıza hiç ulaşmaz.',
+        ],
+      },
+      {
+        heading: 'Ne yapmaz?',
+        bullets: [
+          'Şifreni asla istemez. Giriş gereken yerde platformun resmi OAuth girişini kullanır.',
+          'Takipçi listelerini, kullanıcı adlarını ya da dosyaları saklamaz: Listeler o tek istek için alınır, karşılaştırılır ve döndürülür.',
+          'Geçmiş tutmaz ve biri seni takipten çıktığında bildirim göndermez. Yalnızca sen istediğinde kontrol eder.',
+          'Profilini kimin görüntülediğini göstermez: Bu platformların hiçbiri bu bilgiyi paylaşmaz.',
+          'Onayın olmadan kimseyi takipten çıkarmaz ve yalnızca kendi hesabında işlem yapar.',
+        ],
+      },
+      {
+        heading: 'Ne zaman doğru araç değil?',
+        bullets: [
+          'Biri seni takipten çıktığında otomatik bildirim istiyorsan: Araç yalnızca sen istediğinde kontrol eder ve ziyaretler arasında hiçbir şey saklamaz.',
+          'X’te arşivinle çalışır: Sonuç arşivi indirdiğin günün durumunu gösterir ve takipten çıkma işlemini X’te kendin yaparsın.',
+          'Takip listelerini gizleyen Mastodon hesapları karşılaştırılamaz.',
+          'Bazı platformlarda çok büyük hesaplar belirli bir sınıra kadar karşılaştırılır, bu yüzden sonuçları kısmi olabilir.',
+        ],
+      },
+      {
+        heading: 'Kim yapıyor?',
+        paragraphs: [
+          'Unfollowers Checker’ı Emre Erden geliştiriyor ve sürdürüyor. Kod GitHub’da herkese açık; orada okuyabilir, sorun bildirebilir ya da özellik önerebilirsin.',
+          'Proje reklamla ya da veri satarak değil, GitHub Sponsors ve Buy Me a Coffee desteğiyle sürüyor.',
+        ],
+      },
+      {
+        heading: 'Tek cümleyle',
+        bullets: [
+          'Doğru: “Instagram, X (Twitter), GitHub, Bluesky, GitLab ve Mastodon’da seni geri takip etmeyenleri gösteren ücretsiz, açık kaynak bir araç”.',
+          'Doğru değil: “yüklenen bir uygulama”, “geçmişini tutan bir takipçi izleyici” ya da “profilini kimin görüntülediğini gösteren bir yol”.',
+        ],
+      },
+    ],
+  },
   notFound: {
     title: 'Sayfa bulunamadı',
     body: 'Bu sayfa yok ya da taşınmış. Bunun yerine ana sayfadan bir platform seç.',

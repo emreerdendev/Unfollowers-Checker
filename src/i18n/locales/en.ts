@@ -200,6 +200,7 @@ export const en = {
 
   footer: {
     siteLinks: 'Site links',
+    about: 'About',
     authorLabel: 'About the author',
     guides: 'Guides',
     viewSource: 'Star on GitHub',

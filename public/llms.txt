@@ -17,6 +17,10 @@
 - [Instagram](https://unfollowerschecker.com/instagram): Instagram has no public follower API, so you paste a small open-source script into the browser console on instagram.com. It runs in your own session, lists who doesn't follow you back, and can unfollow selected accounts in batches with randomized delays, verifying each unfollow. Scans resume if interrupted. Needs a desktop browser.
 - [X (Twitter)](https://unfollowerschecker.com/x-twitter): X has no free follower API, so you upload following.js and follower.js from your official X data archive. The comparison runs entirely in the browser; files are never uploaded. Results link to each profile so you unfollow on X.
 
+## About
+
+- [About Unfollowers Checker](https://unfollowerschecker.com/about): what the tool is, how it works on each platform, what it doesn't do and who makes it.
+
 ## FAQ
 
 - [Frequently asked questions](https://unfollowerschecker.com/faq): general questions plus a section per platform (e.g. /faq#instagram).

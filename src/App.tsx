@@ -6,6 +6,7 @@ import { Footer } from './components/layout/Footer'
 import { Unfollowers } from './components/features/unfollowers/Unfollowers'
 import { AboutSection } from './components/pages/AboutSection'
 import { FaqPage } from './components/pages/FaqPage'
+import { AboutPage } from './components/pages/AboutPage'
 import { ChangelogPage } from './components/pages/ChangelogPage'
 import { NotFoundPage } from './components/pages/NotFoundPage'
 import { GuideArticle, GuidesIndex } from './components/seo/Guides'
@@ -170,6 +171,8 @@ function App() {
               <GuidesIndex lang={lang} />
             ) : page.kind === 'faq' ? (
               <FaqPage lang={lang} />
+            ) : page.kind === 'about' ? (
+              <AboutPage lang={lang} />
             ) : page.kind === 'changelog' ? (
               <ChangelogPage lang={lang} />
             ) : page.kind === 'notFound' ? (

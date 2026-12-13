@@ -43,6 +43,7 @@ const ALL_PAGES: NavigablePage[] = [
   { kind: 'home' },
   ...TAB_ORDER.map((tab) => ({ kind: 'platform', tab }) as const),
   { kind: 'faq' },
+  { kind: 'about' },
   { kind: 'guides' },
   ...GUIDE_SLUGS.map((slug) => ({ kind: 'guide', slug }) as const),
   { kind: 'changelog' },

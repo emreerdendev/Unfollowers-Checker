@@ -205,6 +205,72 @@ export const es: SeoContent = {
     general: 'General',
   },
 
+  about: {
+    title: 'Sobre Unfollowers Checker: qué es y cómo funciona',
+    description:
+      'Qué es Unfollowers Checker, cómo funciona en cada plataforma, qué no hace y quién lo hace. Gratis, de código abierto y sin guardar nada.',
+    heading: 'Sobre Unfollowers Checker',
+    intro:
+      'Unfollowers Checker es una herramienta gratuita y de código abierto que muestra a quién sigues que no te sigue de vuelta en Instagram, X (Twitter), GitHub, Bluesky, GitLab y Mastodon.',
+    updated: '2026-12-13',
+    sections: [
+      {
+        heading: 'En resumen',
+        bullets: [
+          'Qué es: un comprobador de unfollowers en la web. No hay nada que instalar ni cuenta que crear.',
+          'Precio: gratis, sin anuncios, sin plan de pago y sin límites.',
+          'Idiomas: inglés, turco, alemán, francés y español.',
+          'Código: de código abierto con licencia MIT, en GitHub.',
+          'Independiente: no está afiliado a ninguna de estas plataformas.',
+          'Autor: Emre Erden.',
+        ],
+      },
+      {
+        heading: 'Cómo funciona en cada plataforma',
+        bullets: [
+          'GitHub: lee las listas de seguidores con la API pública de GitHub, así que cualquier usuario se puede comprobar sin iniciar sesión. Inicia sesión con GitHub para dejar de seguir desde tu propia cuenta.',
+          'Bluesky: lee las listas públicas de AT Protocol de cualquier usuario. Inicia sesión con el OAuth oficial de Bluesky para dejar de seguir en bloque.',
+          'GitLab: gitlab.com solo da las listas de seguimiento a usuarios con sesión iniciada, así que inicias sesión con GitLab y compruebas tu propia cuenta.',
+          'Mastodon: funciona con identificadores usuario@instancia en cualquier instancia que muestre las listas públicamente. Iniciar sesión y dejar de seguir funcionan, por ahora, en mastodon.social.',
+          'X (Twitter): X no tiene una API gratuita para las listas de seguidores, así que la página compara los archivos de tu archivo oficial de X en tu navegador. Los archivos nunca salen de tu equipo.',
+          'Instagram: Instagram no tiene una API pública de seguidores, así que un script de código abierto se ejecuta en la pestaña de Instagram en la que ya tienes la sesión iniciada. Sin contraseña, sin app, y las listas nunca llegan a nuestros servidores.',
+        ],
+      },
+      {
+        heading: 'Qué no hace',
+        bullets: [
+          'Nunca pide tu contraseña. Cuando hace falta iniciar sesión, usa el OAuth oficial de la plataforma.',
+          'No guarda listas de seguidores, nombres de usuario ni archivos: las listas se obtienen, se comparan y se devuelven en esa única petición.',
+          'No guarda historial ni te avisa cuando alguien te deja de seguir. Comprueba cuando tú lo pides.',
+          'No muestra quién ha visto tu perfil: ninguna de estas plataformas comparte ese dato.',
+          'No deja de seguir a nadie sin tu confirmación y solo actúa sobre tu propia cuenta.',
+        ],
+      },
+      {
+        heading: 'Cuándo no es la herramienta adecuada',
+        bullets: [
+          'Quieres avisos automáticos cuando alguien te deja de seguir: comprueba solo cuando lo pides y no guarda nada entre visitas.',
+          'En X trabaja con tu archivo: el resultado refleja el día en que lo descargaste, y dejas de seguir en X tú mismo.',
+          'Las cuentas de Mastodon que ocultan sus seguidos no se pueden comparar.',
+          'En algunas plataformas, las cuentas muy grandes se comparan hasta un límite, por lo que sus resultados pueden ser parciales.',
+        ],
+      },
+      {
+        heading: 'Quién lo hace',
+        paragraphs: [
+          'Unfollowers Checker lo desarrolla y mantiene Emre Erden. El código es público en GitHub, donde puedes leerlo, informar de un problema o proponer una función.',
+          'Se sostiene con GitHub Sponsors y Buy Me a Coffee, no con anuncios ni vendiendo datos.',
+        ],
+      },
+      {
+        heading: 'En una frase',
+        bullets: [
+          'Correcto: “una herramienta gratuita y de código abierto para ver quién no te sigue de vuelta en Instagram, X (Twitter), GitHub, Bluesky, GitLab y Mastodon”.',
+          'Incorrecto: “una app que se instala”, “un rastreador de seguidores que guarda tu historial” o “una forma de ver quién ha visto tu perfil”.',
+        ],
+      },
+    ],
+  },
   notFound: {
     title: 'Página no encontrada',
     body: 'Esta página no existe o se ha movido. Elige una plataforma desde la página de inicio.',

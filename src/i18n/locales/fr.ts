@@ -209,6 +209,7 @@ export const fr: Translation = {
 
   footer: {
     siteLinks: 'Liens du site',
+    about: 'À propos',
     authorLabel: 'À propos de l’auteur',
     guides: 'Guides',
     viewSource: 'Ajouter une étoile sur GitHub',

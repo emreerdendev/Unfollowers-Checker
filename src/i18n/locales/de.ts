@@ -208,6 +208,7 @@ export const de: Translation = {
 
   footer: {
     siteLinks: 'Seitenlinks',
+    about: 'Über',
     authorLabel: 'Über den Autor',
     guides: 'Anleitungen',
     viewSource: 'Auf GitHub favorisieren',

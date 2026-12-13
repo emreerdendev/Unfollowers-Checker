@@ -8,6 +8,7 @@ import {
   Mail,
   CircleDot,
   History,
+  Info,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PrivacyDialog } from './PrivacyDialog'
@@ -224,6 +225,16 @@ export const Footer = ({ page }: { page: Page }) => {
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>{t('footer.privacy')}</span>
               </button>
+
+              <Dot />
+              <PageLink
+                lang={lang}
+                page={{ kind: 'about' }}
+                className={linkClass}
+              >
+                <Info className="h-4 w-4" aria-hidden="true" />
+                <span>{t('footer.about')}</span>
+              </PageLink>
 
               <Dot />
               <PageLink

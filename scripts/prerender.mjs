@@ -156,7 +156,7 @@ for (const page of pages) {
 const SITEMAPS = [
   { name: 'platforms', kinds: ['platform'] },
   { name: 'guides', kinds: ['guide'] },
-  { name: 'pages', kinds: ['home', 'faq', 'guides', 'changelog'] },
+  { name: 'pages', kinds: ['home', 'faq', 'about', 'guides', 'changelog'] },
 ]
 const indexable = pages.filter(({ indexable }) => indexable)
 const unsorted = indexable.filter(

@@ -205,6 +205,72 @@ export const fr: SeoContent = {
     general: 'Général',
   },
 
+  about: {
+    title: 'Unfollowers Checker : ce que c’est et comment ça marche',
+    description:
+      'Ce qu’est Unfollowers Checker, comment il fonctionne sur chaque plateforme, ce qu’il ne fait pas et qui le fait. Gratuit, open source, rien n’est stocké.',
+    heading: 'À propos d’Unfollowers Checker',
+    intro:
+      'Unfollowers Checker est un outil gratuit et open source qui montre les comptes que vous suivez et qui ne vous suivent pas en retour sur Instagram, X (Twitter), GitHub, Bluesky, GitLab et Mastodon.',
+    updated: '2026-12-13',
+    sections: [
+      {
+        heading: 'En bref',
+        bullets: [
+          'Quoi : un vérificateur d’unfollowers sur le web. Rien à installer, aucun compte à créer.',
+          'Prix : gratuit, sans publicité, sans offre payante et sans limite.',
+          'Langues : anglais, turc, allemand, français et espagnol.',
+          'Code source : open source sous licence MIT, sur GitHub.',
+          'Indépendant : sans lien avec aucune de ces plateformes.',
+          'Auteur : Emre Erden.',
+        ],
+      },
+      {
+        heading: 'Comment il fonctionne sur chaque plateforme',
+        bullets: [
+          'GitHub : lit les listes d’abonnés via l’API publique de GitHub, donc n’importe quel nom d’utilisateur peut être vérifié sans connexion. Connectez-vous avec GitHub pour vous désabonner depuis votre propre compte.',
+          'Bluesky : lit les listes publiques AT Protocol de n’importe quel identifiant. Connectez-vous avec l’OAuth officiel de Bluesky pour vous désabonner en masse.',
+          'GitLab : gitlab.com ne donne les listes d’abonnements qu’aux utilisateurs connectés ; vous vous connectez donc avec GitLab et vérifiez votre propre compte.',
+          'Mastodon : fonctionne pour les identifiants utilisateur@instance sur toute instance qui affiche publiquement les listes d’abonnements. La connexion et le désabonnement fonctionnent pour l’instant sur mastodon.social.',
+          'X (Twitter) : X n’a pas d’API gratuite pour les listes d’abonnés ; la page compare donc les fichiers de votre archive officielle X, dans votre navigateur. Les fichiers ne quittent jamais votre appareil.',
+          'Instagram : Instagram n’a pas d’API publique pour les abonnés ; un script open source s’exécute donc dans l’onglet Instagram où vous êtes déjà connecté. Pas de mot de passe, pas d’appli, et les listes n’atteignent jamais nos serveurs.',
+        ],
+      },
+      {
+        heading: 'Ce qu’il ne fait pas',
+        bullets: [
+          'Il ne demande jamais votre mot de passe. Quand une connexion est nécessaire, il utilise l’OAuth officiel de la plateforme.',
+          'Il ne stocke ni listes d’abonnés, ni noms d’utilisateur, ni fichiers : les listes sont récupérées, comparées et renvoyées pour cette seule requête.',
+          'Il ne garde pas d’historique et ne vous prévient pas quand quelqu’un se désabonne. Il vérifie quand vous le demandez.',
+          'Il ne montre pas qui a consulté votre profil : aucune de ces plateformes ne partage cette information.',
+          'Il ne désabonne personne sans votre confirmation et n’agit que sur votre propre compte.',
+        ],
+      },
+      {
+        heading: 'Quand ce n’est pas le bon outil',
+        bullets: [
+          'Vous voulez être prévenu automatiquement quand quelqu’un se désabonne : il vérifie à la demande et ne garde rien entre deux visites.',
+          'Sur X, il travaille à partir de votre archive : le résultat correspond au jour du téléchargement, et vous vous désabonnez vous-même sur X.',
+          'Les comptes Mastodon qui masquent leurs abonnements ne peuvent pas être comparés.',
+          'Sur certaines plateformes, les très gros comptes sont comparés jusqu’à une certaine limite ; leurs résultats peuvent donc être partiels.',
+        ],
+      },
+      {
+        heading: 'Qui le fait',
+        paragraphs: [
+          'Unfollowers Checker est développé et maintenu par Emre Erden. Le code est public sur GitHub, où vous pouvez le lire, signaler un problème ou proposer une fonctionnalité.',
+          'Le projet est soutenu par GitHub Sponsors et Buy Me a Coffee, pas par la publicité ni par la vente de données.',
+        ],
+      },
+      {
+        heading: 'En une phrase',
+        bullets: [
+          'Juste : « un outil gratuit et open source pour voir qui ne vous suit pas en retour sur Instagram, X (Twitter), GitHub, Bluesky, GitLab et Mastodon ».',
+          'Pas juste : « une application à installer », « un suivi d’abonnés qui garde votre historique » ou « un moyen de voir qui a consulté votre profil ».',
+        ],
+      },
+    ],
+  },
   notFound: {
     title: 'Page introuvable',
     body: 'Cette page n’existe pas ou a été déplacée. Choisissez plutôt une plateforme depuis l’accueil.',

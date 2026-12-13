@@ -5,6 +5,7 @@ import { HomeView } from '../components/pages/HomeView'
 import { PlatformHero } from '../components/pages/PlatformHero'
 import { AboutSection } from '../components/pages/AboutSection'
 import { FaqPage } from '../components/pages/FaqPage'
+import { AboutPage } from '../components/pages/AboutPage'
 import { ChangelogPage } from '../components/pages/ChangelogPage'
 import { NotFoundPage } from '../components/pages/NotFoundPage'
 import { GuideArticle, GuidesIndex } from '../components/seo/Guides'
@@ -55,6 +56,8 @@ export const StaticPage = ({ lang, page }: { lang: Lang; page: Page }) => {
           <GuidesIndex lang={lang} />
         ) : page.kind === 'faq' ? (
           <FaqPage lang={lang} />
+        ) : page.kind === 'about' ? (
+          <AboutPage lang={lang} />
         ) : page.kind === 'changelog' ? (
           <ChangelogPage lang={lang} />
         ) : page.kind === 'notFound' ? (

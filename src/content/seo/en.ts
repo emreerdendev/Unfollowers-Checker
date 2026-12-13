@@ -206,6 +206,72 @@ export const en: SeoContent = {
     general: 'General',
   },
 
+  about: {
+    title: 'About Unfollowers Checker: What It Is and How It Works',
+    description:
+      'What Unfollowers Checker is, how it works on each platform, what it doesn’t do and who makes it. Free, open source, nothing stored.',
+    heading: 'About Unfollowers Checker',
+    intro:
+      'Unfollowers Checker is a free, open-source tool that shows who you follow that doesn’t follow you back on Instagram, X (Twitter), GitHub, Bluesky, GitLab and Mastodon.',
+    updated: '2026-12-13',
+    sections: [
+      {
+        heading: 'In short',
+        bullets: [
+          'What it is: an unfollower checker that runs on the web. There’s nothing to install and no account to create.',
+          'Price: free, with no ads, no paid plan and no limits.',
+          'Languages: English, Turkish, German, French and Spanish.',
+          'Source code: open source under the MIT licence, on GitHub.',
+          'Independent: not affiliated with any of these platforms.',
+          'Made by: Emre Erden.',
+        ],
+      },
+      {
+        heading: 'How it works on each platform',
+        bullets: [
+          'GitHub: reads follower lists through GitHub’s public API, so any username can be checked without signing in. Sign in with GitHub to unfollow from your own account.',
+          'Bluesky: reads the public AT Protocol lists of any handle. Sign in with Bluesky’s official OAuth to unfollow in bulk.',
+          'GitLab: gitlab.com shares follow lists only with signed-in users, so you sign in with GitLab and check your own account.',
+          'Mastodon: works for user@instance handles on any instance that shows follow lists publicly. Signing in and unfollowing currently work on mastodon.social.',
+          'X (Twitter): X has no free API for follower lists, so the page compares the files in your official X data archive, in your browser. The files never leave your device.',
+          'Instagram: Instagram has no public follower API, so an open-source script runs in the Instagram tab you’re already signed in to. No password, no app, and the lists never reach our servers.',
+        ],
+      },
+      {
+        heading: 'What it doesn’t do',
+        bullets: [
+          'It never asks for your password. Where sign-in is needed, it uses the platform’s official OAuth.',
+          'It doesn’t store follower lists, usernames or files: lists are fetched, compared and returned for that one request.',
+          'It doesn’t keep a history or alert you when someone unfollows you. It checks when you ask.',
+          'It doesn’t show who viewed your profile: none of these platforms shares that.',
+          'It doesn’t unfollow anyone without your confirmation, and it only ever acts on your own account.',
+        ],
+      },
+      {
+        heading: 'When it isn’t the right tool',
+        bullets: [
+          'You want automatic alerts when someone unfollows you: it checks on demand and keeps nothing between visits.',
+          'On X, it works from your archive, so the result reflects the day you downloaded it, and you unfollow on X yourself.',
+          'Mastodon accounts that hide their follows can’t be compared.',
+          'On some platforms, very large accounts are compared up to a limit, so their results may be partial.',
+        ],
+      },
+      {
+        heading: 'Who makes it',
+        paragraphs: [
+          'Unfollowers Checker is built and maintained by Emre Erden. The code is public on GitHub, where you can read it, report a problem or suggest a feature.',
+          'It’s supported by GitHub Sponsors and Buy Me a Coffee, not by ads or by selling data.',
+        ],
+      },
+      {
+        heading: 'In one sentence',
+        bullets: [
+          'Accurate: “a free, open-source tool to see who doesn’t follow you back on Instagram, X (Twitter), GitHub, Bluesky, GitLab and Mastodon”.',
+          'Not accurate: “an app you install”, “a follower tracker that keeps your history” or “a way to see who viewed your profile”.',
+        ],
+      },
+    ],
+  },
   notFound: {
     title: 'Page not found',
     body: 'This page doesn’t exist or has moved. Pick a platform from the home page instead.',

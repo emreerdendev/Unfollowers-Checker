@@ -203,6 +203,7 @@ export const tr: Translation = {
 
   footer: {
     siteLinks: 'Site bağlantıları',
+    about: 'Hakkında',
     authorLabel: 'Geliştirici hakkında',
     guides: 'Rehberler',
     viewSource: 'GitHub’da yıldızla',

@@ -205,6 +205,72 @@ export const de: SeoContent = {
     general: 'Allgemein',
   },
 
+  about: {
+    title: 'Über Unfollowers Checker: Was es ist und kann',
+    description:
+      'Was Unfollowers Checker ist, wie es auf jeder Plattform funktioniert, was es nicht tut und wer es macht. Kostenlos, Open Source, nichts gespeichert.',
+    heading: 'Über Unfollowers Checker',
+    intro:
+      'Unfollowers Checker ist ein kostenloses Open-Source-Tool, das zeigt, wem du folgst, der dir nicht zurückfolgt – auf Instagram, X (Twitter), GitHub, Bluesky, GitLab und Mastodon.',
+    updated: '2026-12-13',
+    sections: [
+      {
+        heading: 'Kurz gesagt',
+        bullets: [
+          'Was: ein Unfollower-Checker im Web. Es gibt nichts zu installieren und kein Konto anzulegen.',
+          'Preis: kostenlos, ohne Werbung, ohne Bezahlplan und ohne Limits.',
+          'Sprachen: Englisch, Türkisch, Deutsch, Französisch und Spanisch.',
+          'Quellcode: Open Source unter der MIT-Lizenz, auf GitHub.',
+          'Unabhängig: mit keiner dieser Plattformen verbunden.',
+          'Von: Emre Erden.',
+        ],
+      },
+      {
+        heading: 'So funktioniert es auf jeder Plattform',
+        bullets: [
+          'GitHub: liest Follower-Listen über die öffentliche GitHub-API, daher lässt sich jeder Benutzername ohne Anmeldung prüfen. Melde dich mit GitHub an, um von deinem eigenen Konto aus zu entfolgen.',
+          'Bluesky: liest die öffentlichen AT-Protocol-Listen jedes Handles. Melde dich mit dem offiziellen Bluesky-OAuth an, um gesammelt zu entfolgen.',
+          'GitLab: gitlab.com gibt Follow-Listen nur an angemeldete Nutzer heraus, daher meldest du dich mit GitLab an und prüfst dein eigenes Konto.',
+          'Mastodon: funktioniert für user@instanz-Handles auf jeder Instanz, die Follow-Listen öffentlich zeigt. Anmelden und Entfolgen funktionieren derzeit auf mastodon.social.',
+          'X (Twitter): X hat keine kostenlose API für Follower-Listen, daher vergleicht die Seite die Dateien aus deinem offiziellen X-Datenarchiv in deinem Browser. Die Dateien verlassen dein Gerät nie.',
+          'Instagram: Instagram hat keine öffentliche Follower-API, daher läuft ein Open-Source-Skript in dem Instagram-Tab, in dem du bereits angemeldet bist. Kein Passwort, keine App, und die Listen erreichen nie unsere Server.',
+        ],
+      },
+      {
+        heading: 'Was es nicht tut',
+        bullets: [
+          'Es fragt nie nach deinem Passwort. Wo eine Anmeldung nötig ist, nutzt es das offizielle OAuth der Plattform.',
+          'Es speichert keine Follower-Listen, Benutzernamen oder Dateien: Die Listen werden für diese eine Anfrage abgerufen, verglichen und zurückgegeben.',
+          'Es führt keinen Verlauf und benachrichtigt dich nicht, wenn dir jemand entfolgt. Es prüft, wenn du es willst.',
+          'Es zeigt nicht, wer dein Profil angesehen hat: Keine dieser Plattformen gibt das heraus.',
+          'Es entfolgt niemandem ohne deine Bestätigung und handelt nur in deinem eigenen Konto.',
+        ],
+      },
+      {
+        heading: 'Wann es nicht das richtige Tool ist',
+        bullets: [
+          'Du willst automatische Hinweise, wenn dir jemand entfolgt: Es prüft nur auf Abruf und speichert zwischen Besuchen nichts.',
+          'Auf X arbeitet es mit deinem Archiv: Das Ergebnis zeigt den Stand vom Tag des Downloads, und entfolgen musst du selbst auf X.',
+          'Mastodon-Konten, die ihre Follows verbergen, lassen sich nicht vergleichen.',
+          'Auf manchen Plattformen werden sehr große Konten bis zu einer Grenze verglichen, ihre Ergebnisse können daher unvollständig sein.',
+        ],
+      },
+      {
+        heading: 'Wer es macht',
+        paragraphs: [
+          'Unfollowers Checker wird von Emre Erden entwickelt und gepflegt. Der Code ist öffentlich auf GitHub, wo du ihn lesen, ein Problem melden oder eine Funktion vorschlagen kannst.',
+          'Getragen wird das Projekt von GitHub Sponsors und Buy Me a Coffee, nicht von Werbung oder dem Verkauf von Daten.',
+        ],
+      },
+      {
+        heading: 'In einem Satz',
+        bullets: [
+          'Zutreffend: „ein kostenloses Open-Source-Tool, das zeigt, wer dir auf Instagram, X (Twitter), GitHub, Bluesky, GitLab und Mastodon nicht zurückfolgt“.',
+          'Nicht zutreffend: „eine App zum Installieren“, „ein Follower-Tracker, der deinen Verlauf speichert“ oder „eine Möglichkeit zu sehen, wer dein Profil angesehen hat“.',
+        ],
+      },
+    ],
+  },
   notFound: {
     title: 'Seite nicht gefunden',
     body: 'Diese Seite gibt es nicht oder sie wurde verschoben. Wähle stattdessen auf der Startseite eine Plattform.',

@@ -197,6 +197,41 @@ export const getPageMeta = (lang: Lang, page: Page): PageMeta => {
     }
   }
 
+  if (page.kind === 'about') {
+    const about = content.about
+    return {
+      ...base,
+      title: about.title,
+      description: about.description,
+      heading: about.heading,
+      lastmod: about.updated,
+      jsonLd: [
+        PERSON,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: about.heading,
+          url,
+          description: about.description,
+          inLanguage: lang,
+          dateModified: dateTime(about.updated),
+          author: AUTHOR_REF,
+          about: {
+            '@type': 'WebApplication',
+            name: SITE_NAME,
+            url: absolute(pathFor(lang, { kind: 'home' })),
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'Any (web browser)',
+            isAccessibleForFree: true,
+            author: AUTHOR_REF,
+            sameAs: [REPO_URL],
+          },
+        },
+        breadcrumbJsonLd(lang, [{ name: about.heading, page }]),
+      ],
+    }
+  }
+
   if (page.kind === 'guides' || page.kind === 'guide') {
     return {
       ...base,
