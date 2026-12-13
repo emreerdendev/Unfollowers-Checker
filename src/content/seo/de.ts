@@ -49,7 +49,7 @@ export const de: SeoContent = {
       ],
     },
     bluesky: {
-      title: 'Bluesky Unfollowers — Wer folgt dir auf Bluesky nicht zurück?',
+      title: 'Bluesky Unfollowers — Wer folgt dir nicht zurück?',
       description:
         'Sieh, welche Bluesky-Konten dir nicht zurückfolgen – ohne Anmeldung. Mit Bluesky anmelden, um ihnen gesammelt zu entfolgen. Kostenlos und Open Source.',
       heading: 'Sieh, wer dir auf Bluesky nicht zurückfolgt',
