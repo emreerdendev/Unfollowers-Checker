@@ -115,6 +115,7 @@ export const fr: Guide[] = [
     description:
       'Listez gratuitement les comptes Bluesky qui ne vous suivent pas en retour, puis désabonnez-vous en masse avec la connexion officielle de Bluesky.',
     published: '2026-11-13',
+    updated: '2026-12-13',
     platform: 'bluesky',
     sections: [
       {
@@ -133,11 +134,18 @@ export const fr: Guide[] = [
         ],
       },
       {
+        heading: 'Peut-on voir qui s’est désabonné de vous sur Bluesky ?',
+        paragraphs: [
+          'Pas directement : Bluesky vous prévient quand quelqu’un s’abonne à vous, mais pas quand quelqu’un se désabonne. Comparer vos deux listes montre tous les comptes que vous suivez et qui ne vous suivent pas actuellement, y compris ceux qui se sont désabonnés.',
+        ],
+      },
+      {
         heading: 'Bon à savoir',
         bullets: [
           'Vous pouvez vérifier n’importe quel identifiant public, pas seulement le vôtre. Le désabonnement ne concerne jamais que votre propre compte.',
           'Rien n’est stocké : les listes sont récupérées, comparées et renvoyées pour cette seule requête.',
           'Les très gros comptes sont comparés jusqu’à une certaine limite ; leurs résultats peuvent donc être partiels.',
+          'Sur Bluesky, les abonnements sont publics et ne peuvent pas être masqués : tout le monde peut voir qui vous suivez et qui vous suit.',
         ],
       },
     ],

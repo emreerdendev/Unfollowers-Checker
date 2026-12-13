@@ -114,6 +114,7 @@ export const tr: Guide[] = [
     description:
       'Bluesky’da takip ettiğin ama seni geri takip etmeyen hesapları ücretsiz listelemenin ve Bluesky’ın resmi girişiyle toplu takipten çıkmanın hızlı yolu.',
     published: '2026-11-13',
+    updated: '2026-12-13',
     platform: 'bluesky',
     sections: [
       {
@@ -132,11 +133,18 @@ export const tr: Guide[] = [
         ],
       },
       {
+        heading: 'Bluesky’da seni kimin takipten çıktığını görebilir misin?',
+        paragraphs: [
+          'Doğrudan değil: Bluesky biri seni takip ettiğinde bildirim gönderir, ama biri takipten çıktığında göndermez. İki listeni karşılaştırmak, takip ettiğin ama şu an seni takip etmeyen herkesi gösterir; seni takipten çıkanlar da bunların arasındadır.',
+        ],
+      },
+      {
         heading: 'Bilmekte fayda var',
         bullets: [
           'Sadece kendi hesabını değil, herhangi bir açık hesabı kontrol edebilirsin. Takipten çıkma ise yalnızca kendi hesabını etkiler.',
           'Hiçbir şey saklanmaz: listeler o tek istek için çekilir, karşılaştırılır ve döndürülür.',
           'Çok büyük hesaplar belirli bir sınıra kadar karşılaştırılır, bu yüzden sonuçları kısmi olabilir.',
+          'Bluesky’da takipler herkese açıktır ve gizlenemez: kimi takip ettiğini ve seni kimin takip ettiğini herkes görebilir.',
         ],
       },
     ],

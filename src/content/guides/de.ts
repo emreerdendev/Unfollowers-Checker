@@ -114,6 +114,7 @@ export const de: Guide[] = [
     description:
       'Ein schneller, kostenloser Weg, die Bluesky-Konten aufzulisten, die dir nicht zurückfolgen – und ihnen per offizieller Bluesky-Anmeldung gesammelt zu entfolgen.',
     published: '2026-11-13',
+    updated: '2026-12-13',
     platform: 'bluesky',
     sections: [
       {
@@ -132,11 +133,18 @@ export const de: Guide[] = [
         ],
       },
       {
+        heading: 'Kannst du sehen, wer dir auf Bluesky entfolgt ist?',
+        paragraphs: [
+          'Nicht direkt: Bluesky benachrichtigt dich, wenn dir jemand folgt, aber nicht, wenn jemand entfolgt. Der Vergleich deiner beiden Listen zeigt alle, denen du folgst und die dir gerade nicht folgen – darunter auch alle, die dir entfolgt sind.',
+        ],
+      },
+      {
         heading: 'Gut zu wissen',
         bullets: [
           'Du kannst jedes öffentliche Handle prüfen, nicht nur dein eigenes. Entfolgen betrifft immer nur dein eigenes Konto.',
           'Nichts wird gespeichert: Die Listen werden für diese eine Anfrage abgerufen, verglichen und zurückgegeben.',
           'Sehr große Konten werden bis zu einer Grenze verglichen, ihre Ergebnisse können daher unvollständig sein.',
+          'Follows sind auf Bluesky öffentlich und lassen sich nicht verbergen: Jeder kann sehen, wem du folgst und wer dir folgt.',
         ],
       },
     ],

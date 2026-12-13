@@ -114,6 +114,7 @@ export const en: Guide[] = [
     description:
       'A quick, free way to list the Bluesky accounts you follow that don’t follow you back, and unfollow them in bulk with Bluesky’s official sign-in.',
     published: '2026-11-13',
+    updated: '2026-12-13',
     platform: 'bluesky',
     sections: [
       {
@@ -132,11 +133,18 @@ export const en: Guide[] = [
         ],
       },
       {
+        heading: 'Can you see who unfollowed you on Bluesky?',
+        paragraphs: [
+          'Not directly: Bluesky notifies you when someone follows you, but not when someone unfollows. Comparing your two lists shows everyone you follow who isn’t following you now, which includes anyone who unfollowed you.',
+        ],
+      },
+      {
         heading: 'Good to know',
         bullets: [
           'You can check any public handle, not just your own. Unfollowing only ever affects your own account.',
           'Nothing is stored: the lists are fetched, compared and returned for that one request.',
           'Very large accounts are compared up to a limit, so their results may be partial.',
+          'Follows on Bluesky are public and can’t be hidden: anyone can see who you follow and who follows you.',
         ],
       },
     ],
@@ -232,13 +240,13 @@ export const en: Guide[] = [
     description:
       'How long an Instagram action block usually lasts, why it happens, whether you can lift it sooner, and how to avoid it when you unfollow.',
     published: '2026-11-13',
-    updated: '2026-12-07',
+    updated: '2026-12-13',
     platform: 'instagram',
     sections: [
       {
         paragraphs: [
           'Most Instagram action blocks lift within a few hours to a few days. Stop the action that was blocked, wait at least a day, and don’t keep retrying: that tends to make the block last longer.',
-          '“Action blocked” (or “Try again later”) is a temporary restriction Instagram places on an account that does something too much, too fast. It usually affects actions like following, unfollowing, liking or commenting, while the rest of the app keeps working.',
+          '“Action blocked” (or “Try again later”) is a temporary restriction Instagram places on an account that does something too much, too fast. It usually affects actions like following, unfollowing, liking or commenting, while the rest of the app keeps working. People also call it a “spam block”, or say Instagram has temporarily blocked them from following.',
         ],
       },
       {
