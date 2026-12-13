@@ -14,7 +14,8 @@ const SITE_URL = 'https://unfollowerschecker.com'
 const base = (process.argv[2] ?? SITE_URL).replace(/\/$/, '')
 
 const LIMITS = {
-  title: 65,
+  // Bing Webmaster flags titles from about this length (it measures width).
+  title: 60,
   description: 160,
   descriptionMin: 70,
   htmlBytes: 512 * 1024,
@@ -151,6 +152,18 @@ for (const { url, status, html, ms } of pages) {
   if (bytes > LIMITS.htmlBytes)
     warn(`${path}: HTML is ${Math.round(bytes / 1024)} KB`)
   if (ms > LIMITS.responseMs) warn(`${path}: answered in ${ms} ms`)
+
+  // Text hygiene: broken encoding, unfilled placeholders, leftovers. Code
+  // samples and scripts are skipped (braces are normal there).
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<(pre|code)[\s\S]*?<\/\1>/g, '')
+  // (TODO only in capitals: "todo" is a Spanish word.)
+  const junk =
+    text.match(
+      /Ã[\x80-\xBF]|Ä[\x80-\xBF]|\uFFFD|\{\{|\{[a-zA-Z_]+\}|lorem ipsum|localhost|\*\*\w/i,
+    ) ?? text.match(/\b(TODO|FIXME)\b/)
+  if (junk) error(`${path}: suspicious text "${junk[0]}"`)
 
   ids.set(path, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])))
 
