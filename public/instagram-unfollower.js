@@ -812,7 +812,11 @@
     const saved = readJSON(CHECKPOINT_KEY);
     if (!saved || typeof saved !== "object" || !saved.viewerId) return null;
     if (!Array.isArray(saved.followerIds) || !Array.isArray(saved.following)) return null;
-    if (Date.now() - Number(saved.savedAt || 0) > SAVED_SCAN_TTL) return null;
+    // Expired: delete it rather than leave old lists behind in storage.
+    if (Date.now() - Number(saved.savedAt || 0) > SAVED_SCAN_TTL) {
+      removeKey(CHECKPOINT_KEY);
+      return null;
+    }
     if (saved.followersDone && saved.followingDone) return null;
     if (!saved.followerIds.length && !saved.following.length) return null;
     if (String(saved.viewerId) !== String(getCookie("ds_user_id"))) return null;
@@ -843,8 +847,11 @@
   function loadLastScan() {
     const saved = readJSON(LAST_SCAN_KEY);
     if (!saved || !Array.isArray(saved.users) || !saved.viewerId) return null;
+    if (Date.now() - Number(saved.savedAt || 0) > SAVED_SCAN_TTL) {
+      removeKey(LAST_SCAN_KEY);
+      return null;
+    }
     if (String(saved.viewerId) !== String(getCookie("ds_user_id"))) return null;
-    if (Date.now() - Number(saved.savedAt || 0) > SAVED_SCAN_TTL) return null;
     return saved;
   }
 
