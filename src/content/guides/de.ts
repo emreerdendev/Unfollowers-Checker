@@ -406,4 +406,93 @@ export const de: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'unfollower-apps-scripts-or-by-hand',
+    title: 'Unfollower-App, Skript oder von Hand: Was passt zu dir?',
+    description:
+      'Vier Wege, um zu sehen, wer dir nicht zurückfolgt: von Hand, Datenexport, Browser-Skript oder App. Was jeder von dir verlangt und welches Risiko er birgt.',
+    published: '2026-12-13',
+    platform: 'instagram',
+    sections: [
+      {
+        paragraphs: [
+          'Es gibt vier Wege, um herauszufinden, wer dir nicht zurückfolgt: von Hand prüfen, deine Daten von der Plattform herunterladen, ein Skript im Browser ausführen oder eine App bzw. Website nutzen. Sie unterscheiden sich darin, was du dafür herausgeben musst, wie aktuell das Ergebnis ist und wie viel Risiko sie mit sich bringen.',
+          'Den einen besten Weg für alles gibt es nicht. Was passt, hängt von der Plattform, der Größe deines Kontos und davon ab, wie sehr du dem Tool vertraust. Hier ein ehrlicher Vergleich – auch mit den Fällen, in denen sich ein Tool nicht lohnt.',
+        ],
+      },
+      {
+        heading: 'Von Hand prüfen',
+        paragraphs: [
+          'Öffne die Liste der Konten, denen du folgst, und prüfe bei jedem, ob es auch in deiner Follower-Liste steht. Die meisten Plattformen haben eine Suche in der Follower-Liste, das geht schneller.',
+        ],
+        bullets: [
+          'Gut: kein Tool, nichts zu installieren, kein Risiko für dein Konto.',
+          'Schlecht: langsam und ab etwa hundert Konten fehleranfällig.',
+          'Am besten für: kleine Konten oder um ein paar bestimmte Personen zu prüfen.',
+        ],
+      },
+      {
+        heading: 'Der Datenexport der Plattform',
+        paragraphs: [
+          'Bei Instagram (Kontenübersicht → Deine Informationen und Berechtigungen → Deine Informationen herunterladen) und X („Einstellungen und Datenschutz“ → „Dein Konto“ → „Archiv deiner Daten herunterladen“) kannst du eine Kopie deiner Daten herunterladen, einschließlich der Listen, wem du folgst und wer dir folgt. Die beiden Listen vergleichst du dann selbst oder mit einem Tool, das die Dateien liest.',
+        ],
+        bullets: [
+          'Gut: offiziell, und niemand meldet sich in deinem Namen an.',
+          'Schlecht: Du wartest auf den Export (bei X meist etwa einen Tag), und das Ergebnis ist eine Momentaufnahme.',
+          'Am besten für: X, wo es der einzige kostenlose Weg ist, und alle, die keinen Code ausführen möchten.',
+        ],
+      },
+      {
+        heading: 'Ein Skript im Browser',
+        paragraphs: [
+          'Ein Skript läuft auf der Website der Plattform selbst, in der Sitzung, in der du schon angemeldet bist. Es liest deine Listen so, wie die Website es auch tut, und vergleicht sie auf deinem Gerät.',
+        ],
+        bullets: [
+          'Gut: Dein Passwort wird nie weitergegeben, und die Liste ist aktuell.',
+          'Schlecht: Du brauchst einen Desktop-Browser, und zu schnelles Vorgehen kann Ratenlimits oder eine vorübergehende Aktionssperre auslösen.',
+          'Führe nur ein Skript aus, dessen Quellcode du lesen kannst. In die Konsole eingefügter Code hat vollen Zugriff auf dein Konto – genau deshalb bitten Betrüger Leute, Code einzufügen.',
+          'Am besten für: Instagram, das keine öffentliche API für Follower-Listen hat.',
+        ],
+      },
+      {
+        heading: 'Apps und Websites',
+        paragraphs: [
+          'Entscheidend ist hier, wie das Tool an deine Listen kommt. Auf GitHub, Bluesky und bei den meisten Mastodon-Konten sind Follower-Listen öffentlich: Ein Tool braucht nur einen Benutzernamen und liest sie über die offizielle API der Plattform. Auf GitLab sind die Listen nicht öffentlich, daher sollte ein Tool die offizielle Anmeldung „Mit GitLab anmelden“ nutzen. In beiden Fällen gibst du nie ein Passwort in das Tool ein.',
+          'Instagram und X haben keine kostenlose API für Follower-Listen. Eine App, die sie trotzdem verspricht, fragt meist nach deinem Passwort und meldet sich von ihren eigenen Servern aus an – das kann dein Konto auffällig machen.',
+        ],
+        bullets: [
+          'Sie fragt nach deinem Instagram- oder X-Passwort.',
+          'Sie zeigt nur einen Teil der Liste und will Geld, um den Rest „freizuschalten“.',
+          'Sie verspricht, zu zeigen, wer dein Profil besucht hat. Das teilt keine Plattform.',
+          'Sie sagt nicht, wer dahintersteht, was gespeichert wird oder wohin deine Daten gehen.',
+        ],
+      },
+      {
+        heading: 'Welcher Weg für welche Plattform',
+        bullets: [
+          'Instagram: von Hand bei kleinen Konten, der Datenexport, wenn du warten kannst, oder ein Open-Source-Browser-Skript für eine aktuelle Liste. Finger weg von Apps, die dein Passwort wollen.',
+          'X (Twitter): das Datenarchiv. Die kostenlose X-API liest keine Follower-Listen, also ist es die einzige kostenlose Quelle.',
+          'GitHub, Bluesky und Mastodon: ein Tool, das die öffentliche API nutzt. Ein Benutzername reicht.',
+          'GitLab: ein Tool mit der offiziellen GitLab-Anmeldung, weil die Listen nicht öffentlich sind.',
+        ],
+      },
+      {
+        heading: 'Fünf Fragen an jedes Tool',
+        steps: [
+          'Fragt es nach meinem Passwort? Wenn ja, such weiter.',
+          'Kann ich den Quellcode lesen?',
+          'Speichert es meine Listen, und wo?',
+          'Wer steckt dahinter, und wie erreiche ich die Person?',
+          'Verspricht es etwas, das die Plattform nicht teilt, etwa Profilbesucher?',
+        ],
+      },
+      {
+        heading: 'Wo Unfollowers Checker steht',
+        paragraphs: [
+          'Unfollowers Checker nutzt den Weg, der zur jeweiligen Plattform passt: die öffentliche API auf GitHub, Bluesky und Mastodon, die offizielle Anmeldung auf GitLab, dein Datenarchiv bei X und ein Open-Source-Konsolenskript auf Instagram. Es fragt nie nach einem Passwort und speichert nichts.',
+          'Es zeigt, wer dir gerade nicht zurückfolgt; wann dir jemand entfolgt ist, kann es nicht sagen. Und wenn du nur ein paar Dutzend Konten folgst, klappt es von Hand genauso gut.',
+        ],
+      },
+    ],
+  },
 ]

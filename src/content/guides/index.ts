@@ -14,6 +14,7 @@ export const GUIDE_SLUGS = [
   'instagram-action-blocked',
   'gitlab-who-doesnt-follow-you-back',
   'mastodon-who-doesnt-follow-you-back',
+  'unfollower-apps-scripts-or-by-hand',
 ] as const
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number]
@@ -26,7 +27,11 @@ const RELATED: Record<GuideSlug, GuideSlug[]> = {
   ],
   'are-instagram-unfollower-apps-safe': [
     'see-who-unfollowed-you-on-instagram',
-    'instagram-action-blocked',
+    'unfollower-apps-scripts-or-by-hand',
+  ],
+  'unfollower-apps-scripts-or-by-hand': [
+    'are-instagram-unfollower-apps-safe',
+    'download-your-x-twitter-archive',
   ],
   'instagram-action-blocked': [
     'see-who-unfollowed-you-on-instagram',

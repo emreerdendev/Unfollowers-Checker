@@ -406,4 +406,93 @@ export const tr: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'unfollower-apps-scripts-or-by-hand',
+    title: 'Takip Etmeyenler: Uygulama mı, Betik mi, Elle mi?',
+    description:
+      'Seni geri takip etmeyenleri bulmanın dört yolu: elle, platformun veri dışa aktarımı, tarayıcı betiği ya da uygulama. Her biri senden ne ister, ne riski var?',
+    published: '2026-12-13',
+    platform: 'instagram',
+    sections: [
+      {
+        paragraphs: [
+          'Seni geri takip etmeyenleri bulmanın dört yolu var: elle kontrol etmek, verilerini platformdan indirmek, tarayıcında bir betik çalıştırmak ya da bir uygulama veya site kullanmak. Bunlar senden ne istedikleri, sonucun ne kadar güncel olduğu ve taşıdıkları risk açısından birbirinden ayrılır.',
+          'Her yerde en iyi olan tek bir yöntem yok. Hangisinin uygun olduğu platforma, hesabının büyüklüğüne ve araca ne kadar güvendiğine bağlı. Aşağıda, bir aracın gerekmediği durumlar dahil, dürüst bir karşılaştırma var.',
+        ],
+      },
+      {
+        heading: 'Elle kontrol etmek',
+        paragraphs: [
+          'Takip ettiğin hesapların listesini aç ve her birinin takipçi listende olup olmadığına bak. Çoğu platform takipçi listesinde arama yapmana izin verir, bu da işi hızlandırır.',
+        ],
+        bullets: [
+          'Artısı: araç yok, kurulum yok, hesabın için risk yok.',
+          'Eksisi: yavaş; yüz kadar hesabı geçince hata yapmak kolaylaşır.',
+          'En uygun olduğu durum: küçük hesaplar ya da birkaç belirli kişiyi kontrol etmek.',
+        ],
+      },
+      {
+        heading: 'Platformun kendi veri dışa aktarımı',
+        paragraphs: [
+          'Instagram (Hesaplar Merkezi → Bilgilerin ve izinlerin → Bilgilerini indir) ve X (Ayarlar ve gizlilik → Hesabın → Verilerinin bir arşivini indir), takip ettiklerin ve takipçilerin dahil verilerinin bir kopyasını indirmene izin verir. Sonra iki listeyi kendin ya da bu dosyaları okuyan bir araçla karşılaştırırsın.',
+        ],
+        bullets: [
+          'Artısı: resmi bir yol, kimse senin yerine giriş yapmaz.',
+          'Eksisi: dışa aktarımı beklemen gerekir (X’te genelde yaklaşık bir gün) ve sonuç o anın bir kopyasıdır.',
+          'En uygun olduğu durum: ücretsiz tek yolun bu olduğu X ve kod çalıştırmak istemeyen herkes.',
+        ],
+      },
+      {
+        heading: 'Tarayıcında çalışan bir betik',
+        paragraphs: [
+          'Betik, platformun kendi sitesinde, zaten giriş yapmış olduğun oturumda çalışır. Listelerini sitenin kendisinin okuduğu şekilde okur ve cihazında karşılaştırır.',
+        ],
+        bullets: [
+          'Artısı: şifren hiç paylaşılmaz ve liste günceldir.',
+          'Eksisi: masaüstü tarayıcı gerekir; çok hızlı işlem yapmak istek sınırlarına ya da geçici bir işlem engeline yol açabilir.',
+          'Yalnızca kaynak kodunu okuyabildiğin bir betiği çalıştır. Konsola yapıştırılan kod hesabına tam erişimle çalışır; dolandırıcıların insanlardan kod yapıştırmalarını istemesinin sebebi de tam olarak bu.',
+          'En uygun olduğu durum: takipçi listeleri için herkese açık API’si olmayan Instagram.',
+        ],
+      },
+      {
+        heading: 'Uygulamalar ve siteler',
+        paragraphs: [
+          'Burada asıl soru, aracın listelerine nasıl ulaştığı. GitHub’da, Bluesky’da ve çoğu Mastodon hesabında takipçi listeleri herkese açıktır; bu yüzden bir araca yalnızca kullanıcı adı yeter ve listeleri platformun resmi API’siyle okur. GitLab’de listeler herkese açık değildir, bu yüzden araç resmi “GitLab ile giriş yap” düğmesini kullanmalıdır. İki durumda da araca hiç şifre yazmazsın.',
+          'Instagram ve X’in takipçi listeleri için ücretsiz bir API’si yok. Yine de bu listeleri vaat eden bir uygulama genelde şifreni ister ve kendi sunucularından giriş yapar; bu da hesabının işaretlenmesine yol açabilir.',
+        ],
+        bullets: [
+          'Instagram ya da X şifreni istiyor.',
+          'Listenin bir kısmını gösterip geri kalanının “kilidini açmak” için ücret istiyor.',
+          'Profilini kimlerin ziyaret ettiğini göstermeyi vaat ediyor. Hiçbir platform bu bilgiyi paylaşmaz.',
+          'Kimin yaptığını, neyi sakladığını ya da verilerinin nereye gittiğini söylemiyor.',
+        ],
+      },
+      {
+        heading: 'Hangi platformda hangi yöntem',
+        bullets: [
+          'Instagram: küçük hesaplarda elle; beklemeye razıysan veri dışa aktarımı; güncel bir liste için açık kaynaklı bir tarayıcı betiği. Şifreni isteyen uygulamalardan uzak dur.',
+          'X (Twitter): veri arşivi. X’in ücretsiz API’si takipçi listelerini okumadığı için ücretsiz tek kaynak bu.',
+          'GitHub, Bluesky ve Mastodon: herkese açık API’yi kullanan bir araç. Kullanıcı adı yeterli.',
+          'GitLab: listeler herkese açık olmadığı için resmi GitLab girişini kullanan bir araç.',
+        ],
+      },
+      {
+        heading: 'Her araca sorman gereken beş soru',
+        steps: [
+          'Şifremi istiyor mu? İstiyorsa başka bir yere bak.',
+          'Kaynak kodunu okuyabiliyor muyum?',
+          'Listelerimi saklıyor mu, saklıyorsa nerede?',
+          'Kim yapıyor ve ona nasıl ulaşabilirim?',
+          'Profil ziyaretçileri gibi platformun paylaşmadığı bir şeyi vaat ediyor mu?',
+        ],
+      },
+      {
+        heading: 'Unfollowers Checker nerede duruyor',
+        paragraphs: [
+          'Unfollowers Checker her platforma uyan yöntemi kullanır: GitHub, Bluesky ve Mastodon’da herkese açık API, GitLab’de resmi giriş, X’te veri arşivin ve Instagram’da açık kaynaklı bir konsol betiği. Hiçbir zaman şifre istemez ve hiçbir şey saklamaz.',
+          'Seni şu anda kimlerin geri takip etmediğini gösterir; birinin seni ne zaman takipten çıktığını söyleyemez. Ayrıca yalnızca birkaç düzine hesabı takip ediyorsan elle kontrol etmek de aynı işi görür.',
+        ],
+      },
+    ],
+  },
 ]

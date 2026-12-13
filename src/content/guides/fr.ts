@@ -407,4 +407,93 @@ export const fr: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'unfollower-apps-scripts-or-by-hand',
+    title: 'Appli, script ou à la main : comment voir vos désabonnés ?',
+    description:
+      'Quatre façons de voir qui ne vous suit pas en retour : à la main, l’export de données, un script de navigateur ou une appli. Ce que chacune demande et risque.',
+    published: '2026-12-13',
+    platform: 'instagram',
+    sections: [
+      {
+        paragraphs: [
+          'Il existe quatre façons de savoir qui ne vous suit pas en retour : vérifier à la main, télécharger vos données depuis la plateforme, lancer un script dans votre navigateur, ou utiliser une appli ou un site. Elles diffèrent par ce qu’elles vous demandent de fournir, par la fraîcheur du résultat et par le risque qu’elles comportent.',
+          'Aucune méthode n’est la meilleure partout. Le bon choix dépend de la plateforme, de la taille de votre compte et de la confiance que vous accordez à l’outil. Voici une comparaison honnête, y compris les cas où un outil ne vaut pas la peine.',
+        ],
+      },
+      {
+        heading: 'Vérifier à la main',
+        paragraphs: [
+          'Ouvrez la liste des comptes que vous suivez et, pour chacun, regardez s’il figure aussi dans votre liste d’abonnés. La plupart des plateformes permettent de chercher dans la liste d’abonnés, ce qui accélère les choses.',
+        ],
+        bullets: [
+          'Avantage : aucun outil, rien à installer, aucun risque pour votre compte.',
+          'Inconvénient : lent, et les erreurs deviennent faciles au-delà d’une centaine de comptes.',
+          'Idéal pour : les petits comptes, ou pour vérifier quelques personnes précises.',
+        ],
+      },
+      {
+        heading: 'L’export de données de la plateforme',
+        paragraphs: [
+          'Instagram (Espace Comptes → Vos informations et autorisations → Télécharger vos informations) et X (Paramètres et confidentialité → Votre compte → Télécharger une archive de vos données) vous permettent de télécharger une copie de vos données, y compris les comptes que vous suivez et ceux qui vous suivent. Vous comparez ensuite les deux listes vous-même ou avec un outil qui lit ces fichiers.',
+        ],
+        bullets: [
+          'Avantage : c’est officiel, et personne ne se connecte à votre place.',
+          'Inconvénient : il faut attendre l’export (environ une journée sur X en général), et le résultat est une photo à un instant donné.',
+          'Idéal pour : X, où c’est la seule méthode gratuite, et pour qui préfère ne pas exécuter de code.',
+        ],
+      },
+      {
+        heading: 'Un script dans votre navigateur',
+        paragraphs: [
+          'Un script s’exécute sur le site de la plateforme elle-même, dans la session où vous êtes déjà connecté. Il lit vos listes comme le site le fait et les compare sur votre appareil.',
+        ],
+        bullets: [
+          'Avantage : votre mot de passe n’est jamais partagé, et la liste est à jour.',
+          'Inconvénient : il faut un navigateur sur ordinateur, et aller trop vite peut déclencher des limites ou un blocage temporaire des actions.',
+          'N’exécutez qu’un script dont vous pouvez lire le code source. Le code collé dans la console a un accès complet à votre compte : c’est précisément pour cela que des escrocs demandent aux gens d’en coller.',
+          'Idéal pour : Instagram, qui n’a pas d’API publique pour les listes d’abonnés.',
+        ],
+      },
+      {
+        heading: 'Applis et sites web',
+        paragraphs: [
+          'Ici, la question est de savoir comment l’outil obtient vos listes. Sur GitHub, Bluesky et la plupart des comptes Mastodon, les listes d’abonnés sont publiques : un outil n’a besoin que d’un nom d’utilisateur et les lit via l’API officielle de la plateforme. Sur GitLab, les listes ne sont pas publiques, donc un outil doit passer par le bouton officiel « Se connecter avec GitLab ». Dans les deux cas, vous ne saisissez jamais de mot de passe dans l’outil.',
+          'Instagram et X n’ont pas d’API gratuite pour les listes d’abonnés. Une appli qui les promet quand même demande en général votre mot de passe et se connecte depuis ses propres serveurs, ce qui peut faire signaler votre compte.',
+        ],
+        bullets: [
+          'Elle demande votre mot de passe Instagram ou X.',
+          'Elle montre une partie de la liste et fait payer pour « débloquer » le reste.',
+          'Elle promet de montrer qui a consulté votre profil. Aucune plateforme ne partage cette information.',
+          'Elle ne dit pas qui la fabrique, ce qu’elle stocke ni où vont vos données.',
+        ],
+      },
+      {
+        heading: 'Quelle méthode pour quelle plateforme',
+        bullets: [
+          'Instagram : à la main pour les petits comptes, l’export de données si attendre ne vous dérange pas, ou un script open source pour une liste à jour. Évitez les applis qui veulent votre mot de passe.',
+          'X (Twitter) : l’archive de vos données. L’API gratuite de X ne lit pas les listes d’abonnés, c’est donc la seule source gratuite.',
+          'GitHub, Bluesky et Mastodon : un outil qui utilise l’API publique. Un nom d’utilisateur suffit.',
+          'GitLab : un outil qui utilise la connexion officielle GitLab, puisque les listes ne sont pas publiques.',
+        ],
+      },
+      {
+        heading: 'Cinq questions à poser à tout outil',
+        steps: [
+          'Me demande-t-il mon mot de passe ? Si oui, cherchez ailleurs.',
+          'Puis-je lire son code source ?',
+          'Conserve-t-il mes listes, et où ?',
+          'Qui le fabrique, et comment le contacter ?',
+          'Promet-il une information que la plateforme ne partage pas, comme les visiteurs du profil ?',
+        ],
+      },
+      {
+        heading: 'La place d’Unfollowers Checker',
+        paragraphs: [
+          'Unfollowers Checker utilise la méthode adaptée à chaque plateforme : l’API publique sur GitHub, Bluesky et Mastodon, la connexion officielle sur GitLab, votre archive de données sur X et un script de console open source sur Instagram. Il ne demande jamais de mot de passe et ne conserve rien.',
+          'Il montre qui ne vous suit pas en retour en ce moment ; il ne peut pas dire quand quelqu’un s’est désabonné. Et si vous ne suivez que quelques dizaines de comptes, vérifier à la main fonctionne tout aussi bien.',
+        ],
+      },
+    ],
+  },
 ]

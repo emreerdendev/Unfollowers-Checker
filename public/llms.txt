@@ -37,6 +37,7 @@ Available in English, Turkish, German, French and Spanish (e.g. /tr/guides/…).
 - [How to See Who Doesn't Follow You Back on GitLab](https://unfollowerschecker.com/guides/gitlab-who-doesnt-follow-you-back)
 - [How to See Who Doesn't Follow You Back on Mastodon](https://unfollowerschecker.com/guides/mastodon-who-doesnt-follow-you-back)
 - [How to Download Your X (Twitter) Data Archive](https://unfollowerschecker.com/guides/download-your-x-twitter-archive)
+- [Unfollower Apps, Scripts or By Hand: Which Should You Use?](https://unfollowerschecker.com/guides/unfollower-apps-scripts-or-by-hand)
 
 ## Changelog
 

@@ -412,4 +412,93 @@ export const es: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'unfollower-apps-scripts-or-by-hand',
+    title: '¿App, script o a mano? Cómo ver quién no te sigue',
+    description:
+      'Cuatro formas de ver quién no te sigue: a mano, la exportación de datos, un script en el navegador o una app. Qué te pide cada una y qué riesgo tiene.',
+    published: '2026-12-13',
+    platform: 'instagram',
+    sections: [
+      {
+        paragraphs: [
+          'Hay cuatro formas de saber quién no te sigue de vuelta: revisarlo a mano, descargar tus datos de la plataforma, ejecutar un script en tu navegador o usar una app o una web. Se diferencian en lo que te piden entregar, en lo actualizado que está el resultado y en el riesgo que conllevan.',
+          'No hay un método que sea el mejor en todas partes. El adecuado depende de la plataforma, del tamaño de tu cuenta y de cuánto confíes en la herramienta. Aquí tienes una comparación honesta, incluidos los casos en los que una herramienta no compensa.',
+        ],
+      },
+      {
+        heading: 'Revisarlo a mano',
+        paragraphs: [
+          'Abre la lista de cuentas que sigues y, para cada una, comprueba si también está en tu lista de seguidores. La mayoría de plataformas permiten buscar dentro de la lista de seguidores, lo que acelera el proceso.',
+        ],
+        bullets: [
+          'Ventaja: sin herramientas, nada que instalar y ningún riesgo para tu cuenta.',
+          'Inconveniente: es lento y resulta fácil equivocarse a partir de un centenar de cuentas.',
+          'Ideal para: cuentas pequeñas o para comprobar a unas pocas personas concretas.',
+        ],
+      },
+      {
+        heading: 'La exportación de datos de la plataforma',
+        paragraphs: [
+          'Instagram (Centro de cuentas → Tu información y permisos → Descargar tu información) y X (Configuración y privacidad → Tu cuenta → Descargar un archivo de tus datos) te permiten descargar una copia de tus datos, incluidas las cuentas que sigues y las que te siguen. Después comparas las dos listas tú mismo o con una herramienta que lea esos archivos.',
+        ],
+        bullets: [
+          'Ventaja: es oficial y nadie inicia sesión en tu nombre.',
+          'Inconveniente: hay que esperar a la exportación (en X suele tardar alrededor de un día) y el resultado es una foto de ese momento.',
+          'Ideal para: X, donde es la única vía gratuita, y para quien prefiera no ejecutar código.',
+        ],
+      },
+      {
+        heading: 'Un script en tu navegador',
+        paragraphs: [
+          'Un script se ejecuta en la propia web de la plataforma, en la sesión que ya tienes iniciada. Lee tus listas igual que lo hace la web y las compara en tu dispositivo.',
+        ],
+        bullets: [
+          'Ventaja: tu contraseña nunca se comparte y la lista está actualizada.',
+          'Inconveniente: necesitas un navegador de escritorio, e ir demasiado rápido puede activar límites o un bloqueo temporal de acciones.',
+          'Ejecuta solo scripts cuyo código fuente puedas leer. El código pegado en la consola tiene acceso total a tu cuenta, y precisamente por eso los estafadores piden a la gente que pegue código.',
+          'Ideal para: Instagram, que no tiene una API pública para las listas de seguidores.',
+        ],
+      },
+      {
+        heading: 'Apps y webs',
+        paragraphs: [
+          'Aquí la clave es cómo obtiene la herramienta tus listas. En GitHub, Bluesky y la mayoría de cuentas de Mastodon, las listas de seguidores son públicas, así que a una herramienta le basta un nombre de usuario y las lee mediante la API oficial de la plataforma. En GitLab las listas no son públicas, así que una herramienta debería usar el botón oficial «Iniciar sesión con GitLab». En ambos casos nunca escribes una contraseña en la herramienta.',
+          'Instagram y X no tienen una API gratuita para las listas de seguidores. Una app que aun así las promete suele pedirte la contraseña e iniciar sesión desde sus propios servidores, lo que puede hacer que marquen tu cuenta.',
+        ],
+        bullets: [
+          'Te pide la contraseña de Instagram o de X.',
+          'Muestra parte de la lista y cobra por «desbloquear» el resto.',
+          'Promete mostrar quién ha visitado tu perfil. Ninguna plataforma comparte ese dato.',
+          'No dice quién la hace, qué guarda ni adónde van tus datos.',
+        ],
+      },
+      {
+        heading: 'Qué método para cada plataforma',
+        bullets: [
+          'Instagram: a mano en cuentas pequeñas, la exportación de datos si no te importa esperar, o un script de código abierto para una lista actualizada. Evita las apps que piden tu contraseña.',
+          'X (Twitter): el archivo de tus datos. La API gratuita de X no lee listas de seguidores, así que es la única fuente gratuita.',
+          'GitHub, Bluesky y Mastodon: una herramienta que use la API pública. Basta con el nombre de usuario.',
+          'GitLab: una herramienta que use el inicio de sesión oficial de GitLab, porque las listas no son públicas.',
+        ],
+      },
+      {
+        heading: 'Cinco preguntas para cualquier herramienta',
+        steps: [
+          '¿Me pide la contraseña? Si es así, busca otra.',
+          '¿Puedo leer su código fuente?',
+          '¿Guarda mis listas? ¿Dónde?',
+          '¿Quién la hace y cómo puedo contactar con esa persona?',
+          '¿Promete algo que la plataforma no comparte, como las visitas al perfil?',
+        ],
+      },
+      {
+        heading: 'Dónde encaja Unfollowers Checker',
+        paragraphs: [
+          'Unfollowers Checker usa el método que corresponde a cada plataforma: la API pública en GitHub, Bluesky y Mastodon, el inicio de sesión oficial en GitLab, tu archivo de datos en X y un script de consola de código abierto en Instagram. Nunca pide una contraseña y no guarda nada.',
+          'Muestra quién no te sigue de vuelta ahora mismo; no puede decirte cuándo dejó de seguirte alguien. Y si solo sigues a unas pocas decenas de cuentas, revisarlo a mano funciona igual de bien.',
+        ],
+      },
+    ],
+  },
 ]

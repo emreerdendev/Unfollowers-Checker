@@ -406,4 +406,93 @@ export const en: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'unfollower-apps-scripts-or-by-hand',
+    title: 'Unfollower Apps, Scripts or By Hand: Which Should You Use?',
+    description:
+      'Four ways to find who doesn’t follow you back: by hand, the platform’s data export, a browser script or an app. What each asks of you and what it risks.',
+    published: '2026-12-13',
+    platform: 'instagram',
+    sections: [
+      {
+        paragraphs: [
+          'There are four ways to find out who doesn’t follow you back: check by hand, download your data from the platform, run a script in your browser, or use an app or website. They differ in what they ask you to hand over, how current the result is, and how much risk they carry.',
+          'No single method is best everywhere. Which one fits depends on the platform, the size of your account and how much you trust the tool. Here’s an honest comparison, including the cases where a tool isn’t worth it.',
+        ],
+      },
+      {
+        heading: 'Checking by hand',
+        paragraphs: [
+          'Open the list of accounts you follow and, for each one, check whether it’s also in your followers list. Most platforms let you search inside the followers list, which speeds this up.',
+        ],
+        bullets: [
+          'Good: no tool, nothing to install, no risk to your account.',
+          'Bad: slow and easy to get wrong past a hundred or so accounts.',
+          'Best for: small accounts, or checking a few specific people.',
+        ],
+      },
+      {
+        heading: 'The platform’s own data export',
+        paragraphs: [
+          'Instagram (Accounts Center → Your information and permissions → Download your information) and X (Settings and privacy → Your account → Download an archive of your data) let you download a copy of your data, including who you follow and who follows you. You then compare the two lists yourself or with a tool that reads the files.',
+        ],
+        bullets: [
+          'Good: official, and nobody signs in on your behalf.',
+          'Bad: you wait for the export (on X usually about a day), and the result is a snapshot from that moment.',
+          'Best for: X, where it’s the only free way left, and anyone who’d rather not run code.',
+        ],
+      },
+      {
+        heading: 'A script in your browser',
+        paragraphs: [
+          'A script runs on the platform’s own website, in the session you’re already signed in with. It reads your lists the way the site itself does and compares them on your device.',
+        ],
+        bullets: [
+          'Good: your password is never shared, and the list is current.',
+          'Bad: it needs a desktop browser, and acting too fast can trigger rate limits or a temporary action block.',
+          'Only run a script whose source code you can read. Code pasted into the console runs with full access to your account, which is exactly why scammers ask people to paste it.',
+          'Best for: Instagram, which has no public API for follower lists.',
+        ],
+      },
+      {
+        heading: 'Apps and websites',
+        paragraphs: [
+          'Here the question is how the tool gets your lists. On GitHub, Bluesky and most Mastodon accounts, follower lists are public, so a tool only needs a username and reads them through the platform’s official API. On GitLab the lists aren’t public, so a tool should use the official “Sign in with GitLab” button. In both cases you never type a password into the tool.',
+          'Instagram and X have no free API for follower lists. An app that still promises them usually asks for your password and signs in from its own servers, which can get your account flagged.',
+        ],
+        bullets: [
+          'It asks for your Instagram or X password.',
+          'It shows part of the list and charges to “unlock” the rest.',
+          'It promises to show who viewed your profile. No platform shares that.',
+          'It doesn’t say who makes it, what it stores or where your data goes.',
+        ],
+      },
+      {
+        heading: 'Which method for which platform',
+        bullets: [
+          'Instagram: by hand for small accounts, the data export if you don’t mind waiting, or an open-source browser script for a current list. Avoid apps that want your password.',
+          'X (Twitter): the data archive. X’s free API doesn’t read follower lists, so it’s the only free source.',
+          'GitHub, Bluesky and Mastodon: a tool that uses the public API. A username is enough.',
+          'GitLab: a tool that uses the official GitLab sign-in, since the lists aren’t public.',
+        ],
+      },
+      {
+        heading: 'Five questions to ask any tool',
+        steps: [
+          'Does it ask for my password? If yes, look elsewhere.',
+          'Can I read its source code?',
+          'Does it store my lists, and where?',
+          'Who makes it, and how can I reach them?',
+          'Does it promise something the platform doesn’t share, like profile visitors?',
+        ],
+      },
+      {
+        heading: 'Where Unfollowers Checker fits',
+        paragraphs: [
+          'Unfollowers Checker uses the method that suits each platform: the public API on GitHub, Bluesky and Mastodon, the official sign-in on GitLab, your data archive on X and an open-source console script on Instagram. It never asks for a password and stores nothing.',
+          'It shows who doesn’t follow you back right now; it can’t tell you when someone unfollowed you. And if you follow only a few dozen accounts, checking by hand works just as well.',
+        ],
+      },
+    ],
+  },
 ]

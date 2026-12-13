@@ -56,22 +56,23 @@ const IG_STATUS: Source = {
   },
 }
 
+const X_ARCHIVE: Source = {
+  url: 'https://help.x.com/en/managing-your-account/how-to-download-your-x-archive',
+  label: {
+    en: 'X Help Center: How to download your X archive',
+    tr: 'X Yardım Merkezi: X arşivini indirme',
+    de: 'X-Hilfe-Center: So lädst du dein X-Archiv herunter',
+    fr: 'Centre d’assistance X : comment télécharger votre archive X',
+    es: 'Centro de ayuda de X: cómo descargar tu archivo de X',
+  },
+}
+
 const SOURCES: Record<GuideSlug, Source[]> = {
   'see-who-unfollowed-you-on-instagram': [IG_APPS, IG_SCRAPING],
   'are-instagram-unfollower-apps-safe': [IG_APPS, IG_AT_RISK, IG_SCRAPING],
   'instagram-action-blocked': [IG_SCRAPING, IG_STATUS],
-  'download-your-x-twitter-archive': [
-    {
-      url: 'https://help.x.com/en/managing-your-account/how-to-download-your-x-archive',
-      label: {
-        en: 'X Help Center: How to download your X archive',
-        tr: 'X Yardım Merkezi: X arşivini indirme',
-        de: 'X-Hilfe-Center: So lädst du dein X-Archiv herunter',
-        fr: 'Centre d’assistance X : comment télécharger votre archive X',
-        es: 'Centro de ayuda de X: cómo descargar tu archivo de X',
-      },
-    },
-  ],
+  'unfollower-apps-scripts-or-by-hand': [IG_APPS, IG_SCRAPING, X_ARCHIVE],
+  'download-your-x-twitter-archive': [X_ARCHIVE],
   'github-who-doesnt-follow-you-back': [
     {
       url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/following-people',
