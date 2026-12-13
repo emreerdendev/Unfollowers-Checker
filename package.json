@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "audit:site": "node scripts/audit.mjs",
     "seo:report": "node scripts/seo-report.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "preview": "npm run build && vite preview",
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types"
