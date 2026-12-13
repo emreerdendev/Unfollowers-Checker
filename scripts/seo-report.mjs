@@ -1,13 +1,15 @@
-// Search Console + Bing Webmaster report, so the numbers don't have to be
-// exported by hand. Reads the credentials from ~/.config/unfollowers-checker/
+// Search Console + Bing Webmaster + GA4 report, so the numbers don't have to
+// be exported by hand. Reads the credentials from ~/.config/unfollowers-checker/
 // (outside the repo, never committed):
 //
 //   *.json            a Google service account key; the account is added to
-//                     the Search Console property as a (restricted) user
+//                     the Search Console property as a (restricted) user and
+//                     to the GA4 property as a Viewer
 //   bing-api-key.txt  Bing Webmaster Tools → Settings → API access
 //
 //   pnpm seo:report            last 28 days + index status of every URL
 //   pnpm seo:report --days 90
+//   pnpm seo:report --only ga4   (or google, bing)
 //
 // Prints a summary and writes the raw data to seo-report.json in the same
 // folder as the keys (it holds search queries, so it stays out of the repo).
@@ -51,13 +53,13 @@ const pool = async (items, limit, task) => {
 // ---------------------------------------------------------------- Google --
 
 /** OAuth access token for the service account (JWT bearer grant). */
-const googleToken = async (key) => {
+const googleToken = async (key, scope) => {
   const now = Math.floor(Date.now() / 1000)
   const encode = (value) =>
     Buffer.from(JSON.stringify(value)).toString('base64url')
   const unsigned = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({
     iss: key.client_email,
-    scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+    scope,
     aud: 'https://oauth2.googleapis.com/token',
     iat: now,
     exp: now + 3600,
@@ -98,7 +100,7 @@ const googleApi = (token) => async (url, body) => {
 
 const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 
-const google = async () => {
+const serviceAccount = async () => {
   const files = (await readdir(CONFIG_DIR)).filter(
     (name) => name.endsWith('.json') && name !== 'seo-report.json',
   )
@@ -106,8 +108,17 @@ const google = async () => {
     throw new Error(
       `expected one service account .json in ${CONFIG_DIR}, found ${files.length}`,
     )
-  const key = JSON.parse(await readFile(join(CONFIG_DIR, files[0]), 'utf8'))
-  const api = googleApi(await googleToken(key))
+  return JSON.parse(await readFile(join(CONFIG_DIR, files[0]), 'utf8'))
+}
+
+const google = async () => {
+  const key = await serviceAccount()
+  const api = googleApi(
+    await googleToken(
+      key,
+      'https://www.googleapis.com/auth/webmasters.readonly',
+    ),
+  )
   const wm = 'https://www.googleapis.com/webmasters/v3'
 
   // The property: a domain property (sc-domain:) or the URL-prefix one.
@@ -222,6 +233,69 @@ const google = async () => {
     cols(90),
   )
 
+  // Query groups (checklist §8): branded vs not, questions, comparisons,
+  // problems. GSC regexes are RE2; here the same patterns run on the rows.
+  const INTENTS = [
+    ['Branded', /unfollow(er)?s? ?check|unfollowerschecker|unfollowcheck/i],
+    [
+      'Questions',
+      /^(how|what|why|who|can|is|does|como|cómo|quien|quién|wie|wer|warum|comment|qui|pourquoi) |(^|\s)(nasıl|nedir|neden|hangi)(\s|$)/i,
+    ],
+    [
+      'Comparison',
+      /(^|\s)(best|top|vs|versus|alternatives?|compare|review|sites?|apps?|beste|vergleich|meilleur|avis|mejor|alternatif|en iyi)(\s|$)/i,
+    ],
+    [
+      'Free / price',
+      /(^|\s)(free|price|gratis|gratuit|kostenlos|ücretsiz|bedava)(\s|$)/i,
+    ],
+    [
+      'Problems',
+      /(^|\s)(fix|error|not working|blocked|block|problem|fehler|erreur|bloqu\w*|hata|engel\w*)(\s|$)/i,
+    ],
+    ['Long (8+ words)', /^(\S+\s+){7,}\S+$/],
+  ]
+  const allQueries = await search({ dimensions: ['query'], rowLimit: 5000 })
+  report.search.allQueries = allQueries
+  heading('Query groups (a query can be in more than one)')
+  const groupRows = INTENTS.map(([name, pattern]) => {
+    const rows = (allQueries.rows ?? []).filter((r) => pattern.test(r.keys[0]))
+    const sum = (field) => rows.reduce((n, r) => n + r[field], 0)
+    const impressions = sum('impressions')
+    return {
+      key: name,
+      clicks: sum('clicks'),
+      impressions,
+      ctr: impressions
+        ? `${((sum('clicks') / impressions) * 100).toFixed(1)}%`
+        : '-',
+      position: impressions
+        ? (
+            rows.reduce((n, r) => n + r.position * r.impressions, 0) /
+            impressions
+          ).toFixed(1)
+        : '-',
+    }
+  })
+  const allRows = allQueries.rows ?? []
+  const branded = INTENTS[0][1]
+  const nonBrand = allRows.filter((r) => !branded.test(r.keys[0]))
+  const nbImpr = nonBrand.reduce((n, r) => n + r.impressions, 0)
+  groupRows.splice(1, 0, {
+    key: 'Not branded',
+    clicks: nonBrand.reduce((n, r) => n + r.clicks, 0),
+    impressions: nbImpr,
+    ctr: nbImpr
+      ? `${((nonBrand.reduce((n, r) => n + r.clicks, 0) / nbImpr) * 100).toFixed(1)}%`
+      : '-',
+    position: nbImpr
+      ? (
+          nonBrand.reduce((n, r) => n + r.position * r.impressions, 0) / nbImpr
+        ).toFixed(1)
+      : '-',
+  })
+  table(groupRows, cols(18))
+
   // Index status of every sitemap URL (URL Inspection API: 2,000 a day).
   const index = await fetch(`${SITE}/sitemap.xml`).then((r) => r.text())
   const groups = await Promise.all(
@@ -283,6 +357,173 @@ const google = async () => {
     heading('Google chose a different canonical')
     for (const r of otherCanonical) line(`  ${r.url} → ${r.googleCanonical}`)
   }
+}
+
+// ------------------------------------------------------------------- GA4 --
+
+const ga4 = async () => {
+  const key = await serviceAccount()
+  const api = googleApi(
+    await googleToken(
+      key,
+      'https://www.googleapis.com/auth/analytics.readonly',
+    ),
+  )
+  // The property the service account can see (GA4 Admin API).
+  const { accountSummaries = [] } = await api(
+    'https://analyticsadmin.googleapis.com/v1beta/accountSummaries',
+  )
+  const property = accountSummaries
+    .flatMap((a) => a.propertySummaries ?? [])
+    .find((p) => /unfollowers checker/i.test(p.displayName))
+  if (!property)
+    throw new Error(
+      `no GA4 property visible; add ${key.client_email} as a Viewer in GA4 → Admin → Property access management`,
+    )
+  line(`\n# Google Analytics 4 (${property.property})`)
+  const run = (body) =>
+    api(
+      `https://analyticsdata.googleapis.com/v1beta/${property.property}:runReport`,
+      {
+        dateRanges: [{ startDate: `${DAYS}daysAgo`, endDate: 'yesterday' }],
+        ...body,
+      },
+    )
+  const metric = (name) => ({ name })
+  const dim = (name) => ({ name })
+  const [totals, channels, sources, landing, events, countries, devices, ai] =
+    await Promise.all([
+      run({
+        metrics: [
+          'activeUsers',
+          'sessions',
+          'engagedSessions',
+          'averageSessionDuration',
+          'screenPageViews',
+        ].map(metric),
+      }),
+      run({
+        dimensions: [dim('sessionDefaultChannelGroup')],
+        metrics: [metric('sessions'), metric('engagedSessions')],
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+      }),
+      run({
+        dimensions: [dim('sessionSource')],
+        metrics: [metric('sessions')],
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+        limit: 15,
+      }),
+      run({
+        dimensions: [dim('landingPage')],
+        metrics: [
+          metric('sessions'),
+          metric('engagedSessions'),
+          metric('keyEvents'),
+        ],
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+        limit: 20,
+      }),
+      run({
+        dimensions: [dim('eventName')],
+        metrics: [metric('eventCount'), metric('totalUsers')],
+        orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
+        limit: 30,
+      }),
+      run({
+        dimensions: [dim('country')],
+        metrics: [metric('sessions')],
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+        limit: 10,
+      }),
+      run({
+        dimensions: [dim('deviceCategory')],
+        metrics: [metric('sessions')],
+      }),
+      run({
+        dimensions: [dim('sessionSource')],
+        metrics: [metric('sessions')],
+        dimensionFilter: {
+          filter: {
+            fieldName: 'sessionSource',
+            stringFilter: {
+              matchType: 'FULL_REGEXP',
+              value:
+                '(?i).*(chatgpt|openai|perplexity|claude|copilot|gemini|meta\\.ai).*',
+            },
+          },
+        },
+      }),
+    ])
+  report.ga4 = {
+    totals,
+    channels,
+    sources,
+    landing,
+    events,
+    countries,
+    devices,
+    ai,
+  }
+  const rows = (res, dims, mets) =>
+    (res.rows ?? []).map((r) => ({
+      ...Object.fromEntries(
+        dims.map((d, i) => [d, r.dimensionValues[i].value]),
+      ),
+      ...Object.fromEntries(mets.map((m, i) => [m, r.metricValues[i].value])),
+    }))
+  const t = rows(
+    totals,
+    [],
+    ['users', 'sessions', 'engaged', 'avg', 'views'],
+  )[0]
+  heading(`Traffic, last ${DAYS} days`)
+  line(
+    t
+      ? `  ${t.users} users, ${t.sessions} sessions (${t.engaged} engaged), ${t.views} page views, average session ${Math.round(t.avg)} s`
+      : '  no data yet',
+  )
+  heading('Channels')
+  table(rows(channels, ['key'], ['sessions', 'engaged']), [
+    ['key', 22],
+    ['sessions', 8],
+    ['engaged', 8],
+  ])
+  heading('Sources')
+  table(rows(sources, ['key'], ['sessions']), [
+    ['key', 34],
+    ['sessions', 8],
+  ])
+  heading('AI assistants (source)')
+  const aiRows = rows(ai, ['key'], ['sessions'])
+  if (aiRows.length)
+    table(aiRows, [
+      ['key', 34],
+      ['sessions', 8],
+    ])
+  else line('  none yet')
+  heading('Landing pages')
+  table(rows(landing, ['key'], ['sessions', 'engaged', 'keyEvents']), [
+    ['key', 48],
+    ['sessions', 8],
+    ['engaged', 8],
+    ['keyEvents', 6],
+  ])
+  heading('Events')
+  table(rows(events, ['key'], ['count', 'users']), [
+    ['key', 24],
+    ['count', 8],
+    ['users', 6],
+  ])
+  heading('Countries')
+  table(rows(countries, ['key'], ['sessions']), [
+    ['key', 20],
+    ['sessions', 8],
+  ])
+  heading('Devices')
+  table(rows(devices, ['key'], ['sessions']), [
+    ['key', 20],
+    ['sessions', 8],
+  ])
 }
 
 // ------------------------------------------------------------------ Bing --
@@ -375,10 +616,14 @@ const bing = async () => {
 // ------------------------------------------------------------------------
 
 let failed = false
+const onlyArg = process.argv.indexOf('--only')
+const only = onlyArg > 0 ? process.argv[onlyArg + 1].toLowerCase() : null
 for (const [name, run] of [
   ['Google', google],
+  ['GA4', ga4],
   ['Bing', bing],
 ]) {
+  if (only && name.toLowerCase() !== only) continue
   try {
     await run()
   } catch (error) {
