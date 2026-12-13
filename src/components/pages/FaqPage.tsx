@@ -12,7 +12,8 @@ const iconFor = (id: string) => {
 
 /**
  * Every question in one place: general first, then a section per platform,
- * each with an anchor (/faq#instagram) the platform pages link to.
+ * each with an anchor (/faq#instagram) the platform pages link to. The first
+ * answer of each section starts open: some AI assistants skip collapsed text.
  */
 export const FaqPage = ({ lang }: { lang: Lang }) => {
   const copy = seoFor(lang).faq
@@ -44,8 +45,8 @@ export const FaqPage = ({ lang }: { lang: Lang }) => {
               {section.title}
             </h2>
             <div className="divide-border rounded-card border-border bg-surface divide-y overflow-hidden border">
-              {section.items.map(({ q, a }) => (
-                <Accordion key={q} title={q}>
+              {section.items.map(({ q, a }, index) => (
+                <Accordion key={q} title={q} defaultOpen={index === 0}>
                   <p className="text-fg-muted text-sm leading-relaxed">{a}</p>
                 </Accordion>
               ))}

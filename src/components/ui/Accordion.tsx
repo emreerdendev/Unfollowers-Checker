@@ -8,6 +8,8 @@ interface AccordionProps {
   headingLevel?: 2 | 3
   /** Classes for the toggle's text (size/weight). */
   titleClassName?: string
+  /** Start open (e.g. the first answer, so it's visible without a click). */
+  defaultOpen?: boolean
 }
 
 /**
@@ -20,8 +22,9 @@ export const Accordion = ({
   children,
   headingLevel = 3,
   titleClassName = 'font-medium',
+  defaultOpen = false,
 }: AccordionProps) => {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(defaultOpen)
   const id = useId()
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
 
