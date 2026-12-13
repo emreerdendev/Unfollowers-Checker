@@ -230,7 +230,7 @@ export const fr: Translation = {
       'Le Vérificateur d’abonnements vous aide à trouver les comptes que vous suivez sans être suivi en retour, sur GitHub, Bluesky, GitLab, Mastodon, X (Twitter) et Instagram. C’est un outil gratuit et personnel, sans affiliation, approbation ni lien avec ces plateformes.',
     storeTitle: 'Ce que nous stockons',
     storeBody:
-      'Rien sur nos serveurs. Nous n’avons pas de base de données et ne conservons pas vos données. Les listes d’abonnés et d’abonnements sont récupérées, comparées et renvoyées pour cette seule requête — jamais enregistrées ni journalisées. Vos préférences (thème et les réglages/disposition du panneau Instagram) sont enregistrées uniquement dans le stockage local de votre navigateur et ne sont envoyées nulle part.',
+      'Rien sur nos serveurs. Nous n’avons pas de base de données et ne conservons pas vos données. Les listes d’abonnés et d’abonnements sont récupérées, comparées et renvoyées pour cette seule requête — jamais enregistrées ni journalisées. Vos préférences (thème et les réglages/disposition du panneau Instagram) sont enregistrées uniquement dans le stockage local de votre navigateur et ne sont envoyées nulle part. Le panneau Instagram y garde aussi la progression d’une analyse interrompue et votre dernier résultat, pour que vous puissiez reprendre ou le rouvrir ; ils expirent au bout de 24 heures.',
     howTitle: 'Comment fonctionne chaque plateforme',
     howGithubLabel: 'GitHub, Bluesky, GitLab et Mastodon :',
     howGithubBody:

@@ -489,7 +489,7 @@ export const tr: Guide[] = [
       {
         heading: 'Unfollowers Checker nerede duruyor',
         paragraphs: [
-          'Unfollowers Checker her platforma uyan yöntemi kullanır: GitHub, Bluesky ve Mastodon’da herkese açık API, GitLab’de resmi giriş, X’te veri arşivin ve Instagram’da açık kaynaklı bir konsol betiği. Hiçbir zaman şifre istemez ve hiçbir şey saklamaz.',
+          'Unfollowers Checker her platforma uyan yöntemi kullanır: GitHub, Bluesky ve Mastodon’da herkese açık API, GitLab’de resmi giriş, X’te veri arşivin ve Instagram’da açık kaynaklı bir konsol betiği. Hiçbir zaman şifre istemez ve sunucularında hiçbir şey saklamaz.',
           'Seni şu anda kimlerin geri takip etmediğini gösterir; birinin seni ne zaman takipten çıktığını söyleyemez. Ayrıca yalnızca birkaç düzine hesabı takip ediyorsan elle kontrol etmek de aynı işi görür.',
         ],
       },

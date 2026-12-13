@@ -183,7 +183,7 @@ export const es: SeoContent = {
     },
     {
       q: '¿Guardáis mis datos?',
-      a: 'No. No hay base de datos. Las listas se obtienen, se comparan y se devuelven en esa única petición; tus preferencias se quedan en el almacenamiento local de tu navegador.',
+      a: 'No. No hay base de datos. Las listas se obtienen, se comparan y se devuelven en esa única petición. Tus preferencias se quedan en el almacenamiento local de tu navegador; en Instagram, el progreso del análisis y el último resultado también se guardan ahí durante 24 horas.',
     },
   ],
 
@@ -212,7 +212,7 @@ export const es: SeoContent = {
     heading: 'Sobre Unfollowers Checker',
     intro:
       'Unfollowers Checker es una herramienta gratuita y de código abierto que muestra a quién sigues que no te sigue de vuelta en Instagram, X (Twitter), GitHub, Bluesky, GitLab y Mastodon.',
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     sections: [
       {
         heading: 'En resumen',
@@ -240,7 +240,7 @@ export const es: SeoContent = {
         heading: 'Qué no hace',
         bullets: [
           'Nunca pide tu contraseña. Cuando hace falta iniciar sesión, usa el OAuth oficial de la plataforma.',
-          'No guarda listas de seguidores, nombres de usuario ni archivos: las listas se obtienen, se comparan y se devuelven en esa única petición.',
+          'No guarda listas de seguidores, nombres de usuario ni archivos en un servidor: las listas se obtienen, se comparan y se devuelven en esa única petición. El panel de Instagram conserva tu último resultado 24 horas, solo en tu navegador.',
           'No guarda historial ni te avisa cuando alguien te deja de seguir. Comprueba cuando tú lo pides.',
           'No muestra quién ha visto tu perfil: ninguna de estas plataformas comparte ese dato.',
           'No deja de seguir a nadie sin tu confirmación y solo actúa sobre tu propia cuenta.',
@@ -249,7 +249,7 @@ export const es: SeoContent = {
       {
         heading: 'Cuándo no es la herramienta adecuada',
         bullets: [
-          'Quieres avisos automáticos cuando alguien te deja de seguir: comprueba solo cuando lo pides y no guarda nada entre visitas.',
+          'Quieres avisos automáticos cuando alguien te deja de seguir: comprueba solo cuando lo pides y no guarda historial.',
           'En X trabaja con tu archivo: el resultado refleja el día en que lo descargaste, y dejas de seguir en X tú mismo.',
           'Las cuentas de Mastodon que ocultan sus seguidos no se pueden comparar.',
           'En algunas plataformas, las cuentas muy grandes se comparan hasta un límite, por lo que sus resultados pueden ser parciales.',

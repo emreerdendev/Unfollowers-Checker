@@ -495,7 +495,7 @@ export const es: Guide[] = [
       {
         heading: 'Dónde encaja Unfollowers Checker',
         paragraphs: [
-          'Unfollowers Checker usa el método que corresponde a cada plataforma: la API pública en GitHub, Bluesky y Mastodon, el inicio de sesión oficial en GitLab, tu archivo de datos en X y un script de consola de código abierto en Instagram. Nunca pide una contraseña y no guarda nada.',
+          'Unfollowers Checker usa el método que corresponde a cada plataforma: la API pública en GitHub, Bluesky y Mastodon, el inicio de sesión oficial en GitLab, tu archivo de datos en X y un script de consola de código abierto en Instagram. Nunca pide una contraseña y no guarda nada en sus servidores.',
           'Muestra quién no te sigue de vuelta ahora mismo; no puede decirte cuándo dejó de seguirte alguien. Y si solo sigues a unas pocas decenas de cuentas, revisarlo a mano funciona igual de bien.',
         ],
       },

@@ -183,7 +183,7 @@ export const tr: SeoContent = {
     },
     {
       q: 'Verilerimi saklıyor musunuz?',
-      a: 'Hayır. Veritabanı yok. Listeler o tek istek için çekilir, karşılaştırılır ve döndürülür; tercihlerin tarayıcının yerel depolamasında kalır.',
+      a: 'Hayır. Veritabanı yok. Listeler o tek istek için çekilir, karşılaştırılır ve döndürülür. Tercihlerin tarayıcının yerel depolamasında kalır; Instagram’da taramanın ilerlemesi ve son sonuç da 24 saat boyunca orada tutulur.',
     },
   ],
 
@@ -213,7 +213,7 @@ export const tr: SeoContent = {
     heading: 'Unfollowers Checker hakkında',
     intro:
       'Unfollowers Checker; Instagram, X (Twitter), GitHub, Bluesky, GitLab ve Mastodon’da takip ettiğin ama seni geri takip etmeyen hesapları gösteren ücretsiz, açık kaynak bir araçtır.',
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     sections: [
       {
         heading: 'Kısaca',
@@ -241,7 +241,7 @@ export const tr: SeoContent = {
         heading: 'Ne yapmaz?',
         bullets: [
           'Şifreni asla istemez. Giriş gereken yerde platformun resmi OAuth girişini kullanır.',
-          'Takipçi listelerini, kullanıcı adlarını ya da dosyaları saklamaz: Listeler o tek istek için alınır, karşılaştırılır ve döndürülür.',
+          'Takipçi listelerini, kullanıcı adlarını ya da dosyaları bir sunucuda saklamaz: Listeler o tek istek için alınır, karşılaştırılır ve döndürülür. Instagram paneli son sonucu 24 saat boyunca yalnızca senin tarayıcında tutar.',
           'Geçmiş tutmaz ve biri seni takipten çıktığında bildirim göndermez. Yalnızca sen istediğinde kontrol eder.',
           'Profilini kimin görüntülediğini göstermez: Bu platformların hiçbiri bu bilgiyi paylaşmaz.',
           'Onayın olmadan kimseyi takipten çıkarmaz ve yalnızca kendi hesabında işlem yapar.',
@@ -250,7 +250,7 @@ export const tr: SeoContent = {
       {
         heading: 'Ne zaman doğru araç değil?',
         bullets: [
-          'Biri seni takipten çıktığında otomatik bildirim istiyorsan: Araç yalnızca sen istediğinde kontrol eder ve ziyaretler arasında hiçbir şey saklamaz.',
+          'Biri seni takipten çıktığında otomatik bildirim istiyorsan: Araç yalnızca sen istediğinde kontrol eder ve geçmiş tutmaz.',
           'X’te arşivinle çalışır: Sonuç arşivi indirdiğin günün durumunu gösterir ve takipten çıkma işlemini X’te kendin yaparsın.',
           'Takip listelerini gizleyen Mastodon hesapları karşılaştırılamaz.',
           'Bazı platformlarda çok büyük hesaplar belirli bir sınıra kadar karşılaştırılır, bu yüzden sonuçları kısmi olabilir.',

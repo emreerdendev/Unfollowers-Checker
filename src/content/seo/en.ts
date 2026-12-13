@@ -183,7 +183,7 @@ export const en: SeoContent = {
     },
     {
       q: 'Do you store my data?',
-      a: 'No. There’s no database. Lists are fetched, compared and returned for that one request, and your preferences stay in your browser’s local storage.',
+      a: 'No. There’s no database. Lists are fetched, compared and returned for that one request. Your preferences stay in your browser’s local storage, and on Instagram so do the scan progress and last result, for 24 hours.',
     },
   ],
 
@@ -213,7 +213,7 @@ export const en: SeoContent = {
     heading: 'About Unfollowers Checker',
     intro:
       'Unfollowers Checker is a free, open-source tool that shows who you follow that doesn’t follow you back on Instagram, X (Twitter), GitHub, Bluesky, GitLab and Mastodon.',
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     sections: [
       {
         heading: 'In short',
@@ -241,7 +241,7 @@ export const en: SeoContent = {
         heading: 'What it doesn’t do',
         bullets: [
           'It never asks for your password. Where sign-in is needed, it uses the platform’s official OAuth.',
-          'It doesn’t store follower lists, usernames or files: lists are fetched, compared and returned for that one request.',
+          'It doesn’t store follower lists, usernames or files on a server: lists are fetched, compared and returned for that one request. The Instagram panel keeps your last result in your own browser for 24 hours.',
           'It doesn’t keep a history or alert you when someone unfollows you. It checks when you ask.',
           'It doesn’t show who viewed your profile: none of these platforms shares that.',
           'It doesn’t unfollow anyone without your confirmation, and it only ever acts on your own account.',
@@ -250,7 +250,7 @@ export const en: SeoContent = {
       {
         heading: 'When it isn’t the right tool',
         bullets: [
-          'You want automatic alerts when someone unfollows you: it checks on demand and keeps nothing between visits.',
+          'You want automatic alerts when someone unfollows you: it checks on demand and keeps no history.',
           'On X, it works from your archive, so the result reflects the day you downloaded it, and you unfollow on X yourself.',
           'Mastodon accounts that hide their follows can’t be compared.',
           'On some platforms, very large accounts are compared up to a limit, so their results may be partial.',

@@ -221,7 +221,7 @@ export const en = {
       "Unfollowers Checker helps you find accounts you follow that don't follow you back, across GitHub, Bluesky, GitLab, Mastodon, X (Twitter), and Instagram. It's a free, personal utility and is not affiliated with, endorsed by, or connected to any of those platforms.",
     storeTitle: 'What we store',
     storeBody:
-      "Nothing on our servers. We don't run a database and we don't keep your data. Follower and following lists are fetched, compared, and returned for that one request — never logged or saved. Your preferences (theme and the Instagram panel's settings/layout) are saved only in your own browser's local storage and never sent anywhere.",
+      "Nothing on our servers. We don't run a database and we don't keep your data. Follower and following lists are fetched, compared, and returned for that one request — never logged or saved. Your preferences (theme and the Instagram panel's settings/layout) are saved only in your own browser's local storage and never sent anywhere. The Instagram panel also saves an interrupted scan's progress and your last result there, so you can resume or reopen them; they expire after 24 hours.",
     howTitle: 'How each platform works',
     howGithubLabel: 'GitHub, Bluesky, GitLab & Mastodon:',
     howGithubBody:

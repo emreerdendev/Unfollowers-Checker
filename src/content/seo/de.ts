@@ -183,7 +183,7 @@ export const de: SeoContent = {
     },
     {
       q: 'Speichert ihr meine Daten?',
-      a: 'Nein. Es gibt keine Datenbank. Listen werden für die eine Anfrage abgerufen, verglichen und zurückgegeben; deine Einstellungen bleiben im lokalen Speicher deines Browsers.',
+      a: 'Nein. Es gibt keine Datenbank. Listen werden für die eine Anfrage abgerufen, verglichen und zurückgegeben. Deine Einstellungen bleiben im lokalen Speicher deines Browsers; bei Instagram liegen dort 24 Stunden lang auch der Scan-Fortschritt und das letzte Ergebnis.',
     },
   ],
 
@@ -212,7 +212,7 @@ export const de: SeoContent = {
     heading: 'Über Unfollowers Checker',
     intro:
       'Unfollowers Checker ist ein kostenloses Open-Source-Tool, das zeigt, wem du folgst, der dir nicht zurückfolgt – auf Instagram, X (Twitter), GitHub, Bluesky, GitLab und Mastodon.',
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     sections: [
       {
         heading: 'Kurz gesagt',
@@ -240,7 +240,7 @@ export const de: SeoContent = {
         heading: 'Was es nicht tut',
         bullets: [
           'Es fragt nie nach deinem Passwort. Wo eine Anmeldung nötig ist, nutzt es das offizielle OAuth der Plattform.',
-          'Es speichert keine Follower-Listen, Benutzernamen oder Dateien: Die Listen werden für diese eine Anfrage abgerufen, verglichen und zurückgegeben.',
+          'Es speichert keine Follower-Listen, Benutzernamen oder Dateien auf einem Server: Die Listen werden für diese eine Anfrage abgerufen, verglichen und zurückgegeben. Das Instagram-Panel behält dein letztes Ergebnis 24 Stunden lang nur in deinem Browser.',
           'Es führt keinen Verlauf und benachrichtigt dich nicht, wenn dir jemand entfolgt. Es prüft, wenn du es willst.',
           'Es zeigt nicht, wer dein Profil angesehen hat: Keine dieser Plattformen gibt das heraus.',
           'Es entfolgt niemandem ohne deine Bestätigung und handelt nur in deinem eigenen Konto.',
@@ -249,7 +249,7 @@ export const de: SeoContent = {
       {
         heading: 'Wann es nicht das richtige Tool ist',
         bullets: [
-          'Du willst automatische Hinweise, wenn dir jemand entfolgt: Es prüft nur auf Abruf und speichert zwischen Besuchen nichts.',
+          'Du willst automatische Hinweise, wenn dir jemand entfolgt: Es prüft nur auf Abruf und führt keinen Verlauf.',
           'Auf X arbeitet es mit deinem Archiv: Das Ergebnis zeigt den Stand vom Tag des Downloads, und entfolgen musst du selbst auf X.',
           'Mastodon-Konten, die ihre Follows verbergen, lassen sich nicht vergleichen.',
           'Auf manchen Plattformen werden sehr große Konten bis zu einer Grenze verglichen, ihre Ergebnisse können daher unvollständig sein.',

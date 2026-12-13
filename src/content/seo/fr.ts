@@ -183,7 +183,7 @@ export const fr: SeoContent = {
     },
     {
       q: 'Conservez-vous mes données ?',
-      a: 'Non. Il n’y a pas de base de données. Les listes sont récupérées, comparées et renvoyées pour une seule requête ; vos préférences restent dans le stockage local de votre navigateur.',
+      a: 'Non. Il n’y a pas de base de données. Les listes sont récupérées, comparées et renvoyées pour une seule requête. Vos préférences restent dans le stockage local de votre navigateur ; sur Instagram, la progression de l’analyse et le dernier résultat y restent aussi 24 heures.',
     },
   ],
 
@@ -212,7 +212,7 @@ export const fr: SeoContent = {
     heading: 'À propos d’Unfollowers Checker',
     intro:
       'Unfollowers Checker est un outil gratuit et open source qui montre les comptes que vous suivez et qui ne vous suivent pas en retour sur Instagram, X (Twitter), GitHub, Bluesky, GitLab et Mastodon.',
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     sections: [
       {
         heading: 'En bref',
@@ -240,7 +240,7 @@ export const fr: SeoContent = {
         heading: 'Ce qu’il ne fait pas',
         bullets: [
           'Il ne demande jamais votre mot de passe. Quand une connexion est nécessaire, il utilise l’OAuth officiel de la plateforme.',
-          'Il ne stocke ni listes d’abonnés, ni noms d’utilisateur, ni fichiers : les listes sont récupérées, comparées et renvoyées pour cette seule requête.',
+          'Il ne stocke ni listes d’abonnés, ni noms d’utilisateur, ni fichiers sur un serveur : les listes sont récupérées, comparées et renvoyées pour cette seule requête. Le panneau Instagram garde votre dernier résultat 24 heures, uniquement dans votre navigateur.',
           'Il ne garde pas d’historique et ne vous prévient pas quand quelqu’un se désabonne. Il vérifie quand vous le demandez.',
           'Il ne montre pas qui a consulté votre profil : aucune de ces plateformes ne partage cette information.',
           'Il ne désabonne personne sans votre confirmation et n’agit que sur votre propre compte.',
@@ -249,7 +249,7 @@ export const fr: SeoContent = {
       {
         heading: 'Quand ce n’est pas le bon outil',
         bullets: [
-          'Vous voulez être prévenu automatiquement quand quelqu’un se désabonne : il vérifie à la demande et ne garde rien entre deux visites.',
+          'Vous voulez être prévenu automatiquement quand quelqu’un se désabonne : il vérifie à la demande et ne garde aucun historique.',
           'Sur X, il travaille à partir de votre archive : le résultat correspond au jour du téléchargement, et vous vous désabonnez vous-même sur X.',
           'Les comptes Mastodon qui masquent leurs abonnements ne peuvent pas être comparés.',
           'Sur certaines plateformes, les très gros comptes sont comparés jusqu’à une certaine limite ; leurs résultats peuvent donc être partiels.',

@@ -489,7 +489,7 @@ export const de: Guide[] = [
       {
         heading: 'Wo Unfollowers Checker steht',
         paragraphs: [
-          'Unfollowers Checker nutzt den Weg, der zur jeweiligen Plattform passt: die öffentliche API auf GitHub, Bluesky und Mastodon, die offizielle Anmeldung auf GitLab, dein Datenarchiv bei X und ein Open-Source-Konsolenskript auf Instagram. Es fragt nie nach einem Passwort und speichert nichts.',
+          'Unfollowers Checker nutzt den Weg, der zur jeweiligen Plattform passt: die öffentliche API auf GitHub, Bluesky und Mastodon, die offizielle Anmeldung auf GitLab, dein Datenarchiv bei X und ein Open-Source-Konsolenskript auf Instagram. Es fragt nie nach einem Passwort und speichert nichts auf seinen Servern.',
           'Es zeigt, wer dir gerade nicht zurückfolgt; wann dir jemand entfolgt ist, kann es nicht sagen. Und wenn du nur ein paar Dutzend Konten folgst, klappt es von Hand genauso gut.',
         ],
       },
